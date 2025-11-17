@@ -4,6 +4,9 @@ import * as sqs from 'aws-cdk-lib/aws-sqs';
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as lambdaEventSources from 'aws-cdk-lib/aws-lambda-event-sources';
 import * as apigateway from 'aws-cdk-lib/aws-apigateway';
+import * as s3 from 'aws-cdk-lib/aws-s3';
+import * as s3deploy from 'aws-cdk-lib/aws-s3-deployment';
+import * as cloudfront from 'aws-cdk-lib/aws-cloudfront';
 import { Construct } from 'constructs';
 
 export class IndraStack extends cdk.Stack {
@@ -65,6 +68,7 @@ export class IndraStack extends cdk.Stack {
         USAGE_QUEUE_URL: usageQueue.queueUrl,
         USERS_TABLE_NAME: usersTable.tableName,
         JWT_SECRET: 'your-jwt-secret-key-here-change-in-production', // Use AWS Secrets Manager in production
+        PASSWORD_SALT: 'your-password-salt-here-change-in-production', // Add password salt
       },
     });
 
@@ -76,6 +80,16 @@ export class IndraStack extends cdk.Stack {
     const api = new apigateway.RestApi(this, 'IndraApi', {
       restApiName: 'Indra Service',
       description: 'API for Indra social network',
+      defaultCorsPreflightOptions: {
+        allowOrigins: [
+          // 'http://localhost:8000',  // Development frontend
+          // 'http://localhost:3000',  // Common React dev server port
+          ...apigateway.Cors.ALL_ORIGINS  // Production - you might want to restrict this later
+        ],
+        allowMethods: apigateway.Cors.ALL_METHODS,
+        allowHeaders: ['Content-Type', 'Authorization'],
+        allowCredentials: true,
+      },
     });
 
     // Auth endpoints
@@ -90,6 +104,47 @@ export class IndraStack extends cdk.Stack {
     userIdResource.addMethod('GET', new apigateway.LambdaIntegration(apiHandler));
     usageResource.addMethod('POST', new apigateway.LambdaIntegration(apiHandler));
 
+    // Frontend hosting infrastructure
+    const frontendBucket = new s3.Bucket(this, 'FrontendBucket', {
+      websiteIndexDocument: 'index.html',
+      websiteErrorDocument: 'index.html',
+      publicReadAccess: false,
+      removalPolicy: cdk.RemovalPolicy.DESTROY,
+      autoDeleteObjects: true, // For easier cleanup in development
+    });
+
+    // CloudFront distribution
+    const distribution = new cloudfront.CloudFrontWebDistribution(this, 'FrontendDistribution', {
+      originConfigs: [
+        {
+          s3OriginSource: {
+            s3BucketSource: frontendBucket,
+          },
+          behaviors: [{ isDefaultBehavior: true }],
+        },
+      ],
+      errorConfigurations: [
+        {
+          errorCode: 404,
+          responseCode: 200,
+          responsePagePath: '/index.html',
+        },
+        {
+          errorCode: 403,
+          responseCode: 200,
+          responsePagePath: '/index.html',
+        },
+      ],
+    });
+
+    // Deploy frontend files
+    new s3deploy.BucketDeployment(this, 'FrontendDeployment', {
+      sources: [s3deploy.Source.asset('frontend-dist')],
+      destinationBucket: frontendBucket,
+      distribution,
+      distributionPaths: ['/*'],
+    });
+
     // Output important URLs
     new cdk.CfnOutput(this, 'ApiUrl', {
       value: api.url,
@@ -97,6 +152,10 @@ export class IndraStack extends cdk.Stack {
 
     new cdk.CfnOutput(this, 'UsageQueueUrl', {
       value: usageQueue.queueUrl,
+    });
+
+    new cdk.CfnOutput(this, 'FrontendUrl', {
+      value: `https://${distribution.distributionDomainName}`,
     });
   }
 }

@@ -18,7 +18,7 @@
         "validateOnSynth": false,
         "assumeRoleArn": "arn:${AWS::Partition}:iam::268552146578:role/cdk-hnb659fds-deploy-role-268552146578-us-east-1",
         "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::268552146578:role/cdk-hnb659fds-cfn-exec-role-268552146578-us-east-1",
-        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-268552146578-us-east-1/caabf3c0a765a8f41cb9b88765e92ed1541f966a8b7cd3cd0cc0d0702036ca04.json",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-268552146578-us-east-1/afc9a3390db9841af546f801af1491fbe91d506dc2220f520e0439d9cd9c2547.json",
         "requiresBootstrapStackVersion": 6,
         "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
         "additionalDependencies": [
@@ -38,6 +38,12 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "UsageTable28300137"
+          }
+        ],
+        "/IndraStack/UsersTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "UsersTable9725E9C8"
           }
         ],
         "/IndraStack/UsageQueue/Resource": [
@@ -97,7 +103,7 @@
         "/IndraStack/IndraApi/Deployment/Resource": [
           {
             "type": "aws:cdk:logicalId",
-            "data": "IndraApiDeploymentA4093066e7340137cc52af1d21518162fe938224"
+            "data": "IndraApiDeploymentA40930668118f53c6ccb30c5963a60ed7e63ad4a"
           }
         ],
         "/IndraStack/IndraApi/DeploymentStage.prod/Resource": [
@@ -112,16 +118,106 @@
             "data": "IndraApiEndpoint68E518B9"
           }
         ],
+        "/IndraStack/IndraApi/Default/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiOPTIONSA682AD08"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauth196606BB"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthOPTIONSB6744A3D"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/signup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthsignup476CBF04"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/signup/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthsignupOPTIONS311B9812"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/signup/POST/ApiPermission.IndraStackIndraApiD1331095.POST..auth.signup": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthsignupPOSTApiPermissionIndraStackIndraApiD1331095POSTauthsignup671A9425"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/signup/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..auth.signup": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthsignupPOSTApiPermissionTestIndraStackIndraApiD1331095POSTauthsignup3566B5DA"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/signup/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthsignupPOST13404744"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/login/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthlogin6C34C97D"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/login/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthloginOPTIONS79A26E59"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/login/POST/ApiPermission.IndraStackIndraApiD1331095.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthloginPOSTApiPermissionIndraStackIndraApiD1331095POSTauthlogin8E759D48"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/login/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..auth.login": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthloginPOSTApiPermissionTestIndraStackIndraApiD1331095POSTauthloginB4D83280"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/auth/login/POST/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiauthloginPOST00A4BC2D"
+          }
+        ],
         "/IndraStack/IndraApi/Default/usage/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "IndraApiusageA41A1283"
           }
         ],
+        "/IndraStack/IndraApi/Default/usage/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiusageOPTIONS92B61A74"
+          }
+        ],
         "/IndraStack/IndraApi/Default/usage/{userId}/Resource": [
           {
             "type": "aws:cdk:logicalId",
             "data": "IndraApiusageuserId93B237B9"
+          }
+        ],
+        "/IndraStack/IndraApi/Default/usage/{userId}/OPTIONS/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "IndraApiusageuserIdOPTIONS4FD4606C"
           }
         ],
         "/IndraStack/IndraApi/Default/usage/{userId}/GET/ApiPermission.IndraStackIndraApiD1331095.GET..usage.{userId}": [
@@ -160,6 +256,88 @@
             "data": "IndraApiusagePOST5FDC6BBC"
           }
         ],
+        "/IndraStack/FrontendBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendBucketEFE2E19C"
+          }
+        ],
+        "/IndraStack/FrontendBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendBucketPolicy1DFF75D9"
+          }
+        ],
+        "/IndraStack/FrontendBucket/AutoDeleteObjectsCustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendBucketAutoDeleteObjectsCustomResourceDB860B32"
+          }
+        ],
+        "/IndraStack/Custom::S3AutoDeleteObjectsCustomResourceProvider": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-customResourceProvider",
+            "data": true
+          }
+        ],
+        "/IndraStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+          }
+        ],
+        "/IndraStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F"
+          }
+        ],
+        "/IndraStack/FrontendDistribution/CFDistribution": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendDistributionCFDistribution49296430"
+          }
+        ],
+        "/IndraStack/FrontendDeployment/AwsCliLayer/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendDeploymentAwsCliLayer77737BA0"
+          }
+        ],
+        "/IndraStack/FrontendDeployment/CustomResource/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendDeploymentCustomResource068A52DB"
+          }
+        ],
+        "/IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C": [
+          {
+            "type": "aws:cdk:is-custom-resource-handler-singleton",
+            "data": true
+          },
+          {
+            "type": "aws:cdk:is-custom-resource-handler-runtime-family",
+            "data": 2
+          }
+        ],
+        "/IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+          }
+        ],
+        "/IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF"
+          }
+        ],
+        "/IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536"
+          }
+        ],
         "/IndraStack/ApiUrl": [
           {
             "type": "aws:cdk:logicalId",
@@ -170,6 +348,12 @@
           {
             "type": "aws:cdk:logicalId",
             "data": "UsageQueueUrl"
+          }
+        ],
+        "/IndraStack/FrontendUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "FrontendUrl"
           }
         ],
         "/IndraStack/CDKMetadata/Default": [

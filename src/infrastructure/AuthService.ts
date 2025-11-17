@@ -1,19 +1,38 @@
 import { UserRepository } from './UserRepository';
 import { LoginRequest, SignupRequest, AuthResponse } from '../types/auth';
-import bcrypt from 'bcryptjs';
 import * as jwt from 'jsonwebtoken';
+import { createHash } from 'crypto';
 
 export class AuthService {
     private userRepository: UserRepository;
     private jwtSecret: string;
+    private passwordSalt: string;
 
-    constructor() {
+    constructor(jwtSecret?: string, passwordSalt?: string) {
         this.userRepository = new UserRepository();
-        this.jwtSecret = process.env.JWT_SECRET!;
+        // Use provided secret or fall back to environment variable
+        this.jwtSecret = jwtSecret || process.env.JWT_SECRET || 'fallback-secret-change-in-production';
+        this.passwordSalt = passwordSalt || process.env.PASSWORD_SALT || 'fallback-salt-change-in-production';
+    }
+
+    private hashPassword(password: string): string {
+        return createHash('sha256')
+            .update(password + this.passwordSalt)
+            .digest('hex');
+    }
+
+    private verifyPassword(password: string, hashedPassword: string): boolean {
+        const hashedInput = this.hashPassword(password);
+        return hashedInput === hashedPassword;
     }
 
     async signup(signupRequest: SignupRequest): Promise<AuthResponse> {
-        const user = await this.userRepository.createUser(signupRequest);
+        // Hash the password before passing to the repository
+        const hashedPassword = this.hashPassword(signupRequest.password);
+        const user = await this.userRepository.createUser({
+            ...signupRequest,
+            password: hashedPassword
+        });
         const token = this.generateToken(user.userId);
         
         return {
@@ -27,7 +46,7 @@ export class AuthService {
     async login(loginRequest: LoginRequest): Promise<AuthResponse> {
         const user = await this.userRepository.getUserByEmail(loginRequest.email);
         
-        if (!user || !(await bcrypt.compare(loginRequest.password, user.passwordHash))) {
+        if (!user || !this.verifyPassword(loginRequest.password, user.passwordHash)) {
             throw new Error('Invalid email or password');
         }
 

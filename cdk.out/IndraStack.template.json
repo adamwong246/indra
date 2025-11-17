@@ -23,6 +23,47 @@
     "aws:cdk:path": "IndraStack/UsageTable/Resource"
    }
   },
+  "UsersTable9725E9C8": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "email",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "GlobalSecondaryIndexes": [
+     {
+      "IndexName": "EmailIndex",
+      "KeySchema": [
+       {
+        "AttributeName": "email",
+        "KeyType": "HASH"
+       }
+      ],
+      "Projection": {
+       "ProjectionType": "ALL"
+      }
+     }
+    ],
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/UsersTable/Resource"
+   }
+  },
   "UsageQueueBC42F962": {
    "Type": "AWS::SQS::Queue",
    "Properties": {
@@ -137,7 +178,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
-     "S3Key": "9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d.zip"
+     "S3Key": "31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e.zip"
     },
     "Environment": {
      "Variables": {
@@ -164,7 +205,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "IndraStack/ProcessUsage/Resource",
-    "aws:asset:path": "asset.9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d",
+    "aws:asset:path": "asset.31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -262,6 +303,45 @@
          "Arn"
         ]
        }
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "UsersTable9725E9C8",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "UsersTable9725E9C8",
+             "Arn"
+            ]
+           },
+           "/index/*"
+          ]
+         ]
+        }
+       ]
       }
      ],
      "Version": "2012-10-17"
@@ -282,7 +362,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
-     "S3Key": "9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d.zip"
+     "S3Key": "31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e.zip"
     },
     "Environment": {
      "Variables": {
@@ -291,7 +371,12 @@
       },
       "USAGE_QUEUE_URL": {
        "Ref": "UsageQueueBC42F962"
-      }
+      },
+      "USERS_TABLE_NAME": {
+       "Ref": "UsersTable9725E9C8"
+      },
+      "JWT_SECRET": "your-jwt-secret-key-here-change-in-production",
+      "PASSWORD_SALT": "your-password-salt-here-change-in-production"
      }
     },
     "Handler": "lambda/apiHandler.handler",
@@ -309,7 +394,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "IndraStack/ApiHandler/Resource",
-    "aws:asset:path": "asset.9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d",
+    "aws:asset:path": "asset.31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -324,7 +409,7 @@
     "aws:cdk:path": "IndraStack/IndraApi/Resource"
    }
   },
-  "IndraApiDeploymentA4093066e7340137cc52af1d21518162fe938224": {
+  "IndraApiDeploymentA40930668118f53c6ccb30c5963a60ed7e63ad4a": {
    "Type": "AWS::ApiGateway::Deployment",
    "Properties": {
     "Description": "API for Indra social network",
@@ -333,8 +418,19 @@
     }
    },
    "DependsOn": [
+    "IndraApiauthloginOPTIONS79A26E59",
+    "IndraApiauthloginPOST00A4BC2D",
+    "IndraApiauthlogin6C34C97D",
+    "IndraApiauthOPTIONSB6744A3D",
+    "IndraApiauth196606BB",
+    "IndraApiauthsignupOPTIONS311B9812",
+    "IndraApiauthsignupPOST13404744",
+    "IndraApiauthsignup476CBF04",
+    "IndraApiOPTIONSA682AD08",
     "IndraApiusageuserIdGET46AA1F87",
+    "IndraApiusageuserIdOPTIONS4FD4606C",
     "IndraApiusageuserId93B237B9",
+    "IndraApiusageOPTIONS92B61A74",
     "IndraApiusagePOST5FDC6BBC",
     "IndraApiusageA41A1283"
    ],
@@ -347,7 +443,7 @@
    "Type": "AWS::ApiGateway::Stage",
    "Properties": {
     "DeploymentId": {
-     "Ref": "IndraApiDeploymentA4093066e7340137cc52af1d21518162fe938224"
+     "Ref": "IndraApiDeploymentA40930668118f53c6ccb30c5963a60ed7e63ad4a"
     },
     "RestApiId": {
      "Ref": "IndraApi5354151B"
@@ -356,6 +452,427 @@
    },
    "Metadata": {
     "aws:cdk:path": "IndraStack/IndraApi/DeploymentStage.prod/Resource"
+   }
+  },
+  "IndraApiOPTIONSA682AD08": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "IndraApi5354151B",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/OPTIONS/Resource"
+   }
+  },
+  "IndraApiauth196606BB": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "IndraApi5354151B",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "auth",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/Resource"
+   }
+  },
+  "IndraApiauthOPTIONSB6744A3D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApiauth196606BB"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/OPTIONS/Resource"
+   }
+  },
+  "IndraApiauthsignup476CBF04": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "IndraApiauth196606BB"
+    },
+    "PathPart": "signup",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/signup/Resource"
+   }
+  },
+  "IndraApiauthsignupOPTIONS311B9812": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApiauthsignup476CBF04"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/signup/OPTIONS/Resource"
+   }
+  },
+  "IndraApiauthsignupPOSTApiPermissionIndraStackIndraApiD1331095POSTauthsignup671A9425": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/",
+       {
+        "Ref": "IndraApiDeploymentStageprod53186D50"
+       },
+       "/POST/auth/signup"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/signup/POST/ApiPermission.IndraStackIndraApiD1331095.POST..auth.signup"
+   }
+  },
+  "IndraApiauthsignupPOSTApiPermissionTestIndraStackIndraApiD1331095POSTauthsignup3566B5DA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/test-invoke-stage/POST/auth/signup"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/signup/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..auth.signup"
+   }
+  },
+  "IndraApiauthsignupPOST13404744": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ApiHandler5E7490E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "IndraApiauthsignup476CBF04"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/signup/POST/Resource"
+   }
+  },
+  "IndraApiauthlogin6C34C97D": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "IndraApiauth196606BB"
+    },
+    "PathPart": "login",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/login/Resource"
+   }
+  },
+  "IndraApiauthloginOPTIONS79A26E59": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApiauthlogin6C34C97D"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/login/OPTIONS/Resource"
+   }
+  },
+  "IndraApiauthloginPOSTApiPermissionIndraStackIndraApiD1331095POSTauthlogin8E759D48": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/",
+       {
+        "Ref": "IndraApiDeploymentStageprod53186D50"
+       },
+       "/POST/auth/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/login/POST/ApiPermission.IndraStackIndraApiD1331095.POST..auth.login"
+   }
+  },
+  "IndraApiauthloginPOSTApiPermissionTestIndraStackIndraApiD1331095POSTauthloginB4D83280": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/test-invoke-stage/POST/auth/login"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/login/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..auth.login"
+   }
+  },
+  "IndraApiauthloginPOST00A4BC2D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ApiHandler5E7490E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "IndraApiauthlogin6C34C97D"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/auth/login/POST/Resource"
    }
   },
   "IndraApiusageA41A1283": {
@@ -376,6 +893,51 @@
     "aws:cdk:path": "IndraStack/IndraApi/Default/usage/Resource"
    }
   },
+  "IndraApiusageOPTIONS92B61A74": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApiusageA41A1283"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/usage/OPTIONS/Resource"
+   }
+  },
   "IndraApiusageuserId93B237B9": {
    "Type": "AWS::ApiGateway::Resource",
    "Properties": {
@@ -389,6 +951,51 @@
    },
    "Metadata": {
     "aws:cdk:path": "IndraStack/IndraApi/Default/usage/{userId}/Resource"
+   }
+  },
+  "IndraApiusageuserIdOPTIONS4FD4606C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApiusageuserId93B237B9"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/usage/{userId}/OPTIONS/Resource"
    }
   },
   "IndraApiusageuserIdGETApiPermissionIndraStackIndraApiD1331095GETusageuserIdA54A73BF": {
@@ -581,10 +1188,436 @@
     "aws:cdk:path": "IndraStack/IndraApi/Default/usage/POST/Resource"
    }
   },
+  "FrontendBucketEFE2E19C": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "aws-cdk:auto-delete-objects",
+      "Value": "true"
+     },
+     {
+      "Key": "aws-cdk:cr-owned:8fe76e87",
+      "Value": "true"
+     }
+    ],
+    "WebsiteConfiguration": {
+     "ErrorDocument": "index.html",
+     "IndexDocument": "index.html"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendBucket/Resource"
+   }
+  },
+  "FrontendBucketPolicy1DFF75D9": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "FrontendBucketEFE2E19C"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:List*",
+        "s3:PutBucketPolicy"
+       ],
+       "Effect": "Allow",
+       "Principal": {
+        "AWS": {
+         "Fn::GetAtt": [
+          "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+          "Arn"
+         ]
+        }
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FrontendBucketEFE2E19C",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FrontendBucketEFE2E19C",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendBucket/Policy/Resource"
+   }
+  },
+  "FrontendBucketAutoDeleteObjectsCustomResourceDB860B32": {
+   "Type": "Custom::S3AutoDeleteObjects",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F",
+      "Arn"
+     ]
+    },
+    "BucketName": {
+     "Ref": "FrontendBucketEFE2E19C"
+    }
+   },
+   "DependsOn": [
+    "FrontendBucketPolicy1DFF75D9"
+   ],
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendBucket/AutoDeleteObjectsCustomResource/Default"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Role"
+   }
+  },
+  "CustomS3AutoDeleteObjectsCustomResourceProviderHandler9D90184F": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
+     "S3Key": "faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "index.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": {
+     "Fn::Join": [
+      "",
+      [
+       "Lambda function for auto-deleting objects in ",
+       {
+        "Ref": "FrontendBucketEFE2E19C"
+       },
+       " S3 bucket."
+      ]
+     ]
+    }
+   },
+   "DependsOn": [
+    "CustomS3AutoDeleteObjectsCustomResourceProviderRole3B1BD092"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/Custom::S3AutoDeleteObjectsCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.faa95a81ae7d7373f3e1f242268f904eb748d8d0fdd306e8a6fe515a1905a7d6",
+    "aws:asset:property": "Code"
+   }
+  },
+  "FrontendDistributionCFDistribution49296430": {
+   "Type": "AWS::CloudFront::Distribution",
+   "Properties": {
+    "DistributionConfig": {
+     "CustomErrorResponses": [
+      {
+       "ErrorCode": 404,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      },
+      {
+       "ErrorCode": 403,
+       "ResponseCode": 200,
+       "ResponsePagePath": "/index.html"
+      }
+     ],
+     "DefaultCacheBehavior": {
+      "AllowedMethods": [
+       "GET",
+       "HEAD"
+      ],
+      "CachedMethods": [
+       "GET",
+       "HEAD"
+      ],
+      "Compress": true,
+      "ForwardedValues": {
+       "Cookies": {
+        "Forward": "none"
+       },
+       "QueryString": false
+      },
+      "TargetOriginId": "origin1",
+      "ViewerProtocolPolicy": "redirect-to-https"
+     },
+     "DefaultRootObject": "index.html",
+     "Enabled": true,
+     "HttpVersion": "http2",
+     "IPV6Enabled": true,
+     "Origins": [
+      {
+       "ConnectionAttempts": 3,
+       "ConnectionTimeout": 10,
+       "DomainName": {
+        "Fn::GetAtt": [
+         "FrontendBucketEFE2E19C",
+         "RegionalDomainName"
+        ]
+       },
+       "Id": "origin1",
+       "S3OriginConfig": {}
+      }
+     ],
+     "PriceClass": "PriceClass_100",
+     "ViewerCertificate": {
+      "CloudFrontDefaultCertificate": true
+     }
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendDistribution/CFDistribution"
+   }
+  },
+  "FrontendDeploymentAwsCliLayer77737BA0": {
+   "Type": "AWS::Lambda::LayerVersion",
+   "Properties": {
+    "Content": {
+     "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
+     "S3Key": "c49d356cac773d491c5f7ac148995a1181498a8e289429f8612a7f7e3814f535.zip"
+    },
+    "Description": "/opt/awscli/aws"
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendDeployment/AwsCliLayer/Resource",
+    "aws:asset:path": "asset.c49d356cac773d491c5f7ac148995a1181498a8e289429f8612a7f7e3814f535.zip",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Content"
+   }
+  },
+  "FrontendDeploymentCustomResource068A52DB": {
+   "Type": "Custom::CDKBucketDeployment",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536",
+      "Arn"
+     ]
+    },
+    "SourceBucketNames": [
+     "cdk-hnb659fds-assets-268552146578-us-east-1"
+    ],
+    "SourceObjectKeys": [
+     "d290025e7177bc31025831593e2c7199c8e9724e45b18ae49aad2a15cf4e2bff.zip"
+    ],
+    "DestinationBucketName": {
+     "Ref": "FrontendBucketEFE2E19C"
+    },
+    "WaitForDistributionInvalidation": true,
+    "Prune": true,
+    "DistributionId": {
+     "Ref": "FrontendDistributionCFDistribution49296430"
+    },
+    "DistributionPaths": [
+     "/*"
+    ],
+    "OutputObjectKeys": true
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/FrontendDeployment/CustomResource/Default"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/Resource"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:s3:::cdk-hnb659fds-assets-268552146578-us-east-1",
+        "arn:aws:s3:::cdk-hnb659fds-assets-268552146578-us-east-1/*"
+       ]
+      },
+      {
+       "Action": [
+        "s3:Abort*",
+        "s3:DeleteObject*",
+        "s3:GetBucket*",
+        "s3:GetObject*",
+        "s3:List*",
+        "s3:PutObject",
+        "s3:PutObjectLegalHold",
+        "s3:PutObjectRetention",
+        "s3:PutObjectTagging",
+        "s3:PutObjectVersionTagging"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "FrontendBucketEFE2E19C",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "FrontendBucketEFE2E19C",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "cloudfront:CreateInvalidation",
+        "cloudfront:GetInvalidation"
+       ],
+       "Effect": "Allow",
+       "Resource": "*"
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "Roles": [
+     {
+      "Ref": "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C81C01536": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
+     "S3Key": "3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "AWS_CA_BUNDLE": "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem"
+     }
+    },
+    "Handler": "index.handler",
+    "Layers": [
+     {
+      "Ref": "FrontendDeploymentAwsCliLayer77737BA0"
+     }
+    ],
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.13",
+    "Timeout": 900
+   },
+   "DependsOn": [
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRoleDefaultPolicy88902FDF",
+    "CustomCDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756CServiceRole89A01265"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/Custom::CDKBucketDeployment8693BB64968944B69AAFB0CC9EB8756C/Resource",
+    "aws:asset:path": "asset.3423a042b818e31c1e34a19d6689ab2e5f9b70fcbe9e71df66f241b20a200bd9",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22Py3KDMAxFvyV7R01JNl0mfewyTaH7jACVOIBNkRyG8fjfOxj6WHR1j640V1ICSbKDzQoHXhdlvW50Dj4TLGqFA599ORpsbZmDf8e8IfX4YSIExZ8M/s2Ri2aEoBps8xLBvzhTiLZmav3w842MZNb1BR2x67Sppvb/7on6VjNra4LS2IJP7bw96sk2uhjjXKSgeHtGZhKG/SSKt3BwRU1yQCaFna5QaMARfEos+07HrAWfqGvs2JKRyf1TZYJV3DpDShzvjJnfxRI085HkYsvJmimE37l42BS0vPjqpHMSlLElwZXvbskG7h9gt7qy1uveGdEtQTrrF+3gBxmoAQAA"
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22SwW7bMAyGn6V3RevS7bBjmq6nFsuSYTsGtMVmbGTJE6kYhqB3HyS7SVD0xI8/hZ+UqKVeLr/q2xsYeNGa48JSo9NOoD0qGHifzOig86bR6Rc0FtX6xVXIiv+xTj8jxipWyMpC1xjQ6TG6Vsi7Ujrz9xM62fkYWnyGvid3KOWP1Q2GjphniycYMfzGUPMduYNF8WfjrAg6nbZ+mq/GjbfUjtWpUlZ8t0/AjMJ6VYIy2Fs/duhE38f2iPJwFsppnSb1HhjVhMVupilculznWUFPBxAcYNRpiyyrnupkM14aFfUq2wkc6h0m2CLXd6kjPKP89aYUZ3qrzs6Vs2qtj+YleCc6rQs/Fv6DzQOxBGri21qu85wvbvVxSv95Ez+i9FHUOrL47qOe70qb4E9kMNShp/+wt2V/exi4taRXA68t1ZVm5bxB/cqfTstb/fmb/nLzykSLEJ1Qh3o7xf+zrkYupQIAAA=="
    },
    "Metadata": {
     "aws:cdk:path": "IndraStack/CDKMetadata/Default"
@@ -639,6 +1672,22 @@
   "UsageQueueUrl": {
    "Value": {
     "Ref": "UsageQueueBC42F962"
+   }
+  },
+  "FrontendUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Fn::GetAtt": [
+        "FrontendDistributionCFDistribution49296430",
+        "DomainName"
+       ]
+      }
+     ]
+    ]
    }
   }
  },
