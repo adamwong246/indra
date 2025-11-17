@@ -1,0 +1,36 @@
+{
+  "version": "48.0.0",
+  "files": {
+    "9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d": {
+      "displayName": "ProcessUsage/Code",
+      "source": {
+        "path": "asset.9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "268552146578-us-east-1-407e0203": {
+          "bucketName": "cdk-hnb659fds-assets-268552146578-us-east-1",
+          "objectKey": "9018cf8f206a340784e105ae2ef745ef27fb82da317eac03e2418d5a3698279d.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::268552146578:role/cdk-hnb659fds-file-publishing-role-268552146578-us-east-1"
+        }
+      }
+    },
+    "caabf3c0a765a8f41cb9b88765e92ed1541f966a8b7cd3cd0cc0d0702036ca04": {
+      "displayName": "IndraStack Template",
+      "source": {
+        "path": "IndraStack.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "268552146578-us-east-1-40512e39": {
+          "bucketName": "cdk-hnb659fds-assets-268552146578-us-east-1",
+          "objectKey": "caabf3c0a765a8f41cb9b88765e92ed1541f966a8b7cd3cd0cc0d0702036ca04.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::268552146578:role/cdk-hnb659fds-file-publishing-role-268552146578-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

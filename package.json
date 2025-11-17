@@ -1,10 +1,48 @@
 {
   "name": "indra",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/index.js",
   "author": "adam wong <adamwong246@gmail.com>",
   "license": "MIT",
   "dependencies": {
-    "testeranto": "^0.205.0"
+    "@aws-sdk/client-dynamodb": "^3.450.0",
+    "@aws-sdk/client-sqs": "^3.450.0",
+    "@aws-sdk/client-sts": "^3.450.0",
+    "@aws-sdk/lib-dynamodb": "^3.450.0",
+    "aws-cdk-lib": "^2.100.0",
+    "bcryptjs": "^3.0.3",
+    "constructs": "^10.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "source-map-support": "^0.5.21",
+    "testeranto": "^0.205.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.119",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.5",
+    "@types/node": "^20.0.0",
+    "@types/react": "^19.2.5",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.19.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:frontend": "esbuild frontend/src/main.tsx --bundle --outfile=frontend-dist/main.js --format=esm --platform=browser && cp frontend/index.html frontend-dist/ && cp frontend/src/index.css frontend-dist/",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "dev:frontend": "npm run build:frontend && python3 -m http.server 8000 --directory frontend-dist",
+    "watch:frontend": "esbuild frontend/src/main.tsx --bundle --outfile=frontend-dist/main.js --format=esm --platform=browser --watch",
+    "test": "testeranto",
+    "deploy": "npm run build && cdk deploy",
+    "deploy:frontend": "npm run build:frontend && echo 'Deploy frontend to S3/CloudFront'",
+    "synth": "cdk synth",
+    "diff": "cdk diff",
+    "aws:login": "ts-node src/scripts/awsConsoleLogin.ts",
+    "aws:console": "aws console"
   }
 }
