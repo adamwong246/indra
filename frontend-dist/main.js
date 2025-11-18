@@ -23564,7 +23564,11 @@ var App = () => {
     token: null
   });
   const [showLogin, setShowLogin] = (0, import_react.useState)(true);
+  const [showConfirmation, setShowConfirmation] = (0, import_react.useState)(false);
+  const [pendingEmail, setPendingEmail] = (0, import_react.useState)("");
+  const [confirmationCode, setConfirmationCode] = (0, import_react.useState)("");
   const [apiUrl, setApiUrl] = (0, import_react.useState)("");
+  const [testingConnection, setTestingConnection] = (0, import_react.useState)(false);
   const [formData, setFormData] = (0, import_react.useState)({
     email: "",
     password: "",
@@ -23577,8 +23581,41 @@ var App = () => {
   });
   const [userId, setUserId] = (0, import_react.useState)("");
   const [userUsage, setUserUsage] = (0, import_react.useState)(null);
+  const [userCosts, setUserCosts] = (0, import_react.useState)(null);
   const [loading, setLoading] = (0, import_react.useState)(false);
   const [message, setMessage] = (0, import_react.useState)("");
+  const [triggerLoading, setTriggerLoading] = (0, import_react.useState)(false);
+  const [triggerMessage, setTriggerMessage] = (0, import_react.useState)("");
+  const testApiConnection = async () => {
+    if (!apiUrl) {
+      setMessage("Please enter an API URL first");
+      return;
+    }
+    setTestingConnection(true);
+    setMessage("");
+    try {
+      const testUrl = `${apiUrl.replace(/\/$/, "")}/auth/login`;
+      console.log("Testing API connection to:", testUrl);
+      const response = await fetch(testUrl, {
+        method: "OPTIONS",
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Request-Method": "POST",
+          "Access-Control-Request-Headers": "Content-Type"
+        }
+      });
+      if (response.status === 200) {
+        setMessage("\u2705 API is reachable! CORS is configured correctly.");
+      } else {
+        setMessage(`\u26A0\uFE0F API responded with status: ${response.status}. The API might be reachable but CORS configuration may be incorrect.`);
+      }
+    } catch (error) {
+      console.error("API connection test failed:", error);
+      setMessage("\u274C API is not reachable. Please check:\n1. The API Gateway URL is correct\n2. The stack is deployed\n3. Your internet connection\n\nTo fix this:\n1. Run: npm run deploy:test (or deploy:prod)\n2. Copy the new API URL from deployment output\n3. Update this field");
+    } finally {
+      setTestingConnection(false);
+    }
+  };
   (0, import_react.useEffect)(() => {
     const storedAuth = localStorage.getItem("indra-auth");
     const storedApiUrl = localStorage.getItem("indra-api-url");
@@ -23616,30 +23653,47 @@ var App = () => {
     setMessage("");
     try {
       const endpoint = showLogin ? "login" : "signup";
-      const response = await fetch(`${apiUrl}/auth/${endpoint}`, {
+      const url = `${apiUrl.replace(/\/$/, "")}/auth/${endpoint}`;
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify(formData)
       });
-      const data = await response.json();
       if (response.ok) {
-        const newAuth = {
-          isAuthenticated: true,
-          user: {
-            userId: data.userId,
-            email: data.email,
-            name: data.name
-          },
-          token: data.token
-        };
-        setAuth(newAuth);
-        localStorage.setItem("indra-auth", JSON.stringify(newAuth));
-        localStorage.setItem("indra-api-url", apiUrl);
-        setMessage(showLogin ? "Login successful!" : "Account created successfully!");
-        setFormData({ email: "", password: "", name: "" });
+        const data = await response.json();
+        if (showLogin) {
+          const newAuth = {
+            isAuthenticated: true,
+            user: {
+              userId: data.userId,
+              email: data.email,
+              name: data.name
+            },
+            token: data.token,
+            refreshToken: data.refreshToken,
+            idToken: data.idToken
+          };
+          setAuth(newAuth);
+          localStorage.setItem("indra-auth", JSON.stringify(newAuth));
+          localStorage.setItem("indra-api-url", apiUrl);
+          setMessage("Login successful!");
+          setFormData({ email: "", password: "", name: "" });
+        } else {
+          if (data.needsConfirmation) {
+            setPendingEmail(formData.email);
+            setShowConfirmation(true);
+            setMessage(data.message || "Please check your email for the confirmation code");
+            setFormData({ ...formData, password: "" });
+          } else {
+            setMessage("Account created successfully! Please sign in.");
+            setShowLogin(true);
+            setFormData({ email: "", password: "", name: "" });
+          }
+        }
       } else {
+        const data = await response.json();
         setMessage(`Error: ${data.error || "Authentication failed"}`);
       }
     } catch (error) {
@@ -23661,7 +23715,8 @@ var App = () => {
     setLoading(true);
     setMessage("");
     try {
-      const response = await fetch(`${apiUrl}/usage`, {
+      const url = `${apiUrl.replace(/\/$/, "")}/usage`;
+      const response = await fetch(url, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
@@ -23689,21 +23744,59 @@ var App = () => {
     setLoading(true);
     setMessage("");
     try {
-      const response = await fetch(`${apiUrl}/usage/${userId}`);
-      if (response.ok) {
-        const data = await response.json();
+      const [usageResponse, costsResponse] = await Promise.all([
+        fetch(`${apiUrl.replace(/\/$/, "")}/usage/${userId}`),
+        fetch(`${apiUrl.replace(/\/$/, "")}/costs/${userId}`)
+      ]);
+      if (usageResponse.ok) {
+        const data = await usageResponse.json();
         setUserUsage(data);
         setMessage("Usage data loaded successfully!");
       } else {
-        const error = await response.json();
+        const error = await usageResponse.json();
         setMessage(`Error: ${error.error}`);
         setUserUsage(null);
+      }
+      if (costsResponse.ok) {
+        const costsData = await costsResponse.json();
+        setUserCosts(costsData);
+      } else {
+        setUserCosts(null);
       }
     } catch (error) {
       setMessage("Failed to fetch usage data");
       setUserUsage(null);
+      setUserCosts(null);
     } finally {
       setLoading(false);
+    }
+  };
+  const triggerCostProcessing = async () => {
+    if (!apiUrl || !auth.token) {
+      setTriggerMessage("Please ensure you are logged in and API URL is set");
+      return;
+    }
+    setTriggerLoading(true);
+    setTriggerMessage("");
+    try {
+      const url = `${apiUrl.replace(/\/$/, "")}/costs/process`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${auth.token}`
+        }
+      });
+      const data = await response.json();
+      if (response.ok) {
+        setTriggerMessage(`\u2705 ${data.message} (Job ID: ${data.jobId})`);
+      } else {
+        setTriggerMessage(`\u274C Error: ${data.error}`);
+      }
+    } catch (error) {
+      setTriggerMessage("\u274C Failed to trigger cost processing - check API URL");
+    } finally {
+      setTriggerLoading(false);
     }
   };
   const formatBytes = (bytes) => {
@@ -23720,6 +23813,122 @@ var App = () => {
       currency: "USD"
     }).format(amount);
   };
+  if (showConfirmation) {
+    const handleConfirmation = async (e) => {
+      e.preventDefault();
+      if (!confirmationCode) {
+        setMessage("Please enter the confirmation code");
+        return;
+      }
+      setLoading(true);
+      setMessage("");
+      try {
+        const url = `${apiUrl.replace(/\/$/, "")}/auth/confirm`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: pendingEmail,
+            confirmationCode
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setMessage("Account confirmed successfully! You can now sign in.");
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setFormData({ email: pendingEmail, password: "", name: "" });
+        } else {
+          setMessage(`Error: ${data.error || "Confirmation failed"}`);
+        }
+      } catch (error) {
+        setMessage("Network error: Unable to confirm account");
+      } finally {
+        setLoading(false);
+      }
+    };
+    const resendConfirmationCode = async () => {
+      setLoading(true);
+      setMessage("");
+      try {
+        const url = `${apiUrl.replace(/\/$/, "")}/auth/resend-confirmation`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: pendingEmail
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setMessage("Confirmation code sent successfully! Check your email.");
+        } else {
+          setMessage(`Error: ${data.error || "Failed to resend code"}`);
+        }
+      } catch (error) {
+        setMessage("Network error: Unable to resend confirmation code");
+      } finally {
+        setLoading(false);
+      }
+    };
+    return /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-container" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-header" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Confirm Your Account"), /* @__PURE__ */ import_react.default.createElement("p", null, "Enter the confirmation code sent to your email")), /* @__PURE__ */ import_react.default.createElement("form", { onSubmit: handleConfirmation, className: "auth-form" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Email"), /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        type: "email",
+        value: pendingEmail,
+        disabled: true,
+        className: "api-url-input"
+      }
+    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Confirmation Code"), /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        type: "text",
+        value: confirmationCode,
+        onChange: (e) => setConfirmationCode(e.target.value),
+        placeholder: "Enter 6-digit code",
+        required: true,
+        maxLength: 6
+      }
+    ), /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: resendConfirmationCode,
+        disabled: loading,
+        className: "auth-switch-btn",
+        style: { fontSize: "12px", marginTop: "8px" }
+      },
+      "Resend Code"
+    )), /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "submit",
+        disabled: loading,
+        className: "auth-submit-btn"
+      },
+      loading ? /* @__PURE__ */ import_react.default.createElement("span", { className: "loading" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "spinner" }), "Confirming...") : "Confirm Account"
+    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-footer" }, /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setMessage("");
+        },
+        className: "auth-switch-btn"
+      },
+      "Back to Sign In"
+    )), message && /* @__PURE__ */ import_react.default.createElement("div", { className: `auth-message ${message.includes("Error") ? "error" : "success"}` }, message)));
+  }
   if (!auth.isAuthenticated) {
     return /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-container" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-header" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Indra Social Network"), /* @__PURE__ */ import_react.default.createElement("p", null, "Connect and share with your network")), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "API Gateway URL:"), /* @__PURE__ */ import_react.default.createElement(
       "input",
@@ -23730,6 +23939,22 @@ var App = () => {
         placeholder: "https://{api-id}.execute-api.{region}.amazonaws.com/prod",
         className: "api-url-input"
       }
+    ), /* @__PURE__ */ import_react.default.createElement("small", { className: "api-url-hint" }, "Make sure to include /prod at the end of the URL"), /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: testApiConnection,
+        disabled: testingConnection || !apiUrl,
+        className: "test-api-btn",
+        style: {
+          marginTop: "8px",
+          fontSize: "12px",
+          padding: "4px 8px",
+          backgroundColor: "#28a745",
+          width: "100%"
+        }
+      },
+      testingConnection ? "Testing..." : "Test API Connection"
     )), /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-tabs" }, /* @__PURE__ */ import_react.default.createElement(
       "button",
       {
@@ -23793,6 +24018,86 @@ var App = () => {
       showLogin ? "Sign Up" : "Sign In"
     ))), message && /* @__PURE__ */ import_react.default.createElement("div", { className: `auth-message ${message.includes("Error") ? "error" : "success"}` }, message)));
   }
+  if (showConfirmation) {
+    const handleConfirmation = async (e) => {
+      e.preventDefault();
+      if (!confirmationCode) {
+        setMessage("Please enter the confirmation code");
+        return;
+      }
+      setLoading(true);
+      setMessage("");
+      try {
+        const url = `${apiUrl.replace(/\/$/, "")}/auth/confirm`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: pendingEmail,
+            confirmationCode
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setMessage("Account confirmed successfully! You can now sign in.");
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setFormData({ email: pendingEmail, password: "", name: "" });
+        } else {
+          setMessage(`Error: ${data.error || "Confirmation failed"}`);
+        }
+      } catch (error) {
+        setMessage("Network error: Unable to confirm account");
+      } finally {
+        setLoading(false);
+      }
+    };
+    return /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-container" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-header" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Confirm Your Account"), /* @__PURE__ */ import_react.default.createElement("p", null, "Enter the confirmation code sent to your email")), /* @__PURE__ */ import_react.default.createElement("form", { onSubmit: handleConfirmation, className: "auth-form" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Email"), /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        type: "email",
+        value: pendingEmail,
+        disabled: true,
+        className: "api-url-input"
+      }
+    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Confirmation Code"), /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        type: "text",
+        value: confirmationCode,
+        onChange: (e) => setConfirmationCode(e.target.value),
+        placeholder: "Enter 6-digit code",
+        required: true,
+        maxLength: 6
+      }
+    )), /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "submit",
+        disabled: loading,
+        className: "auth-submit-btn"
+      },
+      loading ? /* @__PURE__ */ import_react.default.createElement("span", { className: "loading" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "spinner" }), "Confirming...") : "Confirm Account"
+    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "auth-footer" }, /* @__PURE__ */ import_react.default.createElement(
+      "button",
+      {
+        type: "button",
+        onClick: () => {
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setMessage("");
+        },
+        className: "auth-switch-btn"
+      },
+      "Back to Sign In"
+    )), message && /* @__PURE__ */ import_react.default.createElement("div", { className: `auth-message ${message.includes("Error") ? "error" : "success"}` }, message)));
+  }
   return /* @__PURE__ */ import_react.default.createElement("div", { className: "container" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "header" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Indra Social Network Dashboard"), /* @__PURE__ */ import_react.default.createElement("div", { className: "user-info" }, "Welcome, ", auth.user?.name, " (", auth.user?.email, ")", /* @__PURE__ */ import_react.default.createElement("button", { onClick: logout, className: "logout-button" }, "Logout"))), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "API Gateway URL:"), /* @__PURE__ */ import_react.default.createElement(
     "input",
     {
@@ -23801,6 +24106,22 @@ var App = () => {
       onChange: (e) => setApiUrl(e.target.value),
       placeholder: "https://{api-id}.execute-api.{region}.amazonaws.com/prod"
     }
+  ), /* @__PURE__ */ import_react.default.createElement(
+    "button",
+    {
+      type: "button",
+      onClick: testApiConnection,
+      disabled: testingConnection || !apiUrl,
+      className: "test-api-btn",
+      style: {
+        marginTop: "8px",
+        fontSize: "12px",
+        padding: "4px 8px",
+        backgroundColor: "#28a745",
+        width: "100%"
+      }
+    },
+    testingConnection ? "Testing..." : "Test API Connection"
   )), /* @__PURE__ */ import_react.default.createElement("div", { className: "usage-section" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Record Usage"), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement("label", null, "User ID:"), /* @__PURE__ */ import_react.default.createElement(
     "input",
     {
@@ -23835,7 +24156,15 @@ var App = () => {
       onChange: (e) => setUserId(e.target.value),
       placeholder: "Enter user ID to query"
     }
-  )), /* @__PURE__ */ import_react.default.createElement("button", { onClick: getUserUsage, disabled: loading }, loading ? "Loading..." : "Get Usage"), userUsage && /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-section" }, /* @__PURE__ */ import_react.default.createElement("h3", null, "Usage for ", userUsage.userId), /* @__PURE__ */ import_react.default.createElement("div", { className: "usage-metrics" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Posts:"), " ", userUsage.usage.posts), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Storage:"), " ", formatBytes(userUsage.usage.storage)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "API Calls:"), " ", userUsage.usage.apiCalls), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Messages:"), " ", userUsage.usage.messages)), /* @__PURE__ */ import_react.default.createElement("h4", null, "Billing Information"), /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-metrics" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Base Charges:"), " ", formatCurrency(userUsage.billing.baseCharges)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric total" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Total Charges (with 10% fee):"), " ", formatCurrency(userUsage.billing.totalCharges))))), message && /* @__PURE__ */ import_react.default.createElement("div", { className: message.includes("Error") ? "error" : "success" }, message));
+  )), /* @__PURE__ */ import_react.default.createElement("button", { onClick: getUserUsage, disabled: loading }, loading ? "Loading..." : "Get Usage"), userUsage && /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-section" }, /* @__PURE__ */ import_react.default.createElement("h3", null, "Usage for ", userUsage.userId), /* @__PURE__ */ import_react.default.createElement("div", { className: "usage-metrics" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Posts:"), " ", userUsage.usage.posts), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Storage:"), " ", formatBytes(userUsage.usage.storage)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "API Calls:"), " ", userUsage.usage.apiCalls), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Messages:"), " ", userUsage.usage.messages)), /* @__PURE__ */ import_react.default.createElement("h4", null, "Billing Information"), /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-metrics" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Base Charges:"), " ", formatCurrency(userUsage.billing.baseCharges)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric total" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Total Charges (with 10% fee):"), " ", formatCurrency(userUsage.billing.totalCharges)))), userCosts && /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-section" }, /* @__PURE__ */ import_react.default.createElement("h3", null, "AWS Costs for ", userCosts.userId), /* @__PURE__ */ import_react.default.createElement("div", { className: "billing-metrics" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Total AWS Costs:"), " ", formatCurrency(userCosts.totalCost)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Indra Fee (10%):"), " ", formatCurrency(userCosts.indraFee)), /* @__PURE__ */ import_react.default.createElement("div", { className: "metric total" }, /* @__PURE__ */ import_react.default.createElement("strong", null, "Total with Fee:"), " ", formatCurrency(userCosts.totalWithFee))), userCosts.costByService && Object.keys(userCosts.costByService).length > 0 && /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("h4", null, "Costs by Service"), /* @__PURE__ */ import_react.default.createElement("div", { className: "usage-metrics" }, Object.entries(userCosts.costByService).map(([service, cost]) => /* @__PURE__ */ import_react.default.createElement("div", { key: service, className: "metric" }, /* @__PURE__ */ import_react.default.createElement("strong", null, service, ":"), " ", formatCurrency(cost))))))), /* @__PURE__ */ import_react.default.createElement("div", { className: "usage-section" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Manual Cost Processing"), /* @__PURE__ */ import_react.default.createElement("p", null, "Trigger the AWS cost collection job manually. This normally runs daily at 2 AM."), /* @__PURE__ */ import_react.default.createElement("div", { className: "form-group" }, /* @__PURE__ */ import_react.default.createElement(
+    "button",
+    {
+      onClick: triggerCostProcessing,
+      disabled: triggerLoading || !auth.token,
+      className: "trigger-button"
+    },
+    triggerLoading ? "\u{1F504} Triggering..." : "\u{1F680} Trigger Cost Processing"
+  )), triggerMessage && /* @__PURE__ */ import_react.default.createElement("div", { className: triggerMessage.includes("\u2705") ? "success" : "error" }, triggerMessage)), message && /* @__PURE__ */ import_react.default.createElement("div", { className: message.includes("Error") ? "error" : "success" }, message));
 };
 var App_default = App;
 

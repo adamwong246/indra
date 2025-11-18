@@ -155,6 +155,13 @@ button:hover {
   display: block;
 }
 
+.api-url-hint {
+  color: #666;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
 .auth-submit-btn {
   width: 100%;
   padding: 12px;

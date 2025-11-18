@@ -38,11 +38,15 @@ var DynamoDBUsageAggregator = class extends UsageAggregator {
     super();
     const client = new import_client_dynamodb.DynamoDBClient({});
     this.docClient = import_lib_dynamodb.DynamoDBDocumentClient.from(client);
-    this.tableName = process.env.USAGE_TABLE_NAME;
+    this.usageTableName = process.env.USAGE_TABLE_NAME;
+    this.costTableName = process.env.COST_TABLE_NAME;
+    console.log(`DynamoDBUsageAggregator initialized - Environment: ${process.env.STAGE || "unknown"}`);
+    console.log(`Usage Table: ${this.usageTableName}`);
+    console.log(`Cost Table: ${this.costTableName}`);
   }
   async getUserUsage(userId) {
     const result = await this.docClient.send(new import_lib_dynamodb.GetCommand({
-      TableName: this.tableName,
+      TableName: this.usageTableName,
       Key: { userId }
     }));
     if (!result.Item) {
@@ -64,7 +68,7 @@ var DynamoDBUsageAggregator = class extends UsageAggregator {
     };
     usage[event.metric] += event.amount;
     await this.docClient.send(new import_lib_dynamodb.UpdateCommand({
-      TableName: this.tableName,
+      TableName: this.usageTableName,
       Key: { userId: event.userId },
       UpdateExpression: "SET #usage = :usage, lastUpdated = :lastUpdated",
       ExpressionAttributeNames: {
@@ -78,9 +82,55 @@ var DynamoDBUsageAggregator = class extends UsageAggregator {
   }
   async resetUsage(userId) {
     await this.docClient.send(new import_lib_dynamodb.DeleteCommand({
-      TableName: this.tableName,
+      TableName: this.usageTableName,
       Key: { userId }
     }));
+  }
+  // Cost-related methods
+  async updateCostAggregation(costEvent) {
+    const periodStart = this.getBillingPeriodStart(costEvent.timestamp);
+    const periodEnd = this.getBillingPeriodEnd(costEvent.timestamp);
+    const existing = await this.getUserCosts(costEvent.userId, periodStart);
+    const costByService = existing?.costByService || {};
+    const currentServiceCost = costByService[costEvent.service] || 0;
+    costByService[costEvent.service] = currentServiceCost + costEvent.cost;
+    const totalCost = (existing?.totalCost || 0) + costEvent.cost;
+    await this.docClient.send(new import_lib_dynamodb.UpdateCommand({
+      TableName: this.costTableName,
+      Key: {
+        userId: costEvent.userId,
+        periodStart
+      },
+      UpdateExpression: "SET totalCost = :totalCost, costByService = :costByService, periodEnd = :periodEnd, currency = :currency",
+      ExpressionAttributeValues: {
+        ":totalCost": totalCost,
+        ":costByService": costByService,
+        ":periodEnd": periodEnd,
+        ":currency": costEvent.currency
+      }
+    }));
+  }
+  async getUserCosts(userId, periodStart) {
+    const targetPeriodStart = periodStart || this.getCurrentBillingPeriodStart();
+    const result = await this.docClient.send(new import_lib_dynamodb.GetCommand({
+      TableName: this.costTableName,
+      Key: {
+        userId,
+        periodStart: targetPeriodStart
+      }
+    }));
+    return result.Item || null;
+  }
+  getBillingPeriodStart(timestamp) {
+    const date = new Date(timestamp);
+    return new Date(date.getFullYear(), date.getMonth(), 1).getTime();
+  }
+  getBillingPeriodEnd(timestamp) {
+    const date = new Date(timestamp);
+    return new Date(date.getFullYear(), date.getMonth() + 1, 0, 23, 59, 59, 999).getTime();
+  }
+  getCurrentBillingPeriodStart() {
+    return this.getBillingPeriodStart(Date.now());
   }
 };
 
@@ -4131,6 +4181,15 @@ var UsageEventSchema = external_exports.object({
   metric: external_exports.enum(["posts", "storage", "apiCalls", "messages"]),
   amount: external_exports.number().positive(),
   timestamp: external_exports.number().optional()
+});
+var AWSCostEventSchema = external_exports.object({
+  userId: external_exports.string(),
+  service: external_exports.string(),
+  cost: external_exports.number().positive(),
+  currency: external_exports.string().length(3),
+  timestamp: external_exports.number(),
+  region: external_exports.string().optional(),
+  resourceId: external_exports.string().optional()
 });
 
 // src/infrastructure/UsageProcessor.ts

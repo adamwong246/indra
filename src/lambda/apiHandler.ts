@@ -1,8 +1,9 @@
 import { APIGatewayProxyEvent, APIGatewayProxyResult } from 'aws-lambda';
 import { DynamoDBUsageAggregator } from '../infrastructure/DynamoDBUsageAggregator';
 import { BillingCalculator } from '../infrastructure/BillingCalculator';
-import { AuthService } from '../infrastructure/AuthService';
+import { CognitoAuthService } from '../infrastructure/CognitoAuthService';
 import { LoginSchema, SignupSchema } from '../types/auth';
+import { LambdaClient, InvokeCommand } from '@aws-sdk/client-lambda';
 
 const usageAggregator = new DynamoDBUsageAggregator();
 const billingCalculator = new BillingCalculator({
@@ -31,6 +32,28 @@ const addCorsHeaders = (response: APIGatewayProxyResult): APIGatewayProxyResult 
 };
 
 export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayProxyResult> => {
+    console.log(`🚀 API Handler invoked - Environment: ${process.env.STAGE || 'unknown'}`);
+    console.log('📝 Request details:', JSON.stringify({
+        method: event.httpMethod,
+        path: event.resource,
+        pathParameters: event.pathParameters,
+        queryStringParameters: event.queryStringParameters,
+        stage: process.env.STAGE,
+        environment: process.env.NODE_ENV,
+        functionName: process.env.AWS_LAMBDA_FUNCTION_NAME,
+        region: process.env.AWS_REGION,
+    }, null, 2));
+    
+    // Log environment variables (without sensitive values)
+    console.log('🔧 Environment config:', {
+        STAGE: process.env.STAGE,
+        NODE_ENV: process.env.NODE_ENV,
+        USAGE_TABLE_NAME: process.env.USAGE_TABLE_NAME ? 'SET' : 'NOT SET',
+        COST_TABLE_NAME: process.env.COST_TABLE_NAME ? 'SET' : 'NOT SET',
+        USER_POOL_ID: process.env.USER_POOL_ID ? 'SET' : 'NOT SET',
+        USER_POOL_CLIENT_ID: process.env.USER_POOL_CLIENT_ID ? 'SET' : 'NOT SET',
+    });
+    
     // Handle OPTIONS request for CORS preflight
     if (event.httpMethod === 'OPTIONS') {
         return addCorsHeaders({
@@ -38,13 +61,6 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             body: '',
         });
     }
-    
-    console.log('API Handler invoked:', {
-        method: event.httpMethod,
-        path: event.resource,
-        pathParameters: event.pathParameters,
-        queryStringParameters: event.queryStringParameters,
-    });
     
     const method = event.httpMethod;
     const path = event.resource;
@@ -69,20 +85,23 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             const signupRequest = SignupSchema.parse(body);
             console.log('Validated signup request:', signupRequest);
             
-            const authService = new AuthService(process.env.JWT_SECRET, process.env.PASSWORD_SALT);
-            console.log('AuthService created');
+            const authService = new CognitoAuthService();
+            console.log('CognitoAuthService created');
             
-            const authResponse = await authService.signup(signupRequest);
-            console.log('Signup successful:', { userId: authResponse.userId });
-            
+            const signupResponse = await authService.signup(signupRequest);
+            console.log('Signup successful:', { userId: signupResponse.userId });
+
             return addCorsHeaders({
                 statusCode: 201,
-                body: JSON.stringify(authResponse),
+                body: JSON.stringify({
+                    ...signupResponse,
+                    message: 'Please check your email for confirmation code'
+                }),
             });
         } catch (error) {
             console.error('Signup error:', error);
             if (error instanceof Error) {
-                if (error.message.includes('ConditionalCheckFailed')) {
+                if (error.message.includes('Email already exists')) {
                     return addCorsHeaders({ 
                         statusCode: 409, 
                         body: JSON.stringify({ error: 'Email already exists' }) 
@@ -98,6 +117,85 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             return addCorsHeaders({ 
                 statusCode: 400, 
                 body: JSON.stringify({ error: error instanceof Error ? error.message : 'Invalid request' }) 
+            });
+        }
+    }
+
+    // Handle POST /auth/resend-confirmation
+    if (method === 'POST' && path === '/auth/resend-confirmation') {
+        try {
+            console.log('Processing resend confirmation request');
+            
+            if (!event.body) {
+                return addCorsHeaders({ 
+                    statusCode: 400, 
+                    body: JSON.stringify({ error: 'Missing request body' }) 
+                });
+            }
+            
+            const body = JSON.parse(event.body);
+            const { email } = body;
+            
+            if (!email) {
+                return addCorsHeaders({ 
+                    statusCode: 400, 
+                    body: JSON.stringify({ error: 'Email is required' }) 
+                });
+            }
+            
+            const authService = new CognitoAuthService();
+            await authService.resendConfirmationCode(email);
+            
+            return addCorsHeaders({
+                statusCode: 200,
+                body: JSON.stringify({ message: 'Confirmation code sent successfully' }),
+            });
+        } catch (error) {
+            console.error('Resend confirmation error:', error);
+            return addCorsHeaders({ 
+                statusCode: 400, 
+                body: JSON.stringify({ error: error instanceof Error ? error.message : 'Failed to resend code' }) 
+            });
+        }
+    }
+
+    // Handle POST /auth/confirm
+    if (method === 'POST' && path === '/auth/confirm') {
+        try {
+            console.log('Processing confirmation request');
+            
+            if (!event.body) {
+                return addCorsHeaders({ 
+                    statusCode: 400, 
+                    body: JSON.stringify({ error: 'Missing request body' }) 
+                });
+            }
+            
+            const body = JSON.parse(event.body);
+            const { email, confirmationCode } = body;
+            
+            if (!email || !confirmationCode) {
+                return addCorsHeaders({ 
+                    statusCode: 400, 
+                    body: JSON.stringify({ error: 'Email and confirmation code are required' }) 
+                });
+            }
+            
+            const authService = new CognitoAuthService();
+            await authService.confirmSignup(email, confirmationCode);
+
+            return addCorsHeaders({
+                statusCode: 200,
+                body: JSON.stringify({ 
+                    message: 'Account confirmed successfully',
+                    email: email,
+                }),
+            });
+        } catch (error) {
+            console.error('Confirmation error:', error);
+            return addCorsHeaders({ 
+                statusCode: 400, 
+                body: JSON.stringify({ error: error instanceof Error ? error.message : 'Invalid confirmation code' }) 
             });
         }
     }
@@ -118,7 +216,7 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             console.log('Parsed login body:', body);
             
             const loginRequest = LoginSchema.parse(body);
-            const authService = new AuthService(process.env.JWT_SECRET, process.env.PASSWORD_SALT);
+            const authService = new CognitoAuthService();
             const authResponse = await authService.login(loginRequest);
             
             return addCorsHeaders({
@@ -195,6 +293,142 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             return addCorsHeaders({
                 statusCode: 500,
                 body: JSON.stringify({ error: 'Failed to record usage' }),
+            });
+        }
+    }
+    // Handle GET /costs/{userId}
+    else if (method === 'GET' && path === '/costs/{userId}') {
+        const userId = event.pathParameters?.userId;
+        
+        if (!userId) {
+            return addCorsHeaders({
+                statusCode: 400,
+                body: JSON.stringify({ error: 'Missing userId' }),
+            });
+        }
+
+        try {
+            const userCosts = await usageAggregator.getUserCosts(userId);
+            
+            if (!userCosts) {
+                return addCorsHeaders({
+                    statusCode: 404,
+                    body: JSON.stringify({ error: 'User costs not found' }),
+                });
+            }
+            
+            // Add 10% fee to AWS costs
+            const totalWithFee = userCosts.totalCost * 1.1;
+            const indraFee = userCosts.totalCost * 0.1;
+            
+            return addCorsHeaders({
+                statusCode: 200,
+                body: JSON.stringify({
+                    ...userCosts,
+                    totalWithFee,
+                    indraFee,
+                }),
+            });
+        } catch (error) {
+            console.error('Error fetching costs:', error);
+            return addCorsHeaders({
+                statusCode: 500,
+                body: JSON.stringify({ error: 'Internal server error' }),
+            });
+        }
+    }
+    // Handle POST /costs
+    else if (method === 'POST' && path === '/costs') {
+        try {
+            if (!event.body) {
+                return addCorsHeaders({
+                    statusCode: 400,
+                    body: JSON.stringify({ error: 'Missing request body' }),
+                });
+            }
+            
+            const costEvent = JSON.parse(event.body);
+            // Validate the cost event structure
+            if (!costEvent.userId || !costEvent.service || !costEvent.cost || !costEvent.currency) {
+                return addCorsHeaders({
+                    statusCode: 400,
+                    body: JSON.stringify({ error: 'Invalid cost event data' }),
+                });
+            }
+            
+            await usageAggregator.updateCostAggregation({
+                ...costEvent,
+                timestamp: costEvent.timestamp || Date.now()
+            });
+            
+            return addCorsHeaders({
+                statusCode: 200,
+                body: JSON.stringify({ message: 'Cost recorded successfully' }),
+            });
+        } catch (error) {
+            console.error('Error recording cost:', error);
+            return addCorsHeaders({
+                statusCode: 500,
+                body: JSON.stringify({ error: 'Failed to record cost' }),
+            });
+        }
+    }
+    // Handle POST /costs/process
+    else if (method === 'POST' && path === '/costs/process') {
+        try {
+            // Verify authorization - only allow authenticated users
+            const authHeader = event.headers?.Authorization || event.headers?.authorization;
+            
+            if (!authHeader || !authHeader.startsWith('Bearer ')) {
+                return addCorsHeaders({
+                    statusCode: 401,
+                    body: JSON.stringify({ error: 'Authorization required' }),
+                });
+            }
+
+            const token = authHeader.substring(7);
+            const authService = new CognitoAuthService();
+            const userInfo = await authService.verifyToken(token);
+            
+            if (!userInfo) {
+                return addCorsHeaders({
+                    statusCode: 401,
+                    body: JSON.stringify({ error: 'Invalid token' }),
+                });
+            }
+
+            // Get the cost processor function name from environment
+            const costProcessorFunctionName = process.env.COST_PROCESSOR_FUNCTION_NAME;
+            if (!costProcessorFunctionName) {
+                console.error('COST_PROCESSOR_FUNCTION_NAME environment variable not set');
+                return addCorsHeaders({
+                    statusCode: 500,
+                    body: JSON.stringify({ error: 'Cost processor configuration error' }),
+                });
+            }
+
+            // Trigger the cost processing Lambda directly
+            const lambdaClient = new LambdaClient({});
+            const invokeCommand = new InvokeCommand({
+                FunctionName: costProcessorFunctionName,
+                InvocationType: 'Event', // Async execution
+            });
+
+            await lambdaClient.send(invokeCommand);
+            
+            return addCorsHeaders({
+                statusCode: 202,
+                body: JSON.stringify({ 
+                    message: 'Cost processing job triggered successfully',
+                    jobId: `cost-process-${Date.now()}`,
+                    triggeredBy: userInfo.userId
+                }),
+            });
+        } catch (error) {
+            console.error('Error triggering cost processing:', error);
+            return addCorsHeaders({
+                statusCode: 500,
+                body: JSON.stringify({ error: 'Failed to trigger cost processing' }),
             });
         }
     }

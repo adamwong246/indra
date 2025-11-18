@@ -23,6 +23,37 @@
     "aws:cdk:path": "IndraStack/UsageTable/Resource"
    }
   },
+  "CostTableD0A3FA28": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "userId",
+      "AttributeType": "S"
+     },
+     {
+      "AttributeName": "periodStart",
+      "AttributeType": "N"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "userId",
+      "KeyType": "HASH"
+     },
+     {
+      "AttributeName": "periodStart",
+      "KeyType": "RANGE"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/CostTable/Resource"
+   }
+  },
   "UsersTable9725E9C8": {
    "Type": "AWS::DynamoDB::Table",
    "Properties": {
@@ -62,6 +93,112 @@
    "DeletionPolicy": "Delete",
    "Metadata": {
     "aws:cdk:path": "IndraStack/UsersTable/Resource"
+   }
+  },
+  "UserPool6BA7E5F2": {
+   "Type": "AWS::Cognito::UserPool",
+   "Properties": {
+    "AccountRecoverySetting": {
+     "RecoveryMechanisms": [
+      {
+       "Name": "verified_email",
+       "Priority": 1
+      }
+     ]
+    },
+    "AdminCreateUserConfig": {
+     "AllowAdminCreateUserOnly": false
+    },
+    "AutoVerifiedAttributes": [
+     "email"
+    ],
+    "EmailVerificationMessage": "The verification code to your new account is {####}",
+    "EmailVerificationSubject": "Verify your new account",
+    "Policies": {
+     "PasswordPolicy": {
+      "MinimumLength": 6,
+      "RequireLowercase": true,
+      "RequireNumbers": true,
+      "RequireSymbols": false,
+      "RequireUppercase": true
+     }
+    },
+    "Schema": [
+     {
+      "Mutable": true,
+      "Name": "email",
+      "Required": true
+     },
+     {
+      "Mutable": true,
+      "Name": "given_name",
+      "Required": true
+     }
+    ],
+    "SmsVerificationMessage": "The verification code to your new account is {####}",
+    "UserPoolName": "IndraUserPool",
+    "UsernameAttributes": [
+     "email"
+    ],
+    "VerificationMessageTemplate": {
+     "DefaultEmailOption": "CONFIRM_WITH_CODE",
+     "EmailMessage": "The verification code to your new account is {####}",
+     "EmailSubject": "Verify your new account",
+     "SmsMessage": "The verification code to your new account is {####}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/UserPool/Resource"
+   }
+  },
+  "UserPoolClient2F5918F7": {
+   "Type": "AWS::Cognito::UserPoolClient",
+   "Properties": {
+    "AllowedOAuthFlows": [
+     "implicit",
+     "code"
+    ],
+    "AllowedOAuthFlowsUserPoolClient": true,
+    "AllowedOAuthScopes": [
+     "profile",
+     "phone",
+     "email",
+     "openid",
+     "aws.cognito.signin.user.admin"
+    ],
+    "CallbackURLs": [
+     "https://example.com"
+    ],
+    "ExplicitAuthFlows": [
+     "ALLOW_USER_PASSWORD_AUTH",
+     "ALLOW_USER_SRP_AUTH",
+     "ALLOW_REFRESH_TOKEN_AUTH"
+    ],
+    "GenerateSecret": false,
+    "SupportedIdentityProviders": [
+     "COGNITO"
+    ],
+    "UserPoolId": {
+     "Ref": "UserPool6BA7E5F2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/UserPoolClient/Resource"
+   }
+  },
+  "AdminGroup": {
+   "Type": "AWS::Cognito::UserPoolGroup",
+   "Properties": {
+    "Description": "Administrators with full access",
+    "GroupName": "Admin",
+    "UserPoolId": {
+     "Ref": "UserPool6BA7E5F2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/AdminGroup"
    }
   },
   "UsageQueueBC42F962": {
@@ -150,6 +287,12 @@
        "Resource": [
         {
          "Fn::GetAtt": [
+          "CostTableD0A3FA28",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::GetAtt": [
           "UsageTable28300137",
           "Arn"
          ]
@@ -178,7 +321,7 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
-     "S3Key": "31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e.zip"
+     "S3Key": "2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84.zip"
     },
     "Environment": {
      "Variables": {
@@ -205,7 +348,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "IndraStack/ProcessUsage/Resource",
-    "aws:asset:path": "asset.31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e",
+    "aws:asset:path": "asset.2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -225,6 +368,170 @@
    },
    "Metadata": {
     "aws:cdk:path": "IndraStack/ProcessUsage/SqsEventSource:IndraStackUsageQueue67E265BC/Resource"
+   }
+  },
+  "ProcessCostsServiceRole83257D10": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+       ]
+      ]
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/ProcessCosts/ServiceRole/Resource"
+   }
+  },
+  "ProcessCostsServiceRoleDefaultPolicy222BAE2B": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "ce:GetCostAndUsage",
+       "Effect": "Allow",
+       "Resource": "*"
+      },
+      {
+       "Action": [
+        "dynamodb:BatchGetItem",
+        "dynamodb:BatchWriteItem",
+        "dynamodb:ConditionCheckItem",
+        "dynamodb:DeleteItem",
+        "dynamodb:DescribeTable",
+        "dynamodb:GetItem",
+        "dynamodb:GetRecords",
+        "dynamodb:GetShardIterator",
+        "dynamodb:PutItem",
+        "dynamodb:Query",
+        "dynamodb:Scan",
+        "dynamodb:UpdateItem"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CostTableD0A3FA28",
+          "Arn"
+         ]
+        },
+        {
+         "Ref": "AWS::NoValue"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ProcessCostsServiceRoleDefaultPolicy222BAE2B",
+    "Roles": [
+     {
+      "Ref": "ProcessCostsServiceRole83257D10"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/ProcessCosts/ServiceRole/DefaultPolicy/Resource"
+   }
+  },
+  "ProcessCostsBC6B6732": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
+     "S3Key": "2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "COST_TABLE_NAME": {
+       "Ref": "CostTableD0A3FA28"
+      }
+     }
+    },
+    "Handler": "lambda/processCosts.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "ProcessCostsServiceRole83257D10",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x",
+    "Timeout": 300
+   },
+   "DependsOn": [
+    "ProcessCostsServiceRoleDefaultPolicy222BAE2B",
+    "ProcessCostsServiceRole83257D10"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/ProcessCosts/Resource",
+    "aws:asset:path": "asset.2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "CostProcessingSchedule69B43126": {
+   "Type": "AWS::Events::Rule",
+   "Properties": {
+    "ScheduleExpression": "cron(0 2 * * ? *)",
+    "State": "ENABLED",
+    "Targets": [
+     {
+      "Arn": {
+       "Fn::GetAtt": [
+        "ProcessCostsBC6B6732",
+        "Arn"
+       ]
+      },
+      "Id": "Target0"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/CostProcessingSchedule/Resource"
+   }
+  },
+  "CostProcessingScheduleAllowEventRuleIndraStackProcessCosts98A7E8712C558DB1": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProcessCostsBC6B6732",
+      "Arn"
+     ]
+    },
+    "Principal": "events.amazonaws.com",
+    "SourceArn": {
+     "Fn::GetAtt": [
+      "CostProcessingSchedule69B43126",
+      "Arn"
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/CostProcessingSchedule/AllowEventRuleIndraStackProcessCosts98A7E871"
    }
   },
   "ApiHandlerServiceRole592E70E9": {
@@ -292,20 +599,6 @@
       },
       {
        "Action": [
-        "sqs:GetQueueAttributes",
-        "sqs:GetQueueUrl",
-        "sqs:SendMessage"
-       ],
-       "Effect": "Allow",
-       "Resource": {
-        "Fn::GetAtt": [
-         "UsageQueueBC42F962",
-         "Arn"
-        ]
-       }
-      },
-      {
-       "Action": [
         "dynamodb:BatchGetItem",
         "dynamodb:BatchWriteItem",
         "dynamodb:ConditionCheckItem",
@@ -321,6 +614,12 @@
        ],
        "Effect": "Allow",
        "Resource": [
+        {
+         "Fn::GetAtt": [
+          "CostTableD0A3FA28",
+          "Arn"
+         ]
+        },
         {
          "Fn::GetAtt": [
           "UsersTable9725E9C8",
@@ -340,8 +639,70 @@
            "/index/*"
           ]
          ]
+        },
+        {
+         "Ref": "AWS::NoValue"
         }
        ]
+      },
+      {
+       "Action": [
+        "sqs:GetQueueAttributes",
+        "sqs:GetQueueUrl",
+        "sqs:SendMessage"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "UsageQueueBC42F962",
+         "Arn"
+        ]
+       }
+      },
+      {
+       "Action": "lambda:InvokeFunction",
+       "Effect": "Allow",
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "ProcessCostsBC6B6732",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "ProcessCostsBC6B6732",
+             "Arn"
+            ]
+           },
+           ":*"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "Action": [
+        "cognito-idp:AdminAddUserToGroup",
+        "cognito-idp:AdminCreateUser",
+        "cognito-idp:AdminGetUser",
+        "cognito-idp:AdminInitiateAuth",
+        "cognito-idp:AdminRemoveUserFromGroup",
+        "cognito-idp:AdminSetUserPassword",
+        "cognito-idp:ConfirmSignUp",
+        "cognito-idp:SignUp"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "UserPool6BA7E5F2",
+         "Arn"
+        ]
+       }
       }
      ],
      "Version": "2012-10-17"
@@ -362,12 +723,15 @@
    "Properties": {
     "Code": {
      "S3Bucket": "cdk-hnb659fds-assets-268552146578-us-east-1",
-     "S3Key": "31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e.zip"
+     "S3Key": "2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84.zip"
     },
     "Environment": {
      "Variables": {
       "USAGE_TABLE_NAME": {
        "Ref": "UsageTable28300137"
+      },
+      "COST_TABLE_NAME": {
+       "Ref": "CostTableD0A3FA28"
       },
       "USAGE_QUEUE_URL": {
        "Ref": "UsageQueueBC42F962"
@@ -375,8 +739,15 @@
       "USERS_TABLE_NAME": {
        "Ref": "UsersTable9725E9C8"
       },
-      "JWT_SECRET": "your-jwt-secret-key-here-change-in-production",
-      "PASSWORD_SALT": "your-password-salt-here-change-in-production"
+      "USER_POOL_ID": {
+       "Ref": "UserPool6BA7E5F2"
+      },
+      "USER_POOL_CLIENT_ID": {
+       "Ref": "UserPoolClient2F5918F7"
+      },
+      "COST_PROCESSOR_FUNCTION_NAME": {
+       "Ref": "ProcessCostsBC6B6732"
+      }
      }
     },
     "Handler": "lambda/apiHandler.handler",
@@ -394,7 +765,7 @@
    ],
    "Metadata": {
     "aws:cdk:path": "IndraStack/ApiHandler/Resource",
-    "aws:asset:path": "asset.31529bceae8e9cbc1653e2fc7d57b4cd93f4908d6b88a3beb8f6868082d4344e",
+    "aws:asset:path": "asset.2746676194afedef6e7af020f45d67f266a458674cd39939f48d18723bcd6c84",
     "aws:asset:is-bundled": false,
     "aws:asset:property": "Code"
    }
@@ -409,7 +780,7 @@
     "aws:cdk:path": "IndraStack/IndraApi/Resource"
    }
   },
-  "IndraApiDeploymentA40930668118f53c6ccb30c5963a60ed7e63ad4a": {
+  "IndraApiDeploymentA409306695036d01c467f94a51d3ed5cd56470f1": {
    "Type": "AWS::ApiGateway::Deployment",
    "Properties": {
     "Description": "API for Indra social network",
@@ -426,6 +797,15 @@
     "IndraApiauthsignupOPTIONS311B9812",
     "IndraApiauthsignupPOST13404744",
     "IndraApiauthsignup476CBF04",
+    "IndraApicostsuserIdGETA993772D",
+    "IndraApicostsuserIdOPTIONS5CE5AF73",
+    "IndraApicostsuserId5BC4ECFD",
+    "IndraApicostsOPTIONSE85712DC",
+    "IndraApicostsPOST4B491B0B",
+    "IndraApicostsprocessOPTIONSF31663B8",
+    "IndraApicostsprocessPOST2BC2A49C",
+    "IndraApicostsprocess9FDE1169",
+    "IndraApicosts8F1C84BE",
     "IndraApiOPTIONSA682AD08",
     "IndraApiusageuserIdGET46AA1F87",
     "IndraApiusageuserIdOPTIONS4FD4606C",
@@ -443,7 +823,7 @@
    "Type": "AWS::ApiGateway::Stage",
    "Properties": {
     "DeploymentId": {
-     "Ref": "IndraApiDeploymentA40930668118f53c6ccb30c5963a60ed7e63ad4a"
+     "Ref": "IndraApiDeploymentA409306695036d01c467f94a51d3ed5cd56470f1"
     },
     "RestApiId": {
      "Ref": "IndraApi5354151B"
@@ -1188,6 +1568,474 @@
     "aws:cdk:path": "IndraStack/IndraApi/Default/usage/POST/Resource"
    }
   },
+  "IndraApicosts8F1C84BE": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "IndraApi5354151B",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "costs",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/Resource"
+   }
+  },
+  "IndraApicostsOPTIONSE85712DC": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApicosts8F1C84BE"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/OPTIONS/Resource"
+   }
+  },
+  "IndraApicostsuserId5BC4ECFD": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "IndraApicosts8F1C84BE"
+    },
+    "PathPart": "{userId}",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/{userId}/Resource"
+   }
+  },
+  "IndraApicostsuserIdOPTIONS5CE5AF73": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApicostsuserId5BC4ECFD"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/{userId}/OPTIONS/Resource"
+   }
+  },
+  "IndraApicostsuserIdGETApiPermissionIndraStackIndraApiD1331095GETcostsuserId7BF5BF59": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/",
+       {
+        "Ref": "IndraApiDeploymentStageprod53186D50"
+       },
+       "/GET/costs/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/{userId}/GET/ApiPermission.IndraStackIndraApiD1331095.GET..costs.{userId}"
+   }
+  },
+  "IndraApicostsuserIdGETApiPermissionTestIndraStackIndraApiD1331095GETcostsuserId9ED294E5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/test-invoke-stage/GET/costs/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/{userId}/GET/ApiPermission.Test.IndraStackIndraApiD1331095.GET..costs.{userId}"
+   }
+  },
+  "IndraApicostsuserIdGETA993772D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ApiHandler5E7490E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "IndraApicostsuserId5BC4ECFD"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/{userId}/GET/Resource"
+   }
+  },
+  "IndraApicostsPOSTApiPermissionIndraStackIndraApiD1331095POSTcosts494B1708": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/",
+       {
+        "Ref": "IndraApiDeploymentStageprod53186D50"
+       },
+       "/POST/costs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/POST/ApiPermission.IndraStackIndraApiD1331095.POST..costs"
+   }
+  },
+  "IndraApicostsPOSTApiPermissionTestIndraStackIndraApiD1331095POSTcosts2FBF0D30": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/test-invoke-stage/POST/costs"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..costs"
+   }
+  },
+  "IndraApicostsPOST4B491B0B": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ApiHandler5E7490E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "IndraApicosts8F1C84BE"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/POST/Resource"
+   }
+  },
+  "IndraApicostsprocess9FDE1169": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "IndraApicosts8F1C84BE"
+    },
+    "PathPart": "process",
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/process/Resource"
+   }
+  },
+  "IndraApicostsprocessOPTIONSF31663B8": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,Authorization'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'",
+        "method.response.header.Access-Control-Allow-Credentials": "'true'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true,
+       "method.response.header.Access-Control-Allow-Credentials": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "IndraApicostsprocess9FDE1169"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/process/OPTIONS/Resource"
+   }
+  },
+  "IndraApicostsprocessPOSTApiPermissionIndraStackIndraApiD1331095POSTcostsprocess6A7502E9": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/",
+       {
+        "Ref": "IndraApiDeploymentStageprod53186D50"
+       },
+       "/POST/costs/process"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/process/POST/ApiPermission.IndraStackIndraApiD1331095.POST..costs.process"
+   }
+  },
+  "IndraApicostsprocessPOSTApiPermissionTestIndraStackIndraApiD1331095POSTcostsprocessA9B301A7": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ApiHandler5E7490E8",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:268552146578:",
+       {
+        "Ref": "IndraApi5354151B"
+       },
+       "/test-invoke-stage/POST/costs/process"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/process/POST/ApiPermission.Test.IndraStackIndraApiD1331095.POST..costs.process"
+   }
+  },
+  "IndraApicostsprocessPOST2BC2A49C": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "POST",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ApiHandler5E7490E8",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "IndraApicostsprocess9FDE1169"
+    },
+    "RestApiId": {
+     "Ref": "IndraApi5354151B"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "IndraStack/IndraApi/Default/costs/process/POST/Resource"
+   }
+  },
   "FrontendBucketEFE2E19C": {
    "Type": "AWS::S3::Bucket",
    "Properties": {
@@ -1445,7 +2293,7 @@
      "cdk-hnb659fds-assets-268552146578-us-east-1"
     ],
     "SourceObjectKeys": [
-     "d290025e7177bc31025831593e2c7199c8e9724e45b18ae49aad2a15cf4e2bff.zip"
+     "2b0b6e33af26f24760a287b0220bf6f621fef23fcd2e830220df8f2d294b9951.zip"
     ],
     "DestinationBucketName": {
      "Ref": "FrontendBucketEFE2E19C"
@@ -1617,7 +2465,7 @@
   "CDKMetadata": {
    "Type": "AWS::CDK::Metadata",
    "Properties": {
-    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22SwW7bMAyGn6V3RevS7bBjmq6nFsuSYTsGtMVmbGTJE6kYhqB3HyS7SVD0xI8/hZ+UqKVeLr/q2xsYeNGa48JSo9NOoD0qGHifzOig86bR6Rc0FtX6xVXIiv+xTj8jxipWyMpC1xjQ6TG6Vsi7Ujrz9xM62fkYWnyGvid3KOWP1Q2GjphniycYMfzGUPMduYNF8WfjrAg6nbZ+mq/GjbfUjtWpUlZ8t0/AjMJ6VYIy2Fs/duhE38f2iPJwFsppnSb1HhjVhMVupilculznWUFPBxAcYNRpiyyrnupkM14aFfUq2wkc6h0m2CLXd6kjPKP89aYUZ3qrzs6Vs2qtj+YleCc6rQs/Fv6DzQOxBGri21qu85wvbvVxSv95Ez+i9FHUOrL47qOe70qb4E9kMNShp/+wt2V/exi4taRXA68t1ZVm5bxB/cqfTstb/fmb/nLzykSLEJ1Qh3o7xf+zrkYupQIAAA=="
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/22STW/bMAyGf0vvital22HH1F17WbHM2ccxkC3WYyNLnkjFMAT990Gy84GtJz7kK7ykRK3lev1R3t6okVatPqwMNjLuWLUHoUbaRz1Z1TvdyPhdNQZE9WILJNG6ziI7GX8Q+K1zJmtnPkFlECxfS/9XnrwLQxL0h2T8FiCULgWSMKpvtJLxMdiW0dksnfnzESzvXPAtPKthQNtl+e3qFnyPRIvFFzWB/wm+5Du0nQF2Z+MkUPUy1m6+cIlbZ7CdilOhJOhuHxURMMlNDkLDYNzUg2V5H9oD8MO5kE/LOFfvFYGYMdstNIdLl+s8Cch3IhnrsIwU8grUgJ1iGNUkYw3EmwGLuOClfa5eZTtWXbGZoQYqr1UGewb+7XQWFzqpi3PhJFrjgn7xzrKMVebHzL+geUBij004Les6T+niVp4s91/28zXwEFhUgdj1b/X8R9p6d0QNvgw9/5K9yVvdq5Fag3IzUmWwLDoJ6zTIV3p3XN/K95/kh5tXQlz5YBl7kPUc/wLPD+JNDAMAAA=="
    },
    "Metadata": {
     "aws:cdk:path": "IndraStack/CDKMetadata/Default"
@@ -1688,6 +2536,16 @@
       }
      ]
     ]
+   }
+  },
+  "UserPoolId": {
+   "Value": {
+    "Ref": "UserPool6BA7E5F2"
+   }
+  },
+  "UserPoolClientId": {
+   "Value": {
+    "Ref": "UserPoolClient2F5918F7"
    }
   }
  },

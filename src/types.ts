@@ -30,3 +30,33 @@ export interface BillingInfo {
     periodStart: number;
     periodEnd: number;
 }
+
+// AWS Cost types
+export interface AWSCostEvent {
+    userId: string;
+    service: string;
+    cost: number;
+    currency: string;
+    timestamp: number;
+    region?: string;
+    resourceId?: string;
+}
+
+export interface UserCostAggregation {
+    userId: string;
+    periodStart: number;
+    periodEnd: number;
+    totalCost: number;
+    costByService: Record<string, number>;
+    currency: string;
+}
+
+export const AWSCostEventSchema = z.object({
+    userId: z.string(),
+    service: z.string(),
+    cost: z.number().positive(),
+    currency: z.string().length(3),
+    timestamp: z.number(),
+    region: z.string().optional(),
+    resourceId: z.string().optional(),
+});

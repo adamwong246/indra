@@ -4,6 +4,8 @@ interface AuthState {
     isAuthenticated: boolean;
     user: { userId: string; email: string; name: string } | null;
     token: string | null;
+    refreshToken?: string; // Add for Cognito
+    idToken?: string; // Add for Cognito
 }
 
 interface UsageEvent {
@@ -35,7 +37,11 @@ const App: React.FC = () => {
         token: null,
     });
     const [showLogin, setShowLogin] = useState(true);
+    const [showConfirmation, setShowConfirmation] = useState(false);
+    const [pendingEmail, setPendingEmail] = useState('');
+    const [confirmationCode, setConfirmationCode] = useState('');
     const [apiUrl, setApiUrl] = useState('');
+    const [testingConnection, setTestingConnection] = useState(false);
     const [formData, setFormData] = useState({
         email: '',
         password: '',
@@ -48,8 +54,49 @@ const App: React.FC = () => {
     });
     const [userId, setUserId] = useState('');
     const [userUsage, setUserUsage] = useState<UserUsage | null>(null);
+    const [userCosts, setUserCosts] = useState<any>(null);
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState('');
+    const [triggerLoading, setTriggerLoading] = useState(false);
+    const [triggerMessage, setTriggerMessage] = useState('');
+
+    // Add function to test API connection
+    const testApiConnection = async () => {
+        if (!apiUrl) {
+            setMessage('Please enter an API URL first');
+            return;
+        }
+        
+        setTestingConnection(true);
+        setMessage('');
+        
+        try {
+            // Test with OPTIONS request which doesn't require authentication
+            const testUrl = `${apiUrl.replace(/\/$/, '')}/auth/login`;
+            console.log('Testing API connection to:', testUrl);
+            
+            const response = await fetch(testUrl, {
+                method: 'OPTIONS',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Access-Control-Request-Method': 'POST',
+                    'Access-Control-Request-Headers': 'Content-Type'
+                },
+            });
+            
+            // OPTIONS request should return 200 if CORS is configured
+            if (response.status === 200) {
+                setMessage('✅ API is reachable! CORS is configured correctly.');
+            } else {
+                setMessage(`⚠️ API responded with status: ${response.status}. The API might be reachable but CORS configuration may be incorrect.`);
+            }
+        } catch (error) {
+            console.error('API connection test failed:', error);
+            setMessage('❌ API is not reachable. Please check:\n1. The API Gateway URL is correct\n2. The stack is deployed\n3. Your internet connection\n\nTo fix this:\n1. Run: npm run deploy:test (or deploy:prod)\n2. Copy the new API URL from deployment output\n3. Update this field');
+        } finally {
+            setTestingConnection(false);
+        }
+    };
 
     useEffect(() => {
         // Check for stored auth on mount
@@ -100,7 +147,8 @@ const App: React.FC = () => {
 
         try {
             const endpoint = showLogin ? 'login' : 'signup';
-            const response = await fetch(`${apiUrl}/auth/${endpoint}`, {
+            const url = `${apiUrl.replace(/\/$/, '')}/auth/${endpoint}`;
+            const response = await fetch(url, {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
@@ -108,27 +156,47 @@ const App: React.FC = () => {
                 body: JSON.stringify(formData),
             });
 
-            const data = await response.json();
-
             if (response.ok) {
-                const newAuth = {
-                    isAuthenticated: true,
-                    user: {
-                        userId: data.userId,
-                        email: data.email,
-                        name: data.name,
-                    },
-                    token: data.token,
-                };
+                const data = await response.json();
                 
-                setAuth(newAuth);
-                localStorage.setItem('indra-auth', JSON.stringify(newAuth));
-                localStorage.setItem('indra-api-url', apiUrl);
-                setMessage(showLogin ? 'Login successful!' : 'Account created successfully!');
+                if (showLogin) {
+                    // Login flow
+                    const newAuth = {
+                        isAuthenticated: true,
+                        user: {
+                            userId: data.userId,
+                            email: data.email,
+                            name: data.name,
+                        },
+                        token: data.token,
+                        refreshToken: data.refreshToken,
+                        idToken: data.idToken,
+                    };
                 
-                // Clear form data
-                setFormData({ email: '', password: '', name: '' });
+                    setAuth(newAuth);
+                    localStorage.setItem('indra-auth', JSON.stringify(newAuth));
+                    localStorage.setItem('indra-api-url', apiUrl);
+                    setMessage('Login successful!');
+                
+                    // Clear form data
+                    setFormData({ email: '', password: '', name: '' });
+                } else {
+                    // Signup flow - check if confirmation is needed
+                    if (data.needsConfirmation) {
+                        setPendingEmail(formData.email);
+                        setShowConfirmation(true);
+                        setMessage(data.message || 'Please check your email for the confirmation code');
+                        // Clear password but keep email
+                        setFormData({ ...formData, password: '' });
+                    } else {
+                        // If no confirmation needed (shouldn't happen with current setup)
+                        setMessage('Account created successfully! Please sign in.');
+                        setShowLogin(true);
+                        setFormData({ email: '', password: '', name: '' });
+                    }
+                }
             } else {
+                const data = await response.json();
                 setMessage(`Error: ${data.error || 'Authentication failed'}`);
             }
         } catch (error) {
@@ -153,7 +221,8 @@ const App: React.FC = () => {
         setLoading(true);
         setMessage('');
         try {
-            const response = await fetch(`${apiUrl}/usage`, {
+            const url = `${apiUrl.replace(/\/$/, '')}/usage`;
+            const response = await fetch(url, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -184,22 +253,66 @@ const App: React.FC = () => {
         setLoading(true);
         setMessage('');
         try {
-            const response = await fetch(`${apiUrl}/usage/${userId}`);
+            const [usageResponse, costsResponse] = await Promise.all([
+                fetch(`${apiUrl.replace(/\/$/, '')}/usage/${userId}`),
+                fetch(`${apiUrl.replace(/\/$/, '')}/costs/${userId}`)
+            ]);
             
-            if (response.ok) {
-                const data = await response.json();
+            if (usageResponse.ok) {
+                const data = await usageResponse.json();
                 setUserUsage(data);
                 setMessage('Usage data loaded successfully!');
             } else {
-                const error = await response.json();
+                const error = await usageResponse.json();
                 setMessage(`Error: ${error.error}`);
                 setUserUsage(null);
+            }
+
+            if (costsResponse.ok) {
+                const costsData = await costsResponse.json();
+                setUserCosts(costsData);
+            } else {
+                setUserCosts(null);
             }
         } catch (error) {
             setMessage('Failed to fetch usage data');
             setUserUsage(null);
+            setUserCosts(null);
         } finally {
             setLoading(false);
+        }
+    };
+
+    const triggerCostProcessing = async () => {
+        if (!apiUrl || !auth.token) {
+            setTriggerMessage('Please ensure you are logged in and API URL is set');
+            return;
+        }
+        
+        setTriggerLoading(true);
+        setTriggerMessage('');
+        
+        try {
+            const url = `${apiUrl.replace(/\/$/, '')}/costs/process`;
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${auth.token}`,
+                },
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                setTriggerMessage(`✅ ${data.message} (Job ID: ${data.jobId})`);
+            } else {
+                setTriggerMessage(`❌ Error: ${data.error}`);
+            }
+        } catch (error) {
+            setTriggerMessage('❌ Failed to trigger cost processing - check API URL');
+        } finally {
+            setTriggerLoading(false);
         }
     };
 
@@ -217,6 +330,163 @@ const App: React.FC = () => {
             currency: 'USD',
         }).format(amount);
     };
+
+    // Confirmation form
+    if (showConfirmation) {
+        const handleConfirmation = async (e: React.FormEvent) => {
+            e.preventDefault();
+            if (!confirmationCode) {
+                setMessage('Please enter the confirmation code');
+                return;
+            }
+
+            setLoading(true);
+            setMessage('');
+
+            try {
+                const url = `${apiUrl.replace(/\/$/, '')}/auth/confirm`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: pendingEmail,
+                        confirmationCode: confirmationCode
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setMessage('Account confirmed successfully! You can now sign in.');
+                    setShowConfirmation(false);
+                    setShowLogin(true);
+                    setConfirmationCode('');
+                    setPendingEmail('');
+                    // Pre-fill the email in login form
+                    setFormData({ email: pendingEmail, password: '', name: '' });
+                } else {
+                    setMessage(`Error: ${data.error || 'Confirmation failed'}`);
+                }
+            } catch (error) {
+                setMessage('Network error: Unable to confirm account');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        const resendConfirmationCode = async () => {
+            setLoading(true);
+            setMessage('');
+
+            try {
+                const url = `${apiUrl.replace(/\/$/, '')}/auth/resend-confirmation`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: pendingEmail
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setMessage('Confirmation code sent successfully! Check your email.');
+                } else {
+                    setMessage(`Error: ${data.error || 'Failed to resend code'}`);
+                }
+            } catch (error) {
+                setMessage('Network error: Unable to resend confirmation code');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        return (
+            <div className="auth-container">
+                <div className="auth-card">
+                    <div className="auth-header">
+                        <h1>Confirm Your Account</h1>
+                        <p>Enter the confirmation code sent to your email</p>
+                    </div>
+
+                    <form onSubmit={handleConfirmation} className="auth-form">
+                        <div className="form-group">
+                            <label>Email</label>
+                            <input 
+                                type="email" 
+                                value={pendingEmail}
+                                disabled
+                                className="api-url-input"
+                            />
+                        </div>
+                        
+                        <div className="form-group">
+                            <label>Confirmation Code</label>
+                            <input 
+                                type="text" 
+                                value={confirmationCode}
+                                onChange={(e) => setConfirmationCode(e.target.value)}
+                                placeholder="Enter 6-digit code"
+                                required
+                                maxLength={6}
+                            />
+                            <button 
+                                type="button" 
+                                onClick={resendConfirmationCode}
+                                disabled={loading}
+                                className="auth-switch-btn"
+                                style={{ fontSize: '12px', marginTop: '8px' }}
+                            >
+                                Resend Code
+                            </button>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            disabled={loading}
+                            className="auth-submit-btn"
+                        >
+                            {loading ? (
+                                <span className="loading">
+                                    <span className="spinner"></span>
+                                    Confirming...
+                                </span>
+                            ) : (
+                                'Confirm Account'
+                            )}
+                        </button>
+                    </form>
+
+                    <div className="auth-footer">
+                        <button 
+                            type="button" 
+                            onClick={() => {
+                                setShowConfirmation(false);
+                                setShowLogin(true);
+                                setConfirmationCode('');
+                                setPendingEmail('');
+                                setMessage('');
+                            }}
+                            className="auth-switch-btn"
+                        >
+                            Back to Sign In
+                        </button>
+                    </div>
+
+                    {message && (
+                        <div className={`auth-message ${message.includes('Error') ? 'error' : 'success'}`}>
+                            {message}
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
 
     if (!auth.isAuthenticated) {
         return (
@@ -236,6 +506,24 @@ const App: React.FC = () => {
                             placeholder="https://{api-id}.execute-api.{region}.amazonaws.com/prod"
                             className="api-url-input"
                         />
+                        <small className="api-url-hint">
+                            Make sure to include /prod at the end of the URL
+                        </small>
+                        <button 
+                            type="button" 
+                            onClick={testApiConnection}
+                            disabled={testingConnection || !apiUrl}
+                            className="test-api-btn"
+                            style={{ 
+                                marginTop: '8px', 
+                                fontSize: '12px', 
+                                padding: '4px 8px',
+                                backgroundColor: '#28a745',
+                                width: '100%'
+                            }}
+                        >
+                            {testingConnection ? 'Testing...' : 'Test API Connection'}
+                        </button>
                     </div>
 
                     <div className="auth-tabs">
@@ -335,6 +623,124 @@ const App: React.FC = () => {
         );
     }
 
+    // Confirmation form
+    if (showConfirmation) {
+        const handleConfirmation = async (e: React.FormEvent) => {
+            e.preventDefault();
+            if (!confirmationCode) {
+                setMessage('Please enter the confirmation code');
+                return;
+            }
+
+            setLoading(true);
+            setMessage('');
+
+            try {
+                const url = `${apiUrl.replace(/\/$/, '')}/auth/confirm`;
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: pendingEmail,
+                        confirmationCode: confirmationCode
+                    }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    setMessage('Account confirmed successfully! You can now sign in.');
+                    setShowConfirmation(false);
+                    setShowLogin(true);
+                    setConfirmationCode('');
+                    setPendingEmail('');
+                    // Pre-fill the email in login form
+                    setFormData({ email: pendingEmail, password: '', name: '' });
+                } else {
+                    setMessage(`Error: ${data.error || 'Confirmation failed'}`);
+                }
+            } catch (error) {
+                setMessage('Network error: Unable to confirm account');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        return (
+            <div className="auth-container">
+                <div className="auth-card">
+                    <div className="auth-header">
+                        <h1>Confirm Your Account</h1>
+                        <p>Enter the confirmation code sent to your email</p>
+                    </div>
+
+                    <form onSubmit={handleConfirmation} className="auth-form">
+                        <div className="form-group">
+                            <label>Email</label>
+                            <input 
+                                type="email" 
+                                value={pendingEmail}
+                                disabled
+                                className="api-url-input"
+                            />
+                        </div>
+                        
+                        <div className="form-group">
+                            <label>Confirmation Code</label>
+                            <input 
+                                type="text" 
+                                value={confirmationCode}
+                                onChange={(e) => setConfirmationCode(e.target.value)}
+                                placeholder="Enter 6-digit code"
+                                required
+                                maxLength={6}
+                            />
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            disabled={loading}
+                            className="auth-submit-btn"
+                        >
+                            {loading ? (
+                                <span className="loading">
+                                    <span className="spinner"></span>
+                                    Confirming...
+                                </span>
+                            ) : (
+                                'Confirm Account'
+                            )}
+                        </button>
+                    </form>
+
+                    <div className="auth-footer">
+                        <button 
+                            type="button" 
+                            onClick={() => {
+                                setShowConfirmation(false);
+                                setShowLogin(true);
+                                setConfirmationCode('');
+                                setPendingEmail('');
+                                setMessage('');
+                            }}
+                            className="auth-switch-btn"
+                        >
+                            Back to Sign In
+                        </button>
+                    </div>
+
+                    {message && (
+                        <div className={`auth-message ${message.includes('Error') ? 'error' : 'success'}`}>
+                            {message}
+                        </div>
+                    )}
+                </div>
+            </div>
+        );
+    }
+
     // Authenticated user dashboard
     return (
         <div className="container">
@@ -354,6 +760,21 @@ const App: React.FC = () => {
                     onChange={(e) => setApiUrl(e.target.value)}
                     placeholder="https://{api-id}.execute-api.{region}.amazonaws.com/prod"
                 />
+                <button 
+                    type="button" 
+                    onClick={testApiConnection}
+                    disabled={testingConnection || !apiUrl}
+                    className="test-api-btn"
+                    style={{ 
+                        marginTop: '8px', 
+                        fontSize: '12px', 
+                        padding: '4px 8px',
+                        backgroundColor: '#28a745',
+                        width: '100%'
+                    }}
+                >
+                    {testingConnection ? 'Testing...' : 'Test API Connection'}
+                </button>
             </div>
 
             {/* Usage Recording Section */}
@@ -436,6 +857,55 @@ const App: React.FC = () => {
                                 <strong>Total Charges (with 10% fee):</strong> {formatCurrency(userUsage.billing.totalCharges)}
                             </div>
                         </div>
+                    </div>
+                )}
+                
+                {userCosts && (
+                    <div className="billing-section">
+                        <h3>AWS Costs for {userCosts.userId}</h3>
+                        <div className="billing-metrics">
+                            <div className="metric">
+                                <strong>Total AWS Costs:</strong> {formatCurrency(userCosts.totalCost)}
+                            </div>
+                            <div className="metric">
+                                <strong>Indra Fee (10%):</strong> {formatCurrency(userCosts.indraFee)}
+                            </div>
+                            <div className="metric total">
+                                <strong>Total with Fee:</strong> {formatCurrency(userCosts.totalWithFee)}
+                            </div>
+                        </div>
+                        {userCosts.costByService && Object.keys(userCosts.costByService).length > 0 && (
+                            <>
+                                <h4>Costs by Service</h4>
+                                <div className="usage-metrics">
+                                    {Object.entries(userCosts.costByService).map(([service, cost]) => (
+                                        <div key={service} className="metric">
+                                            <strong>{service}:</strong> {formatCurrency(cost as number)}
+                                        </div>
+                                    ))}
+                                </div>
+                            </>
+                        )}
+                    </div>
+                )}
+            </div>
+
+            {/* Manual Cost Processing Section */}
+            <div className="usage-section">
+                <h2>Manual Cost Processing</h2>
+                <p>Trigger the AWS cost collection job manually. This normally runs daily at 2 AM.</p>
+                <div className="form-group">
+                    <button 
+                        onClick={triggerCostProcessing} 
+                        disabled={triggerLoading || !auth.token}
+                        className="trigger-button"
+                    >
+                        {triggerLoading ? '🔄 Triggering...' : '🚀 Trigger Cost Processing'}
+                    </button>
+                </div>
+                {triggerMessage && (
+                    <div className={triggerMessage.includes('✅') ? 'success' : 'error'}>
+                        {triggerMessage}
                     </div>
                 )}
             </div>
