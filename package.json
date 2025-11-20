@@ -6,6 +6,7 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
+    "@aws-sdk/client-cloudwatch-logs": "^3.450.0",
     "@aws-sdk/client-cognito-identity-provider": "^3.450.0",
     "@aws-sdk/client-cost-explorer": "^3.450.0",
     "@aws-sdk/client-dynamodb": "^3.450.0",
@@ -13,6 +14,7 @@
     "@aws-sdk/client-lambda": "^3.450.0",
     "@aws-sdk/client-rds": "^3.450.0",
     "@aws-sdk/client-secrets-manager": "^3.450.0",
+    "@aws-sdk/client-ses": "^3.936.0",
     "@aws-sdk/client-sqs": "^3.450.0",
     "@aws-sdk/client-sts": "^3.450.0",
     "@aws-sdk/lib-dynamodb": "^3.450.0",
@@ -71,14 +73,7 @@
     "aws:sso:setup": "node scripts/sso-setup.js",
     "aws:sso:test": "AWS_PROFILE=indra-test cdk deploy IndraStackTest",
     "aws:sso:prod": "AWS_PROFILE=indra-prod cdk deploy IndraStackProd",
-    "delete:test-user": "ts-node scripts/delete-test-user.ts",
-    "delete:test-user:sh": "./scripts/delete-test-user.sh",
-    "logs:api:test": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/IndraApiHandler-test",
-    "logs:api:prod": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/IndraApiHandler-prod",
-    "logs:api:all": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/IndraApiHandler",
-    "logs:test": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/IndraStackTest",
-    "logs:prod": "aws logs describe-log-groups --log-group-name-prefix /aws/lambda/IndraStackProd",
-    "cli": "ts-node indra-cli.ts",
+    "cli": "tsx cli/indra-cli.ts",
     "init:database": "ts-node src/scripts/initDatabase.ts"
   }
 }

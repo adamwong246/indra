@@ -121,10 +121,8 @@ we follow a roadmap that prioritizes difficult and risky tasks
 
 - [x] app scaffolded and deployed to aws
 - [x] switch to cognito
+- [ ] basic social network app   
 - [ ] metering per user (infrastructure)
-- [ ] user networks
-- [ ] basic social network app
-- [ ] hosting
 - [ ] sharing, feeds, messaging
 
 #### AI directives
@@ -139,3 +137,4 @@ we follow a roadmap that prioritizes difficult and risky tasks
 - DRY
 - Separate functions and components which are easily testable via unit testing into their own files. 
 - do not make self-evident or tautological comments- instead, apply your reasoning for choosing this particular implementation
+- put imports and require statements at the top of the document, if possible. If not, make a comment in place of the import.
