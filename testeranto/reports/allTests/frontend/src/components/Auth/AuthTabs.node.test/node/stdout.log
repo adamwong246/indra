@@ -1,0 +1,24 @@
+HelloAuthTabs
+HelloAuthTabs.Test
+DEBUG ShowLoginTrue: returning props
+DEBUG butThen: store.mockOnTabChange.calls: []
+DEBUG onTabChangeWasCalled:
+  expectedCalls: []
+  actual calls: []
+DEBUG ShowLoginTrue: returning props
+DEBUG butThen: store.mockOnTabChange.calls: []
+DEBUG onTabChangeWasCalled:
+  expectedCalls: [ false ]
+  actual calls: []
+DEBUG ShowLoginFalse: returning props
+DEBUG butThen: store.mockOnTabChange.calls: []
+DEBUG onTabChangeWasCalled:
+  expectedCalls: [ true ]
+  actual calls: []
+DEBUG ShowLoginFalse: returning props
+DEBUG andWhen: before whenCB, mock calls: []
+DEBUG iClickTheSignupButton: before click, calls: []
+DEBUG iClickTheSignupButton: signUpButton props before click: {"className":"tab active","children":"Sign Up"}
+DEBUG onTabChange called with: false
+DEBUG iClickTheSignupButton: after click, calls: [ false ]
+DEBUG andWhen: after whenCB, mock calls: [ false ]

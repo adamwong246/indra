@@ -1,0 +1,25 @@
+{
+  "errors": [
+    {
+      "id": "",
+      "location": {
+        "column": 126,
+        "file": "node_modules/@testing-library/react/dist/@testing-library/react.esm.js",
+        "length": 22,
+        "line": 5,
+        "lineText": "import { fireEvent as fireEvent$1, getConfig as getConfig$1, configure as configure$1, prettyDOM, getQueriesForElement } from '@testing-library/dom';",
+        "namespace": "",
+        "suggestion": ""
+      },
+      "notes": [
+        {
+          "location": null,
+          "text": "You can mark the path \"@testing-library/dom\" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle."
+        }
+      ],
+      "pluginName": "",
+      "text": "Could not resolve \"@testing-library/dom\""
+    }
+  ],
+  "warnings": []
+}

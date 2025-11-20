@@ -1,0 +1,212 @@
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (6,26): Module './AuthTabs' was resolved to '/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.tsx', but '--jsx' is not set.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (7,34): Module './AuthTabs.test' was resolved to '/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.test.tsx', but '--jsx' is not set.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (13,8): Element implicitly has an 'any' type because type 'typeof globalThis' has no index signature.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (25,15): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (26,15): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (59,34): Type '(store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }) => Promise<{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }>' is not assignable to type '(zel: boolean[], tr: ITTestResourceConfiguration, utils: PM) => Promise<unknown>'.
+  Types of parameters 'store' and 'zel' are incompatible.
+    Type 'boolean[]' is missing the following properties from type '{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }': renderer, mockOnTabChange
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (59,60): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (77,33): Type '(store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }) => Promise<{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }>' is not assignable to type '(zel: boolean[], tr: ITTestResourceConfiguration, utils: PM) => Promise<unknown>'.
+  Types of parameters 'store' and 'zel' are incompatible.
+    Type 'boolean[]' is missing the following properties from type '{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }': renderer, mockOnTabChange
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (77,59): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (98,5): Type '(expectedCalls: boolean[]) => (store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }) => boolean[]' is not assignable to type '(It_0: boolean[]) => (ssel: boolean[], utils: PM) => unknown'.
+  Type '(store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }) => boolean[]' is not assignable to type '(ssel: boolean[], utils: PM) => unknown'.
+    Types of parameters 'store' and 'ssel' are incompatible.
+      Type 'boolean[]' is missing the following properties from type '{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }': renderer, mockOnTabChange
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (98,77): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (113,3): Type '(CComponent: FC<{ showLogin: boolean; onTabChange: (showLogin: boolean) => void; }>, getProps: () => any) => Promise<{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }>' is not assignable to type '(subject: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }, initializer: (c?: any) => unknown, testResource: ITTestResourceConfiguration, initialValues: any, pm: IPM) => Promise<...>'.
+  Types of parameters 'CComponent' and 'subject' are incompatible.
+    Type '{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }' is not assignable to type 'FC<{ showLogin: boolean; onTabChange: (showLogin: boolean) => void; }>'.
+      Type '{ renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }' provides no match for the signature '(props: { showLogin: boolean; onTabChange: (showLogin: boolean) => void; }): ReactNode | Promise<ReactNode>'.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (116,26): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (117,19): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (175,24): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (177,26): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (216,3): Type '(store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }, thenCB: any, tr: any) => Promise<undefined>' is not assignable to type '(store: { renderer: ReactTestRenderer; mockOnTabChange: MockOnTabChange; }, thenCB: unknown, testResource: ITTestResourceConfiguration, pm: IPM) => Promise<...>'.
+  Type 'Promise<undefined>' is not assignable to type 'Promise<boolean[]>'.
+    Type 'undefined' is not assignable to type 'boolean[]'.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (216,47): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.node.test.tsx (253,49): Cannot use namespace 'ReactTestRenderer' as a type.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.tsx (11,5): Cannot use JSX unless the '--jsx' flag is provided.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.tsx (12,7): Cannot use JSX unless the '--jsx' flag is provided.
+/Users/adam/Code/indra/frontend/src/components/Auth/AuthTabs.tsx (18,7): Cannot use JSX unless the '--jsx' flag is provided.
+/Users/adam/Code/indra/node_modules/testeranto/src/CoreTypes.ts (46,19): Parameter 'c' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/CoreTypes.ts (48,5): Parameter 'initialValues' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (27,3): Property 'error' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (29,3): Property 'store' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (30,3): Property 'recommendedFsPath' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (33,3): Property 'key' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (34,3): Property 'failed' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (63,10): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (89,5): Parameter 'testResourceConfiguration' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (105,12): 'uberCatcher', which lacks return-type annotation, implicitly has an 'any' return type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (105,24): Parameter 'e' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (118,10): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (126,23): Parameter 'e' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (149,12): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (150,20): 'e' is of type 'unknown'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (236,16): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (242,20): 'e' is of type 'unknown'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseGiven.ts (259,14): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (27,3): Property 'store' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (28,3): Property 'testResourceConfiguration' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (30,3): Property 'failed' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (72,26): Property 'name' does not exist on type 'never'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (137,12): Parameter has a name but no type. Did you mean 'arg0: string[]'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (173,29): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (179,19): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseSuite.ts (180,31): Property 'fails' does not exist on type 'BaseGiven<I>'. Did you mean 'fail'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseThen.ts (60,5): Parameter 'testResourceConfiguration' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseWhen.ts (15,3): Property 'error' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseWhen.ts (39,5): Parameter 'testResource' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/BaseWhen.ts (57,5): Parameter 'testResourceConfiguration' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/index.ts (42,12): This expression is not callable.
+  Type 'unknown' has no call signatures.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/index.ts (50,12): This expression is not callable.
+  Type 'unknown' has no call signatures.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/index.ts (85,22): Parameter has a name but no type. Did you mean 'arg0: string[]'?
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/pmProxy.ts (28,7): Type '(pm: IPM, mappings: [IProxiedFunctions, (...x: any[]) => any][]) => IPM' is not assignable to type 'IProxyBase'.
+  Types of parameters 'mappings' and 'mappings' are incompatible.
+    Type '[string, (...x: any) => any][]' is not assignable to type '[IProxiedFunctions, (...x: any[]) => any][]'.
+      Type '[string, (...x: any) => any]' is not assignable to type '[IProxiedFunctions, (...x: any[]) => any]'.
+        Type at position 0 in source is not compatible with type at position 0 in target.
+          Type 'string' is not assignable to type 'IProxiedFunctions'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/pmProxy.ts (30,34): Rest parameter 'x' implicitly has an 'any[]' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/pmProxy.ts (39,19): Rest parameter 'x' implicitly has an 'any[]' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/pmProxy.ts (46,15): Rest parameter 'x' implicitly has an 'any[]' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/pmProxy.ts (47,16): Element implicitly has an 'any' type because expression of type 'string | symbol' can't be used to index type 'IPM'.
+  No index signature with a parameter of type 'string' was found on type 'IPM'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (47,3): Property 'assertThis' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (58,3): Property 'puppetMaster' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (78,9): Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (112,9): Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (136,15): Parameter 'subject' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (137,15): Parameter 'testResource' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (138,15): Parameter 'artifactory' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (139,15): Parameter 'initializer' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (140,15): Parameter 'initialValues' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (141,15): Parameter 'pm' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (155,15): Parameter 'artifactory' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (156,15): Parameter 'pm' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (176,9): Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (178,27): Parameter 'store' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (178,34): Parameter 'whenCB' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (178,42): Parameter 'testResource' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (178,56): Parameter 'pm' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (192,9): Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{}'.
+  No index signature with a parameter of type 'string' was found on type '{}'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (196,15): Parameter 'thenCB' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (221,7): Argument of type 'Record<string, any>' is not assignable to parameter of type 'SuiteSpecification<I, O>'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (237,15): Argument of type '(fPath: string, value: string | Buffer | PassThrough) => void' is not assignable to parameter of type '(fPath: string, value: unknown) => void'.
+  Types of parameters 'value' and 'value' are incompatible.
+    Type 'unknown' is not assignable to type 'string | Buffer<ArrayBufferLike> | PassThrough'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (252,27): 'e' is of type 'unknown'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (281,15): Expected 1 arguments, but got 3.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (288,31): Property 'artifacts' does not exist on type '{ test: BaseSuite<I, O>; toObj: () => { name: string; givens: { key: string; whens: any[]; thens: any[]; error: (string | Error | undefined)[] | null; failed: boolean; features: string[]; artifacts: string[]; status: boolean | undefined; }[]; fails: number; failed: boolean; features: any[]; artifacts: string[]; }; r...'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (291,34): Property 'totalTests' does not exist on type '{ test: BaseSuite<I, O>; toObj: () => { name: string; givens: { key: string; whens: any[]; thens: any[]; error: (string | Error | undefined)[] | null; failed: boolean; features: string[]; artifacts: string[]; status: boolean | undefined; }[]; fails: number; failed: boolean; features: any[]; artifacts: string[]; }; r...'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (294,27): 'e' is of type 'unknown'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/Tiposkripto.ts (298,31): Property 'artifacts' does not exist on type '{ test: BaseSuite<I, O>; toObj: () => { name: string; givens: { key: string; whens: any[]; thens: any[]; error: (string | Error | undefined)[] | null; failed: boolean; features: string[]; artifacts: string[]; status: boolean | undefined; }[]; fails: number; failed: boolean; features: any[]; artifacts: string[]; }; r...'.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (55,3): Parameter 'name' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (56,3): Parameter 'features' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (57,3): Parameter 'whens' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (58,3): Parameter 'thens' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (59,3): Parameter 'givenCB' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (62,52): Parameter 's' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (62,55): Parameter 'o' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (64,52): Parameter 's' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/lib/types.ts (64,55): Parameter 'o' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/Node.ts (16,5): Variable 'ipcfile' implicitly has type 'any' in some locations where its type cannot be determined.
+/Users/adam/Code/indra/node_modules/testeranto/src/Node.ts (33,7): Argument of type 'ITestImplementation<I, O, M>' is not assignable to parameter of type 'Omit<{ suites: TestSuiteImplementation<O>; givens: TestGivenImplementation<I, O>; whens: TestWhenImplementation<I, O>; thens: TestThenImplementation<...>; }, keyof M> & M & { ...; }'.
+  Type 'Omit<{ suites: TestSuiteImplementation<O>; givens: TestGivenImplementation<I, O>; whens: TestWhenImplementation<I, O>; thens: TestThenImplementation<...>; }, keyof M>' is missing the following properties from type '{ suites: Record<string, never>; givens: Record<string, any>; whens: Record<string, any>; thens: Record<string, any>; }': suites, givens, whens, thens
+/Users/adam/Code/indra/node_modules/testeranto/src/Node.ts (44,52): Variable 'ipcfile' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/Node.ts (55,12): Cannot find name 'Testeranto'.
+/Users/adam/Code/indra/node_modules/testeranto/src/Node.ts (76,19): 'e' is of type 'unknown'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (9,3): Property 'testResourceConfiguration' has no initializer and is not definitely assigned in the constructor.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (20,22): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (25,12): 'customclose', which lacks return-type annotation, implicitly has an 'any' return type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (32,17): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (34,12): 'mkdirSync', which lacks return-type annotation, implicitly has an 'any' return type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (41,12): 'waitForSelector', which lacks return-type annotation, implicitly has an 'any' return type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/index.ts (41,28): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (38,28): Rest parameter 'argz' implicitly has an 'any[]' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (48,27): Parameter 'event' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (70,13): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (137,18): Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'ScreenshotOptions'.
+  Property '0' does not exist on type 'ScreenshotOptions'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (138,18): Element implicitly has an 'any' type because expression of type '1' can't be used to index type 'ScreenshotOptions'.
+  Property '1' does not exist on type 'ScreenshotOptions'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (167,23): Parameter 'x' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/node.ts (192,13): Parameter 'uid' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (47,12): Element implicitly has an 'any' type because expression of type '"pages"' can't be used to index type 'typeof globalThis'.
+  Property 'pages' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (51,12): Element implicitly has an 'any' type because expression of type '"waitForSelector"' can't be used to index type 'typeof globalThis'.
+  Property 'waitForSelector' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (54,13): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (55,12): Element implicitly has an 'any' type because expression of type '"closePage"' can't be used to index type 'typeof globalThis'.
+  Property 'closePage' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (59,12): Element implicitly has an 'any' type because expression of type '"goto"' can't be used to index type 'typeof globalThis'.
+  Property 'goto' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (63,12): Element implicitly has an 'any' type because expression of type '"newPage"' can't be used to index type 'typeof globalThis'.
+  Property 'newPage' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (67,12): Element implicitly has an 'any' type because expression of type '"$"' can't be used to index type 'typeof globalThis'.
+  Property '$' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (71,12): Element implicitly has an 'any' type because expression of type '"isDisabled"' can't be used to index type 'typeof globalThis'.
+  Property 'isDisabled' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (75,12): Element implicitly has an 'any' type because expression of type '"getAttribute"' can't be used to index type 'typeof globalThis'.
+  Property 'getAttribute' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (79,12): Element implicitly has an 'any' type because expression of type '"getValue"' can't be used to index type 'typeof globalThis'.
+  Property 'getValue' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (83,23): Property 'focusOn' does not exist on type 'typeof globalThis'. Did you mean 'focus'?
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (87,12): Element implicitly has an 'any' type because expression of type '"typeInto"' can't be used to index type 'typeof globalThis'.
+  Property 'typeInto' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (91,12): Element implicitly has an 'any' type because expression of type '"page"' can't be used to index type 'typeof globalThis'.
+  Property 'page' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (95,23): Property 'click' does not exist on type 'typeof globalThis'. Did you mean 'onclick'?
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (99,12): Element implicitly has an 'any' type because expression of type '"screencast"' can't be used to index type 'typeof globalThis'.
+  Property 'screencast' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (110,12): Element implicitly has an 'any' type because expression of type '"screencastStop"' can't be used to index type 'typeof globalThis'.
+  Property 'screencastStop' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (114,12): Element implicitly has an 'any' type because expression of type '"customScreenShot"' can't be used to index type 'typeof globalThis'.
+  Property 'customScreenShot' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (142,12): Element implicitly has an 'any' type because expression of type '"end"' can't be used to index type 'typeof globalThis'.
+  Property 'end' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/pure.ts (146,5): Element implicitly has an 'any' type because expression of type '"customclose"' can't be used to index type 'typeof globalThis'.
+  Property 'customclose' does not exist on type 'typeof globalThis'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (42,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (46,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (57,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (60,13): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (61,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (64,8): Parameter 'p' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (65,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (69,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (73,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (77,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (81,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (85,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (89,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (92,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (95,14): Parameter 'x' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (96,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (100,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (104,18): Element implicitly has an 'any' type because expression of type '0' can't be used to index type 'ScreenshotOptions'.
+  Property '0' does not exist on type 'ScreenshotOptions'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (105,18): Element implicitly has an 'any' type because expression of type '1' can't be used to index type 'ScreenshotOptions'.
+  Property '1' does not exist on type 'ScreenshotOptions'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (106,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (117,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (120,13): Parameter 'x' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (121,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (125,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (128,17): Parameter 'x' implicitly has an 'any' type.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (132,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (140,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (147,19): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (151,12): Element implicitly has an 'any' type because index expression is not of type 'number'.
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (157,53): Parameter has a name but no type. Did you mean 'arg0: Promise'?
+/Users/adam/Code/indra/node_modules/testeranto/src/PM/web.ts (158,13): Parameter 'fPath' implicitly has an 'any' type.

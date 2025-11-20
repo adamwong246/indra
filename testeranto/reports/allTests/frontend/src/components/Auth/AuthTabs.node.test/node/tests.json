@@ -1,0 +1,99 @@
+{
+  "name": "AuthTabs component behavior tests",
+  "givens": [
+    {
+      "key": "0",
+      "whens": [],
+      "thens": [
+        {
+          "name": "onTabChangeWasCalled: ",
+          "error": false,
+          "artifacts": [],
+          "status": true
+        }
+      ],
+      "error": null,
+      "features": [],
+      "artifacts": [],
+      "status": true
+    },
+    {
+      "key": "1",
+      "whens": [
+        {
+          "name": "iClickTheSignupButton: ",
+          "error": null,
+          "artifacts": []
+        }
+      ],
+      "thens": [
+        {
+          "name": "onTabChangeWasCalled: false",
+          "error": true,
+          "artifacts": [],
+          "status": false
+        }
+      ],
+      "error": [
+        "AssertionError: expected [] to deeply equal [ false ]\n    at BaseThen.thenCB (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24630:51)\n    at file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20008:41\n    at file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24729:24\n    at act (/Users/adam/Code/indra/node_modules/react/cjs/react.development.js:2512:16)\n    at Object.butThen (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24727:63)\n    at BaseThen.butThen (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20241:40)\n    at BaseThen.test (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20003:28)\n    at BaseGiven.give (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:19877:36)\n    at async BaseSuite.run (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20120:22)\n    at async file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20266:21",
+        null
+      ],
+      "failed": true,
+      "features": [],
+      "artifacts": [],
+      "status": true
+    },
+    {
+      "key": "2",
+      "whens": [
+        {
+          "name": "iClickTheLoginButton: ",
+          "error": null,
+          "artifacts": []
+        }
+      ],
+      "thens": [
+        {
+          "name": "onTabChangeWasCalled: true",
+          "error": true,
+          "artifacts": [],
+          "status": false
+        }
+      ],
+      "error": [
+        "AssertionError: expected [] to deeply equal [ true ]\n    at BaseThen.thenCB (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24630:51)\n    at file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20008:41\n    at file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24729:24\n    at act (/Users/adam/Code/indra/node_modules/react/cjs/react.development.js:2512:16)\n    at Object.butThen (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:24727:63)\n    at BaseThen.butThen (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20241:40)\n    at BaseThen.test (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20003:28)\n    at BaseGiven.give (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:19877:36)\n    at async BaseSuite.run (file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20120:22)\n    at async file:///Users/adam/Code/indra/testeranto/bundles/node/allTests/frontend/src/components/Auth/AuthTabs.node.test.mjs:20266:21",
+        null
+      ],
+      "failed": true,
+      "features": [],
+      "artifacts": [],
+      "status": true
+    },
+    {
+      "key": "3",
+      "whens": [
+        {
+          "name": "iClickTheLoginButton: ",
+          "error": null,
+          "artifacts": []
+        }
+      ],
+      "thens": [
+        {
+          "name": "iClickTheSignupButton: ",
+          "status": true,
+          "error": null,
+          "artifacts": []
+        }
+      ],
+      "error": null,
+      "features": [],
+      "artifacts": [],
+      "status": true
+    }
+  ],
+  "fails": 2,
+  "failed": true,
+  "features": [],
+  "artifacts": []
+}

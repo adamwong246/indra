@@ -1,26 +1,33 @@
 import { CognitoIdentityProviderClient, AdminGetUserCommand, AdminCreateUserCommand, AdminSetUserPasswordCommand, AdminAddUserToGroupCommand, InitiateAuthCommand, SignUpCommand, ConfirmSignUpCommand, AdminInitiateAuthCommand } from '@aws-sdk/client-cognito-identity-provider';
 import { LoginRequest, SignupRequest, AuthResponse } from '../types/auth';
 
+export interface CognitoAuthServiceConfig {
+    userPoolId: string;
+    clientId: string;
+    region?: string;
+}
+
 export class CognitoAuthService {
     private cognito: CognitoIdentityProviderClient;
     private userPoolId: string;
     private clientId: string;
 
-    constructor() {
-        this.cognito = new CognitoIdentityProviderClient({});
+    constructor(config: CognitoAuthServiceConfig) {
+        this.cognito = new CognitoIdentityProviderClient({ 
+            region: config.region || 'us-east-1' 
+        });
         
-        // Use direct environment variables (set by CDK)
-        this.userPoolId = process.env.USER_POOL_ID!;
-        this.clientId = process.env.USER_POOL_CLIENT_ID!;
+        this.userPoolId = config.userPoolId;
+        this.clientId = config.clientId;
         
         if (!this.userPoolId) {
-            throw new Error('USER_POOL_ID environment variable not set');
+            throw new Error('userPoolId is required in CognitoAuthService config');
         }
         if (!this.clientId) {
-            throw new Error('USER_POOL_CLIENT_ID environment variable not set');
+            throw new Error('clientId is required in CognitoAuthService config');
         }
         
-        console.log(`CognitoAuthService initialized - Environment: ${process.env.STAGE || 'unknown'}`);
+        console.log(`CognitoAuthService initialized`);
         console.log(`User Pool ID: ${this.userPoolId}`);
         console.log(`Client ID: ${this.clientId}`);
     }
@@ -87,10 +94,12 @@ export class CognitoAuthService {
 
     async login(loginRequest: LoginRequest): Promise<AuthResponse> {
         try {
-            const authCommand = new AdminInitiateAuthCommand({
-                UserPoolId: this.userPoolId,
+            // Use InitiateAuthCommand instead of AdminInitiateAuthCommand for regular user authentication
+            const InitiateAuthCommand = (await import('@aws-sdk/client-cognito-identity-provider')).InitiateAuthCommand;
+            
+            const authCommand = new InitiateAuthCommand({
                 ClientId: this.clientId,
-                AuthFlow: 'ADMIN_NO_SRP_AUTH',
+                AuthFlow: 'USER_PASSWORD_AUTH',
                 AuthParameters: {
                     USERNAME: loginRequest.email,
                     PASSWORD: loginRequest.password,
@@ -103,10 +112,10 @@ export class CognitoAuthService {
                 throw new Error('Authentication failed');
             }
 
-            // Get user details
-            const userCommand = new AdminGetUserCommand({
-                UserPoolId: this.userPoolId,
-                Username: loginRequest.email,
+            // Get user details using the access token
+            const GetUserCommand = (await import('@aws-sdk/client-cognito-identity-provider')).GetUserCommand;
+            const userCommand = new GetUserCommand({
+                AccessToken: authResult.AuthenticationResult.AccessToken,
             });
 
             const userResult = await this.cognito.send(userCommand);
@@ -123,17 +132,22 @@ export class CognitoAuthService {
             };
         } catch (error) {
             console.error('Cognito login error:', error);
+            if (error instanceof Error && error.name === 'NotAuthorizedException') {
+                throw new Error('Invalid email or password');
+            }
+            if (error instanceof Error && error.name === 'UserNotConfirmedException') {
+                throw new Error('Please confirm your email address before logging in');
+            }
             throw new Error('Invalid email or password');
         }
     }
 
     async verifyToken(accessToken: string): Promise<{ userId: string; email: string; groups: string[] } | null> {
         try {
-            // In production, you'd use a JWT verifier or call Cognito's GetUser
-            // For now, we'll use AdminGetUser with the token as username (simplified)
-            const userCommand = new AdminGetUserCommand({
-                UserPoolId: this.userPoolId,
-                Username: accessToken, // This is simplified - in production use proper token verification
+            // Use GetUserCommand to verify the access token
+            const GetUserCommand = (await import('@aws-sdk/client-cognito-identity-provider')).GetUserCommand;
+            const userCommand = new GetUserCommand({
+                AccessToken: accessToken,
             });
 
             const userResult = await this.cognito.send(userCommand);
@@ -145,12 +159,10 @@ export class CognitoAuthService {
                 return null;
             }
 
-            // For now, we'll return basic user info
-            // In production, you'd want to check group membership
             return {
                 userId: userResult.Username!,
                 email,
-                groups: ['User'], // Default group
+                groups: ['User'], // Default group - you might want to implement group checking
             };
         } catch (error) {
             console.error('Token verification error:', error);
@@ -190,6 +202,27 @@ export class CognitoAuthService {
             return groupName === 'User';
         } catch (error) {
             return false;
+        }
+    }
+
+    async adminConfirmSignUp(email: string): Promise<void> {
+        try {
+            const { AdminConfirmSignUpCommand } = await import('@aws-sdk/client-cognito-identity-provider');
+            const confirmCommand = new AdminConfirmSignUpCommand({
+                UserPoolId: this.userPoolId,
+                Username: email,
+            });
+            
+            await this.cognito.send(confirmCommand);
+        } catch (error) {
+            console.error('Error confirming user:', error);
+            if (error instanceof Error && error.name === 'UserNotFoundException') {
+                throw new Error('User not found');
+            }
+            if (error instanceof Error && error.name === 'InvalidParameterException') {
+                throw new Error('User is already confirmed');
+            }
+            throw new Error('Failed to confirm user');
         }
     }
 }

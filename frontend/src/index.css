@@ -76,6 +76,70 @@ button:hover {
   margin-top: 10px;
 }
 
+/* Landing page styles */
+.landing-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.landing-hero {
+  text-align: center;
+  color: white;
+  padding: 60px 20px;
+  max-width: 800px;
+}
+
+.landing-title {
+  font-size: 4rem;
+  font-weight: 300;
+  margin: 0 0 20px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.landing-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  line-height: 1.6;
+}
+
+.landing-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  margin: 50px 0;
+}
+
+.feature {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.feature h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.feature p {
+  margin: 0;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+.landing-cta {
+  margin-top: 40px;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
 /* Authentication Styles */
 .auth-container {
   min-height: 100vh;
@@ -281,6 +345,35 @@ button:hover {
 
 .form-group input::placeholder {
   color: #999;
+}
+
+/* Test API button styling */
+.test-api-btn {
+  margin-top: 8px;
+  font-size: 12px;
+  padding: 4px 8px;
+  background-color: #28a745;
+  width: 100%;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.test-api-btn:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.test-api-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+}
+
+/* Resend code button styling */
+.resend-code-btn {
+  font-size: 12px;
+  margin-top: 8px;
 }
 
 /* Usage section styles */

@@ -85,7 +85,24 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             const signupRequest = SignupSchema.parse(body);
             console.log('Validated signup request:', signupRequest);
             
-            const authService = new CognitoAuthService();
+            // Get Cognito configuration from environment variables (when running in Lambda)
+            // or use a default configuration for local development
+            const userPoolId = process.env.USER_POOL_ID;
+            const clientId = process.env.USER_POOL_CLIENT_ID;
+            
+            if (!userPoolId || !clientId) {
+                console.error('Cognito configuration not found in environment variables');
+                return addCorsHeaders({ 
+                    statusCode: 500, 
+                    body: JSON.stringify({ error: 'Server configuration error' }) 
+                });
+            }
+            
+            const authService = new CognitoAuthService({
+                userPoolId,
+                clientId,
+                region: process.env.AWS_REGION || 'us-east-1'
+            });
             console.log('CognitoAuthService created');
             
             const signupResponse = await authService.signup(signupRequest);
@@ -143,7 +160,11 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
                 });
             }
             
-            const authService = new CognitoAuthService();
+            const authService = new CognitoAuthService({
+                userPoolId: process.env.USER_POOL_ID!,
+                clientId: process.env.USER_POOL_CLIENT_ID!,
+                region: process.env.AWS_REGION || 'us-east-1'
+            });
             await authService.resendConfirmationCode(email);
             
             return addCorsHeaders({
@@ -181,7 +202,11 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
                 });
             }
             
-            const authService = new CognitoAuthService();
+            const authService = new CognitoAuthService({
+                userPoolId: process.env.USER_POOL_ID!,
+                clientId: process.env.USER_POOL_CLIENT_ID!,
+                region: process.env.AWS_REGION || 'us-east-1'
+            });
             await authService.confirmSignup(email, confirmationCode);
 
             return addCorsHeaders({
@@ -216,7 +241,11 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             console.log('Parsed login body:', body);
             
             const loginRequest = LoginSchema.parse(body);
-            const authService = new CognitoAuthService();
+            const authService = new CognitoAuthService({
+                userPoolId: process.env.USER_POOL_ID!,
+                clientId: process.env.USER_POOL_CLIENT_ID!,
+                region: process.env.AWS_REGION || 'us-east-1'
+            });
             const authResponse = await authService.login(loginRequest);
             
             return addCorsHeaders({
@@ -225,9 +254,21 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             });
         } catch (error) {
             console.error('Login error:', error);
+            let errorMessage = 'Invalid credentials';
+            let statusCode = 401;
+            
+            if (error instanceof Error) {
+                if (error.message.includes('Please confirm your email')) {
+                    errorMessage = error.message;
+                    statusCode = 403; // Forbidden - needs confirmation
+                } else if (error.message.includes('Invalid email or password')) {
+                    errorMessage = error.message;
+                }
+            }
+            
             return addCorsHeaders({ 
-                statusCode: 401, 
-                body: JSON.stringify({ error: error instanceof Error ? error.message : 'Invalid credentials' }) 
+                statusCode, 
+                body: JSON.stringify({ error: errorMessage }) 
             });
         }
     }
@@ -387,7 +428,11 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
             }
 
             const token = authHeader.substring(7);
-            const authService = new CognitoAuthService();
+            const authService = new CognitoAuthService({
+                userPoolId: process.env.USER_POOL_ID!,
+                clientId: process.env.USER_POOL_CLIENT_ID!,
+                region: process.env.AWS_REGION || 'us-east-1'
+            });
             const userInfo = await authService.verifyToken(token);
             
             if (!userInfo) {
@@ -431,6 +476,17 @@ export const handler = async (event: APIGatewayProxyEvent): Promise<APIGatewayPr
                 body: JSON.stringify({ error: 'Failed to trigger cost processing' }),
             });
         }
+    }
+    // Handle GET /health
+    else if (method === 'GET' && path === '/health') {
+        return addCorsHeaders({
+            statusCode: 200,
+            body: JSON.stringify({ 
+                status: 'healthy',
+                environment: process.env.STAGE || 'unknown',
+                timestamp: new Date().toISOString()
+            }),
+        });
     }
     // Handle unknown routes
     else {

@@ -1,0 +1,13 @@
+/read node_modules/testeranto/docs/index.md
+/read node_modules/testeranto/docs/style.md
+/read node_modules/testeranto/docs/testing.ai.txt
+/read node_modules/testeranto/src/CoreTypes.ts
+
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/tests.json
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/type_errors.txt
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/lint_errors.txt
+
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/stdout.log
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/stderr.log
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/exit.log
+/read testeranto/reports/allTests/frontend/src/components/Auth/AuthTabs.web.test/web/message.txt

@@ -1,0 +1,16 @@
+{
+  "frontend/src/components/Auth/AuthTabs.web.test.tsx": {
+    "typeErrors": 173,
+    "staticErrors": "?",
+    "runTimeErrors": 8,
+    "prompt": "aider --model deepseek/deepseek-chat --load testeranto/allTests/reports/web/frontend/src/components/Auth/AuthTabs.web.test/prompt.txt",
+    "failingFeatures": {}
+  },
+  "frontend/src/components/Auth/AuthTabs.node.test.tsx": {
+    "typeErrors": 165,
+    "staticErrors": "?",
+    "runTimeErrors": 2,
+    "prompt": "aider --model deepseek/deepseek-chat --load testeranto/allTests/reports/node/frontend/src/components/Auth/AuthTabs.node.test/prompt.txt",
+    "failingFeatures": {}
+  }
+}

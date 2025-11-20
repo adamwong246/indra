@@ -1,0 +1,25 @@
+{
+  "errors": [
+    {
+      "id": "",
+      "location": {
+        "column": 39,
+        "file": "frontend/src/components/Auth/AuthTabs.node.test.tsx",
+        "length": 21,
+        "line": 4,
+        "lineText": "import ReactTestRenderer, { act } from 'react-test-renderer';",
+        "namespace": "",
+        "suggestion": ""
+      },
+      "notes": [
+        {
+          "location": null,
+          "text": "You can mark the path \"react-test-renderer\" as external to exclude it from the bundle, which will remove this error and leave the unresolved path in the bundle."
+        }
+      ],
+      "pluginName": "",
+      "text": "Could not resolve \"react-test-renderer\""
+    }
+  ],
+  "warnings": []
+}

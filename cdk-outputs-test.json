@@ -1,0 +1,12 @@
+{
+  "IndraStackTest": {
+    "UserPoolClientId": "32jvlkltgjel6jt9bbjob7v3ae",
+    "DeveloperEmail": "adamwong246@gmail.com",
+    "ApiUrl": "https://kdll1o9svh.execute-api.us-east-1.amazonaws.com/prod/",
+    "UserPoolId": "us-east-1_oUHeHvZnh",
+    "SesVerifiedEmail": "adamwong246@gmail.com",
+    "UsageQueueUrl": "https://sqs.us-east-1.amazonaws.com/268552146578/indra-usage-queue-test",
+    "IndraApiEndpoint68E518B9": "https://kdll1o9svh.execute-api.us-east-1.amazonaws.com/prod/",
+    "FrontendUrl": "https://d9hox9ty0gcj6.cloudfront.net"
+  }
+}

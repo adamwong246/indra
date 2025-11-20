@@ -1,0 +1,35 @@
+{
+  "tests": [
+    [
+      "frontend/src/components/Auth/AuthTabs.web.test.tsx",
+      "web",
+      {
+        "ports": 0
+      },
+      []
+    ],
+    [
+      "frontend/src/components/Auth/AuthTabs.node.test.tsx",
+      "node",
+      {
+        "ports": 0
+      },
+      []
+    ]
+  ],
+  "clearScreen": false,
+  "debugger": false,
+  "externals": [],
+  "importPlugins": [],
+  "minify": false,
+  "nodePlugins": [],
+  "ports": [
+    "3333"
+  ],
+  "src": "",
+  "webPlugins": [],
+  "webLoaders": {
+    ".ttf": "file"
+  },
+  "buildDir": "/Users/adam/Code/indra/testeranto/bundles/allTests"
+}
