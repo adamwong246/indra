@@ -19,8 +19,8 @@ import { setupStatusCommands } from './commands/status.js';
 const program = new Command();
 
 program
-  .name('Indra Dev CLI')
-  .description('Developer tool for Indra')
+  .name('indra')
+  .description('Indra Developer CLI Tool')
   .version('1.0.0');
 
 // Setup commands from modules

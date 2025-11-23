@@ -1,24 +1,23 @@
 import { useState, useEffect } from 'react';
-import { frontendConfig } from '../config';
+import { getApiUrl } from '../config'; // Change this import
 
 export const useApi = () => {
-    const [apiUrl, setApiUrl] = useState(() => {
-        const host = window.location.hostname;
-        if (host.includes('cloudfront.net')) {
-            return frontendConfig.environments.test.apiUrl;
+    const [apiUrl] = useState(() => {
+        // Use the injected API URL first
+        const injectedUrl = getApiUrl();
+        if (injectedUrl) return injectedUrl;
+        
+        // Fallback for local development
+        if (process.env.NODE_ENV === 'development') {
+            return 'http://localhost:3000';
         }
-        return frontendConfig.environments.test.apiUrl;
+        return '';
     });
     const [testingConnection, setTestingConnection] = useState(false);
 
-    useEffect(() => {
-        const storedApiUrl = localStorage.getItem('indra-api-url');
-        if (storedApiUrl) setApiUrl(storedApiUrl);
-    }, []);
-
     const testApiConnection = async () => {
         if (!apiUrl) {
-            throw new Error('Please enter an API URL first');
+            throw new Error('API URL is not configured');
         }
         
         setTestingConnection(true);
@@ -44,20 +43,14 @@ export const useApi = () => {
             }
         } catch (error) {
             console.error('API test error:', error);
-            throw new Error('❌ API is not reachable. Please check the URL and deployment status.');
+            throw new Error('❌ API is not reachable. Please check the deployment status.');
         } finally {
             setTestingConnection(false);
         }
     };
 
-    const saveApiUrl = (url: string) => {
-        setApiUrl(url);
-        localStorage.setItem('indra-api-url', url);
-    };
-
     return {
         apiUrl,
-        setApiUrl: saveApiUrl,
         testingConnection,
         testApiConnection
     };

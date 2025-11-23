@@ -1,68 +1,69 @@
 # indra
-## indra is a SASS product social network. Users are charged directly plus 10%. indra is built with typescript and the package testeranto.
+## indra is a SASS social network. Users are metered for their use. It aims to combine the best parts of facebook and twitter, into a benevolent (but not free) social network.
 
+1. Indra is self-moderated. Indra will never police your content. Indra will always strive for goodness, but will never be the arbiter of truth or morality. Indra cannot and should not take responsibilty for the content of our users. However, we provide an easy means of reporting to the police posts which are of a criminal nature. We also provide ample means of filtering the content you see but in the end, only users can decide what is truth and what is fiction.
+2. Indra will never sell your data nor show uninvited advertisments, provided that users are willing to pay. Indra charges it's users directly. That means, we don't need ads or data harvesting for revenue. 
+3. 
+4. Indra will never use "dark patterns" to manipulate or harm it's users. We want to do the exact opposite- make the best social network possible, not the most profitable.
 
-## Multi-Developer Deployment
+## Product Design
+- Users
+- Posts- made by a User. They appear on a Chatfeed. Each has 4 ratings/metrics
+    - likeability
+    - age appropritness
+    - human v AI
+    - truth
 
-indra supports secure multi-developer deployment using AWS IAM Identity Center (SSO). 
+- Groups- a collection of Users and a ChatFeed
+- Events- A time and place. Owned by either 1 User or 1 group
+- ChatFeed- A FB wall. Connected to either 1 User or 1 group. The come in up and down flavors. up for "chats" and down for "walls"
 
-### Quick Start for Developers
+Each User has a main chatfeed which shows the posts of the friends and groups associated.
+Each User has a wall chatfeed which shows only their posts.
+Each User has a recommendation chatfeed which shows only recommend posts from outside your friends.
+Users can have relations with each other. They can be 1) not associated 2) friends 3) follow inviter 4) follow invitee 5) both-ways follow 6) block inviter 7) block invitee 8) 2-way block
 
-1. **Setup AWS SSO**:
-   ```bash
-   npm run aws:sso:setup
-   aws configure sso --profile indra-dev
-   ```
+### Phase 1: Foundation 
+ - Serverless architecture
+ - Basic social features
+ - Metering & billing
 
-2. **Deploy to environments**:
-   ```bash
-   # Test environment
-   npm run aws:sso:test
-   
-   # Production environment  
-   npm run aws:sso:prod
-   ```
+### Current Architecture
 
-3. **Get API Gateway URL**:
-   After deployment, look for the output `ApiUrl` in the CloudFormation stack outputs
-   ```bash
-   # Check deployment outputs
-   aws cloudformation describe-stacks --stack-name IndraStackTest --query 'Stacks[0].Outputs'
-   ```
-
-4. **Update Frontend**:
-   Copy the `ApiUrl` value and paste it into the frontend's "API Gateway URL" field
-
-5. **Usage Operations (CLI)**:
-   ```bash
-   # Record usage for a user
-   npm run cli -- usage record --userId "user123" --metric "posts" --amount "5" --environment test
-   
-   # Get usage and billing information for a user
-   npm run cli -- usage get --userId "user123" --environment test
-   
-   # Show available metrics
-   npm run cli -- usage metrics
-   
-   # Show usage examples
-   npm run cli -- usage examples
-   ```
-   
-   **Note**: Usage operations are now developer operations available only through the CLI tool, not the frontend.
-
-6. **Authentication & Cost Processing (CLI)**:
-   ```bash
-   # Login to get authentication token
-   npm run cli -- auth login --email "user@example.com" --password "password" --environment test
-   
-   # Trigger manual cost processing
-   npm run cli -- cost process --token "your-jwt-token" --environment test
-   
-   # Show cost processing information
-   npm run cli -- cost info
-   ```
-   
-   **Note**: The CLI now includes built-in authentication. You no longer need to use the frontend to get tokens.
+```mermaid
+graph TB
+    Frontend[Frontend<br/>React SPA] --> APIGW[API Gateway]
+    
+    APIGW --> APIHandler[API Handler Lambda]
+    
+    APIHandler --> Cognito[Cognito User Pool]
+    APIHandler --> SQS[SQS Queue]
+    APIHandler --> DynamoDB[DynamoDB<br/>Users/Usage/Cost Tables]
+    APIHandler --> CostLambda[Process Costs Lambda]
+    
+    SQS --> ProcessUsage[Process Usage Lambda]
+    ProcessUsage --> DynamoDB
+    
+    EventBridge[EventBridge<br/>Daily Schedule] --> CostLambda
+    CostLambda --> DynamoDB
+    
+    APIHandler --> PostgreSQL[PostgreSQL RDS]
+    
+    subgraph "AWS Services"
+        APIGW
+        Cognito
+        SQS
+        DynamoDB
+        EventBridge
+        PostgreSQL
+    end
+    
+    subgraph "Lambda Functions"
+        APIHandler
+        ProcessUsage
+        CostLambda
+    end
+```
 
 ### Email Redirection in Test Environment
 
@@ -73,43 +74,27 @@ In the test environment, all Cognito emails (confirmation codes, password resets
 - SES receipt rules need to be configured to redirect emails
 - Cognito is configured to use SES for email delivery in test environment
 
-### Troubleshooting API Connection Issues
+#### Deployment Commands
 
-If you see `ERR_NAME_NOT_RESOLVED`:
+Use the CLI tool for all deployment operations:
 
-1. **Check if the stack is deployed**:
-   ```bash
-   aws cloudformation describe-stacks --stack-name IndraStackTest
-   ```
+```bash
+# Deploy environments
+indra deploy test    # Deploy test environment
+indra deploy prod    # Deploy production environment
 
-2. **Redeploy if necessary**:
-   ```bash
-   npm run deploy:test
-   ```
+# Build the project
+indra build all      # Build entire project
+indra build frontend # Build frontend only
+indra build lambda   # Build Lambda functions only
 
-3. **Find the API URL**:
-   The API URL is output during deployment. Look for:
-   ```
-   ✅  IndraStackTest.ApiUrl = https://xxxxxxxxxx.execute-api.us-east-1.amazonaws.com/prod
-   ```
+# Other deployment operations
+indra deploy synth -e test    # Synthesize CloudFormation template
+indra deploy diff -e test     # Show changes vs deployed stack
+indra deploy destroy -e test  # Destroy stack (with confirmation)
+```
 
-4. **Use the Test Connection button** in the frontend to verify the URL works
-
-See [Multi-Developer Setup Guide](docs/multi-developer-setup.md) for detailed instructions.
-
-### Production Metering Infrastructure
-
-The metering system is built with AWS serverless components:
-- **UsageCollector**: SQS implementation for reliable event collection
-- **UsageAggregator**: DynamoDB implementation for persistent usage aggregation
-- **UsageProcessor**: Lambda function to process SQS messages and update usage
-- **BillingCalculator**: Calculates charges with 10% fee
-
-#### AWS Infrastructure Requirements:
-- **SQS Queue**: For usage events (set USAGE_QUEUE_URL environment variable)
-- **DynamoDB Table**: For user usage aggregation (set USAGE_TABLE_NAME environment variable)
-- **Lambda Function**: To process SQS messages
-- **IAM Roles**: Appropriate permissions for SQS, DynamoDB, and Lambda
+The CLI handles the complete deployment process including building and deploying through AWS CDK.
 
 #### Environment Variables:
 - `USAGE_QUEUE_URL`: URL of the SQS queue
@@ -138,3 +123,4 @@ we follow a roadmap that prioritizes difficult and risky tasks
 - Separate functions and components which are easily testable via unit testing into their own files. 
 - do not make self-evident or tautological comments- instead, apply your reasoning for choosing this particular implementation
 - put imports and require statements at the top of the document, if possible. If not, make a comment in place of the import.
+- Changes to AWS infra should be made via cloudfront. Failed changes should be addressed by adding a script to the cli tool, not manually.

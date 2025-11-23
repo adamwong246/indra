@@ -4,7 +4,7 @@ import { AuthService } from '../indra-cli-auth-service';
 
 export function setupUserCommands(program: Command) {
   const userCommand = program.command('user')
-    .description('User management operations');
+    .description('User management operations (application level)');
 
   userCommand
     .command('delete <email>')

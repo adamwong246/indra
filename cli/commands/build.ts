@@ -1,21 +1,67 @@
 import { Command } from 'commander';
+import { execSync } from 'child_process';
 
 export function setupBuildCommands(program: Command) {
-  program
-    .command('build')
-    .description('Build the project')
-    .option('--frontend', 'Build frontend only')
-    .option('--lambda', 'Build Lambda functions only')
-    .action((options: { frontend?: boolean; lambda?: boolean }) => {
-      if (options.frontend) {
-        console.log('🏗️ Building frontend...\n');
-        console.log('Run: npm run build:frontend');
-      } else if (options.lambda) {
-        console.log('🏗️ Building Lambda functions...\n');
-        console.log('Run: npm run build:lambda');
-      } else {
-        console.log('🏗️ Building entire project...\n');
-        console.log('Run: npm run build');
+  const buildCommand = program.command('build')
+    .description('Build operations');
+
+  buildCommand
+    .command('all')
+    .description('Build the entire project')
+    .action(() => {
+      console.log('🏗️ Building entire project...\n');
+      
+      try {
+        execSync('npm run build', { stdio: 'inherit' });
+        console.log('\n✅ Build completed successfully!');
+      } catch (error) {
+        console.error('\n❌ Build failed:', error);
+        process.exit(1);
+      }
+    });
+
+  buildCommand
+    .command('frontend')
+    .description('Build frontend only')
+    .action(() => {
+      console.log('🏗️ Building frontend...\n');
+      
+      try {
+        execSync('npm run build:frontend', { stdio: 'inherit' });
+        console.log('\n✅ Frontend build completed successfully!');
+      } catch (error) {
+        console.error('\n❌ Frontend build failed:', error);
+        process.exit(1);
+      }
+    });
+
+  buildCommand
+    .command('lambda')
+    .description('Build Lambda functions only')
+    .action(() => {
+      console.log('🏗️ Building Lambda functions...\n');
+      
+      try {
+        execSync('npm run build:lambda', { stdio: 'inherit' });
+        console.log('\n✅ Lambda functions build completed successfully!');
+      } catch (error) {
+        console.error('\n❌ Lambda functions build failed:', error);
+        process.exit(1);
+      }
+    });
+
+  buildCommand
+    .command('infrastructure')
+    .description('Build infrastructure code only')
+    .action(() => {
+      console.log('🏗️ Building infrastructure...\n');
+      
+      try {
+        execSync('npm run build:infrastructure', { stdio: 'inherit' });
+        console.log('\n✅ Infrastructure build completed successfully!');
+      } catch (error) {
+        console.error('\n❌ Infrastructure build failed:', error);
+        process.exit(1);
       }
     });
 }

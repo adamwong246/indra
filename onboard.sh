@@ -1,5 +1,6 @@
 # onboarding script for new devs
 
+# ensure ssh keys are set up
 # ensure node is right
 # ensure python is right
 # ensure pgcli is right
