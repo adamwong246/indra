@@ -7,6 +7,7 @@ import { setupBastionDiagnoseCommand } from './bastion-diagnose';
 import { setupSecurityGroupInfoCommand } from './security-group-info';
 import { setupBastionInfoCommand } from './bastion-info';
 import { setupDiagnoseCommand } from './diagnose';
+import { setupSsmDiagnoseCommand } from './ssm-diagnose';
 
 export function setupNetworkCommands(program: Command) {
   const networkCommand = program.command('network')
@@ -17,6 +18,7 @@ export function setupNetworkCommands(program: Command) {
   setupSecurityGroupInfoCommand(networkCommand);
   setupBastionInfoCommand(networkCommand);
   setupDiagnoseCommand(networkCommand);
+  setupSsmDiagnoseCommand(networkCommand);
 
   networkCommand
     .command('my-ip')

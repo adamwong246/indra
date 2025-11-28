@@ -15,6 +15,8 @@ export interface OutputsStackProps extends cdk.StackProps {
   userPoolClient: cognito.UserPoolClient;
   bastionHost?: ec2.BastionHostLinux;
   developerEmail?: string;
+  databaseSecretArn?: string;
+  databaseEndpoint?: string;
 }
 
 export class OutputsStack extends Construct {
@@ -64,17 +66,40 @@ export class OutputsStack extends Construct {
       });
     }
 
+    // Add database secret ARN output
+    if (props.databaseSecretArn) {
+      new cdk.CfnOutput(this, "DatabaseSecretArn", {
+        value: props.databaseSecretArn,
+        description: `${props.environment.toUpperCase()} Database Secret ARN`,
+      });
+    }
+
+    // Add RDS endpoint output
+    if (props.databaseEndpoint) {
+      new cdk.CfnOutput(this, "DatabaseEndpoint", {
+        value: props.databaseEndpoint,
+        description: `${props.environment.toUpperCase()} Database Endpoint`,
+      });
+    }
+
     // Add bastion host output for test environment
     if (props.environment === 'test' && props.bastionHost) {
-      new cdk.CfnOutput(this, "BastionHostPublicIp", {
-        value: props.bastionHost.instance.instancePublicIp,
-        description: "Bastion host public IP for database access",
-      });
+      // Get the public IP from the instance
+      const publicIp = props.bastionHost.instance.instancePublicIp;
+      
+      if (publicIp) {
+        new cdk.CfnOutput(this, "BastionHostPublicIp", {
+          value: publicIp,
+          description: "Bastion host public IP for database access",
+        });
 
-      new cdk.CfnOutput(this, "BastionHostConnectionCommand", {
-        value: `ssh -i "your-key.pem" ec2-user@${props.bastionHost.instance.instancePublicIp}`,
-        description: "SSH command to connect to bastion host",
-      });
+        new cdk.CfnOutput(this, "BastionHostConnectionCommand", {
+          value: `ssh -i "your-key.pem" ec2-user@${publicIp}`,
+          description: "SSH command to connect to bastion host",
+        });
+      } else {
+        console.warn('⚠️ Bastion host does not have a public IP assigned');
+      }
     }
   }
 }

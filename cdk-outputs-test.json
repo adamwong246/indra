@@ -1,13 +1,15 @@
 {
   "IndraStackTest": {
+    "ApiGatewayStackIndraApiEndpoint20CE494A": "https://to3fstigb8.execute-api.us-east-1.amazonaws.com/prod/",
+    "OutputsStackBastionHostConnectionCommand244D45DF": "ssh -i \"your-key.pem\" ec2-user@54.166.66.167",
     "OutputsStackUserPoolId3D2E2F72": "us-east-1_PVqZjq5jb",
     "OutputsStackUsageQueueUrlC3623599": "https://sqs.us-east-1.amazonaws.com/268552146578/IndraStackTest-SqsStackUsageQueue29F79CCA-sCGK1LZvdhBF",
+    "OutputsStackDatabaseEndpoint771359E0": "indrastacktest-databasestackdatabase7e77aeb6-ia1pqbulvpet.cg5eygc0ulrh.us-east-1.rds.amazonaws.com",
     "OutputsStackApiUrl882D94AA": "https://to3fstigb8.execute-api.us-east-1.amazonaws.com/prod/",
-    "DatabaseStackBastionHostBastionHostId291C39FF": "i-07dbb27a5bce5bdc4",
-    "OutputsStackBastionHostPublicIp0DD39173": "52.87.248.139",
-    "ApiGatewayStackIndraApiEndpoint20CE494A": "https://to3fstigb8.execute-api.us-east-1.amazonaws.com/prod/",
+    "DatabaseStackBastionHostBastionHostId291C39FF": "i-08de0709e8b40c18e",
+    "OutputsStackDatabaseSecretArn2051405A": "arn:aws:secretsmanager:us-east-1:268552146578:secret:IndraStackTestDatabaseStack-tTOKIAeFZDbk-qdvkt5",
+    "OutputsStackBastionHostPublicIp0DD39173": "54.166.66.167",
     "OutputsStackDeveloperEmail68107422": "adamwong246@gmail.com",
-    "OutputsStackBastionHostConnectionCommand244D45DF": "ssh -i \"your-key.pem\" ec2-user@52.87.248.139",
     "OutputsStackFrontendUrl134AA233": "https://d4th1tpyfy9qt.cloudfront.net",
     "OutputsStackSesVerifiedEmail70A3D0B4": "adamwong246@gmail.com",
     "OutputsStackUserPoolClientId984C3FCE": "7ac6skshkrv9o76ko5bfnfe9mp"

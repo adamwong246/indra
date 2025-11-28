@@ -1,6 +1,7 @@
 import { Kysely, PostgresDialect, Generated, sql } from 'kysely';
 import { Pool } from 'pg';
 import { SecretsManager } from '@aws-sdk/client-secrets-manager';
+import { fileURLToPath } from 'url';
 
 // Define database schema
 interface Database {
@@ -106,6 +107,11 @@ const migrations: Migration[] = [
 async function getDatabase(): Promise<Kysely<Database>> {
   const secretsManager = new SecretsManager({});
   
+  // Support SSH tunnel connection
+  const useTunnel = process.env.USE_SSH_TUNNEL === 'true' || process.env.DATABASE_HOST === 'localhost';
+  const tunnelHost = process.env.DATABASE_HOST || 'localhost';
+  const tunnelPort = process.env.DATABASE_PORT ? parseInt(process.env.DATABASE_PORT) : 5433;
+  
   // Try to get the secret ARN from environment variable
   let secretArn = process.env.DATABASE_SECRET_ARN;
   
@@ -196,12 +202,12 @@ async function getDatabase(): Promise<Kysely<Database>> {
   
   const dialect = new PostgresDialect({
     pool: new Pool({
-      host: dbSecret.host,
-      port: dbSecret.port,
+      host: useTunnel ? tunnelHost : dbSecret.host,
+      port: useTunnel ? tunnelPort : dbSecret.port,
       database: process.env.DATABASE_NAME || 'indra',
       user: dbSecret.username,
       password: dbSecret.password,
-      ssl: {
+      ssl: useTunnel ? false : {
         rejectUnauthorized: false
       },
       max: 10,
@@ -458,7 +464,13 @@ async function handleMigrationCommand(command: string, targetId?: number) {
 }
 
 // Run if this file is executed directly
-if (require.main === module) {
+// import { fileURLToPath } from 'url';
+import { dirname } from 'path';
+
+const __filename = fileURLToPath(import.meta.url);
+const isMainModule = process.argv[1] === __filename;
+
+if (isMainModule) {
   const command = process.argv[2];
   const targetId = process.argv[3] ? parseInt(process.argv[3]) : undefined;
   

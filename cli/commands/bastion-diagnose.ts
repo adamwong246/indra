@@ -387,27 +387,34 @@ export function setupBastionDiagnoseCommand(program: Command) {
           } else {
             // Try to import SSM client, but handle if it's not available
             const { SSMClient, SendCommandCommand, GetCommandInvocationCommand } = await import('@aws-sdk/client-ssm');
+            const ssmClient = new SSMClient({});
+            
+            // First, check if the instance is ready for SSM
+            console.log('   Checking if instance is ready for SSM commands...');
+            
             const sendCommand = new SendCommandCommand({
               InstanceIds: [instanceId],
               DocumentName: 'AWS-RunShellScript',
               Parameters: {
                 commands: [
-                  'sudo systemctl status sshd',
-                  'sudo netstat -tlnp | grep :22',
-                  'sudo ps aux | grep sshd',
-                  'sudo cat /etc/ssh/sshd_config | grep -E "(ListenAddress|Port|PasswordAuthentication|PermitRootLogin)"',
-                  'sudo iptables -L -n',
-                  'sudo systemctl status amazon-ssm-agent'
+                  'echo "SSM connection test"',
+                  'sudo systemctl status sshd --no-pager',
+                  'sudo netstat -tlnp | grep :22 || echo "SSH not listening on port 22"',
+                  'sudo ps aux | grep sshd | grep -v grep || echo "SSH daemon not found"',
+                  'sudo systemctl status amazon-ssm-agent --no-pager'
                 ]
               }
             });
             
-            const ssmClient = new SSMClient({});
             const commandResult = await ssmClient.send(sendCommand);
             const commandId = commandResult.Command?.CommandId;
             
-            // Wait a moment for command to execute
-            await new Promise(resolve => setTimeout(resolve, 3000));
+            if (!commandId) {
+              throw new Error('No command ID returned from SSM');
+            }
+            
+            // Wait longer for command to execute
+            await new Promise(resolve => setTimeout(resolve, 5000));
             
             const getCommandResult = new GetCommandInvocationCommand({
               CommandId: commandId,
@@ -419,12 +426,21 @@ export function setupBastionDiagnoseCommand(program: Command) {
               console.log('   SSH Service Status:');
               console.log('   ' + invocationResult.StandardOutputContent?.split('\n').join('\n   '));
             } else {
-              console.log('   Could not check SSH service status via SSM');
+              console.log(`   SSM command status: ${invocationResult.Status}`);
+              console.log(`   Error: ${invocationResult.StandardErrorContent || 'No error details'}`);
             }
           }
-        } catch (ssmError) {
-          console.log(`   ⚠️ Could not check SSH service via SSM: ${ssmError}`);
-          console.log('   💡 Install @aws-sdk/client-ssm: npm install @aws-sdk/client-ssm');
+        } catch (ssmError: any) {
+          console.log(`   ⚠️ Could not check SSH service via SSM: ${ssmError.message}`);
+          if (ssmError.name === 'InvalidInstanceId') {
+            console.log('   💡 The instance may not be ready for SSM commands yet.');
+            console.log('   💡 This can happen if:');
+            console.log('      - The SSM agent is not installed or running');
+            console.log('      - The instance is still initializing');
+            console.log('      - The IAM role permissions are incorrect');
+            console.log('   💡 Run detailed SSM diagnostics: indra network ssm-diagnose -e test');
+            console.log('   💡 Or wait a few minutes and try again');
+          }
         }
         
         // Test SSH connection using child process

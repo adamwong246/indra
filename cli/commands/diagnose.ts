@@ -103,34 +103,85 @@ export function setupDiagnoseCommand(program: Command) {
           console.log(`   ❌ DNS resolution failed: ${dnsError}`);
         }
         
-        // Test TCP connection
+        // Test TCP connection with more detailed error handling
         try {
           const net = await import('net');
           const socket = new net.Socket();
           
           const tcpTestPromise = new Promise((resolve, reject) => {
+            let connected = false;
+            
             socket.setTimeout(10000);
             socket.on('connect', () => {
+              connected = true;
+              console.log(`   ✅ TCP connection to ${host}:${port} successful`);
               socket.destroy();
               resolve(true);
             });
             socket.on('timeout', () => {
               socket.destroy();
-              reject(new Error('TCP connection timeout'));
+              if (!connected) {
+                reject(new Error(`TCP connection timeout after 10 seconds - port ${port} is not responding`));
+              }
             });
-            socket.on('error', (error) => {
+            socket.on('error', (error: any) => {
               socket.destroy();
-              reject(error);
+              let errorMessage = error.message;
+              
+              // Provide more specific error messages
+              if (error.code === 'ECONNREFUSED') {
+                errorMessage = `Connection refused - the service on port ${port} is not accepting connections`;
+              } else if (error.code === 'EHOSTUNREACH') {
+                errorMessage = 'Host unreachable - network routing issue';
+              } else if (error.code === 'ENETUNREACH') {
+                errorMessage = 'Network unreachable - check your internet connection';
+              } else if (error.code === 'ETIMEDOUT') {
+                errorMessage = 'Connection timed out - the host is not responding';
+              }
+              
+              reject(new Error(`TCP connection failed: ${errorMessage} (code: ${error.code})`));
             });
           });
           
           await Promise.race([
             tcpTestPromise,
-            new Promise((_, reject) => setTimeout(() => reject(new Error('TCP test timeout')), 10000))
+            new Promise((_, reject) => setTimeout(() => reject(new Error('TCP test timeout after 10 seconds')), 10000))
           ]);
-          console.log(`   ✅ TCP connection to ${host}:${port} successful`);
         } catch (tcpError) {
-          console.log(`   ❌ TCP connection failed: ${tcpError}`);
+          console.log(`   ❌ ${tcpError}`);
+          
+          // Additional port scanning to see what ports are open
+          console.log(`\n🔍 Scanning common database ports on ${host}...`);
+          const commonPorts = [80, 443, 22, 3389, 3306, 1433];
+          
+          for (const testPort of commonPorts) {
+            try {
+              const testSocket = new net.Socket();
+              const portTestPromise = new Promise((resolve, reject) => {
+                testSocket.setTimeout(3000);
+                testSocket.on('connect', () => {
+                  console.log(`   ✅ Port ${testPort} is open`);
+                  testSocket.destroy();
+                  resolve(true);
+                });
+                testSocket.on('timeout', () => {
+                  testSocket.destroy();
+                  reject(new Error(`Port ${testPort} timeout`));
+                });
+                testSocket.on('error', () => {
+                  testSocket.destroy();
+                  reject(new Error(`Port ${testPort} closed`));
+                });
+              });
+              
+              await Promise.race([
+                portTestPromise,
+                new Promise((_, reject) => setTimeout(() => reject(new Error('Port test timeout')), 3000))
+              ]);
+            } catch {
+              // Ignore individual port errors
+            }
+          }
         }
         
         // Test with traceroute equivalent (using system command)
@@ -158,15 +209,174 @@ export function setupDiagnoseCommand(program: Command) {
         } catch (pathError) {
           console.log(`   ⚠️ Path analysis failed: ${pathError}`);
         }
+
+        // Test if port 5432 is specifically blocked
+        console.log(`\n🔒 Testing if port 5432 is blocked by your network...`);
+        try {
+          const { execSync } = await import('child_process');
+          // Try to connect to a known open port (HTTP) on the same host
+          try {
+            execSync(`timeout 5 nc -zv ${host} 80`, { encoding: 'utf8' });
+            console.log('   ✅ Port 80 (HTTP) is accessible - general connectivity works');
+            console.log('   💡 This suggests port 5432 is specifically blocked by your network/ISP');
+          } catch {
+            console.log('   ⚠️ Even port 80 is blocked - this is a general network issue');
+          }
+          
+          // Test if we can reach other PostgreSQL services
+          try {
+            execSync(`timeout 5 nc -zv db.bit.io 5432`, { encoding: 'utf8' });
+            console.log('   ✅ Can reach external PostgreSQL service (db.bit.io:5432)');
+            console.log('   💡 Port 5432 is not globally blocked - issue is specific to your RDS instance');
+          } catch {
+            console.log('   ❌ Cannot reach external PostgreSQL services');
+            console.log('   💡 Port 5432 is likely blocked by your network/ISP');
+          }
+        } catch (testError) {
+          console.log(`   ⚠️ Port blocking test failed: ${testError}`);
+        }
         
         console.log('\n💡 Troubleshooting Steps:');
-        console.log('   1. Check if your network firewall blocks outbound connections to port 5432');
-        console.log('   2. Try from a different network (mobile hotspot)');
-        console.log('   3. Check if your ISP blocks certain ports');
-        console.log('   4. The database might be in a VPC that is not accessible from your network');
-        console.log('   5. Try using AWS CloudShell to test from within AWS network');
-        console.log('   6. Use the bastion host: indra network bastion-info -e test');
-        console.log('   7. Check if the database endpoint resolves to a private IP (use nslookup)');
+        console.log('   1. Your ISP is blocking port 5432 - this is common for security reasons');
+        console.log('   2. Try from a different network (mobile hotspot) to confirm');
+        console.log('   3. Use the bastion host to connect from within AWS network:');
+        console.log('      indra db connect -e test --bastion');
+        console.log('   4. Set up an SSH tunnel through the bastion:');
+        console.log('      indra db ssh-tunnel -e test');
+        console.log('   5. Use AWS CloudShell (browser-based terminal in AWS):');
+        console.log('      indra db cloudshell-test -e test');
+        console.log('   6. Contact your ISP to unblock port 5432 (unlikely for residential)');
+        console.log('   7. Consider using a VPN service that doesn\'t block database ports');
+        
+        // Test PostgreSQL-specific connectivity
+        console.log('\n🐘 Testing PostgreSQL-specific connectivity...');
+        try {
+          // Get the exact secret name from CDK outputs
+          const fs = await import('fs');
+          const path = await import('path');
+          
+          const cdkOutputsPath = path.join(process.cwd(), 'cdk-outputs-test.json');
+          if (!fs.existsSync(cdkOutputsPath)) {
+            console.log('   ❌ cdk-outputs-test.json not found - cannot determine database secret');
+            console.log('   💡 Run: indra deploy test to generate CDK outputs');
+            return;
+          }
+          
+          const cdkOutputs = JSON.parse(fs.readFileSync(cdkOutputsPath, 'utf8'));
+          const stackOutputs = cdkOutputs.IndraStackTest;
+          
+          if (!stackOutputs) {
+            console.log('   ❌ IndraStackTest outputs not found in cdk-outputs-test.json');
+            return;
+          }
+          
+          // The database secret ARN should be available in the outputs
+          // Let's find the exact secret name by looking for the secret ARN in outputs
+          let databaseSecretArn = null;
+          for (const [key, value] of Object.entries(stackOutputs)) {
+            if (typeof value === 'string' && value.includes('secret') && value.includes('indra')) {
+              databaseSecretArn = value;
+              console.log(`   🔑 Found database secret ARN: ${value}`);
+              break;
+            }
+          }
+          
+          if (!databaseSecretArn) {
+            console.log('   ❌ Database secret ARN not found in CDK outputs');
+            console.log('   💡 Available outputs:');
+            for (const [key, value] of Object.entries(stackOutputs)) {
+              console.log(`     ${key}: ${value}`);
+            }
+            return;
+          }
+          
+          // Extract the secret name from the ARN
+          // ARN format: arn:aws:secretsmanager:region:account:secret:name
+          const secretName = databaseSecretArn.split(':').pop();
+          if (!secretName) {
+            console.log('   ❌ Could not extract secret name from ARN');
+            return;
+          }
+          
+          console.log(`   🔑 Using database secret: ${secretName}`);
+          
+          const { Client } = await import('pg');
+          const client = new Client({
+            host,
+            port,
+            user: 'indra_admin',
+            database: `indra_${options.environment === 'test' ? 'test' : 'prod'}`,
+            password: 'placeholder', // We'll get the real password
+            ssl: { rejectUnauthorized: false },
+            connectionTimeoutMillis: 10000,
+          });
+          
+          // Get the actual password from Secrets Manager using the exact secret name
+          const { SecretsManager } = await import('@aws-sdk/client-secrets-manager');
+          const secretsManager = new SecretsManager({});
+          
+          try {
+            const secretValue = await secretsManager.getSecretValue({
+              SecretId: secretName
+            });
+            
+            if (secretValue.SecretString) {
+              const credentials = JSON.parse(secretValue.SecretString);
+              client.password = credentials.password;
+              
+              console.log('   🔑 Retrieved database credentials from Secrets Manager');
+              
+              // Test the connection
+              await client.connect();
+              console.log('   ✅ PostgreSQL authentication successful!');
+              
+              // Test a simple query
+              const result = await client.query('SELECT version() as version');
+              console.log(`   📊 PostgreSQL version: ${result.rows[0].version.split(',')[0]}`);
+              
+              await client.end();
+            } else {
+              console.log('   ❌ Secret string is empty');
+            }
+          } catch (secretError: any) {
+            console.log(`   ❌ Failed to get secret value: ${secretError.message}`);
+            if (secretError.name === 'ResourceNotFoundException') {
+              console.log('   💡 Secret not found - the stack may need to be redeployed');
+            } else if (secretError.name === 'AccessDeniedException') {
+              console.log('   💡 Access denied to secret - check AWS permissions');
+            }
+          }
+        } catch (pgError: any) {
+          console.log(`   ❌ PostgreSQL connection failed: ${pgError.message}`);
+          
+          // Provide specific guidance based on error type
+          if (pgError.message.includes('getaddrinfo ENOTFOUND')) {
+            console.log('   💡 DNS resolution failed - the hostname cannot be resolved');
+            console.log('      Check if the database instance is running and has a public endpoint');
+          } else if (pgError.message.includes('timeout')) {
+            console.log('   💡 Connection timeout - network path is blocked');
+            console.log('      Your ISP or network firewall may be blocking port 5432');
+          } else if (pgError.message.includes('password authentication')) {
+            console.log('   💡 Authentication failed - check the password in Secrets Manager');
+          } else if (pgError.message.includes('no pg_hba.conf entry')) {
+            console.log('   💡 PostgreSQL configuration blocks the connection');
+            console.log('      The database may not be configured to accept your connection');
+          }
+        }
+        
+        // Test with psql command directly
+        console.log('\n💻 Testing with psql command line...');
+        try {
+          const { execSync } = await import('child_process');
+          // Just test if psql is available
+          execSync('which psql', { encoding: 'utf8' });
+          console.log('   ✅ psql is installed on your system');
+          console.log(`   💡 Run: psql -h ${host} -p ${port} -U indra_admin -d indra_${options.environment === 'test' ? 'test' : 'prod'} -W`);
+          console.log('      You will need the password from AWS Secrets Manager');
+        } catch {
+          console.log('   ⚠️ psql is not installed or not in PATH');
+          console.log('   💡 Install PostgreSQL client tools for your operating system');
+        }
         
       } catch (error) {
         console.error(`❌ Failed to run diagnostics: ${error}`);

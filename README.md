@@ -123,4 +123,4 @@ we follow a roadmap that prioritizes difficult and risky tasks
 - Separate functions and components which are easily testable via unit testing into their own files. 
 - do not make self-evident or tautological comments- instead, apply your reasoning for choosing this particular implementation
 - put imports and require statements at the top of the document, if possible. If not, make a comment in place of the import.
-- Changes to AWS infra should be made via cloudfront. Failed changes should be addressed by adding a script to the cli tool, not manually.
+- Changes to AWS infra should be made via cloudfront. Failed changes should be addressed by adding a script to the cli tool, not manually. The CLI tool can be used to diagnose problems

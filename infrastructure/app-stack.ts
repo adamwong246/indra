@@ -65,6 +65,8 @@ export class IndraStack extends cdk.Stack {
       userPoolClient: cognitoStack.userPoolClient,
       bastionHost: dbStack.bastionHost,
       developerEmail: props.environment === "test" ? developerEmail : undefined,
+      databaseSecretArn: dbStack.databaseSecretArn,
+      databaseEndpoint: dbStack.databaseEndpoint,
     });
   }
 }
