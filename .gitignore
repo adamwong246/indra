@@ -4,3 +4,5 @@ dist/**/*
 frontend-dist/**/*
 cdk.out/**/*
 testeranto/bundles/**/*
+*storybook.log
+storybook-static

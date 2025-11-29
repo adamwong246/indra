@@ -15,6 +15,7 @@ import { setupBuildCommands } from './commands/build.js';
 import { setupEmailCommands } from './commands/email.js';
 import { setupNetworkCommands } from './commands/network.js';
 import { setupStatusCommands } from './commands/status.js';
+import { setupStorybookCommands } from './commands/storybook.js';
 
 const program = new Command();
 
@@ -38,6 +39,8 @@ setupBuildCommands(program);
 setupEmailCommands(program);
 setupNetworkCommands(program);
 setupStatusCommands(program);
+setupStorybookCommands(program);
+
 
 program.parse();
 
