@@ -7,7 +7,7 @@ export function setupStorybookCommands(program: Command) {
     .action(async () => {
       console.log('Starting Rakonto...');
       const { spawn } = await import('child_process');
-      const storybookProcess = spawn('npm', ['rakonto', '--dev'], {
+      const storybookProcess = spawn('npx', ['rakonto', '--dev'], {
         stdio: 'inherit',
         shell: true
       });
