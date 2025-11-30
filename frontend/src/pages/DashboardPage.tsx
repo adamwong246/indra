@@ -8,7 +8,7 @@ import { useCostProcessing } from '../hooks/useCostProcessing';
 import { UsageDisplay } from '../components/Dashboard/UsageDisplay';
 import { CostProcessing } from '../components/Dashboard/CostProcessing';
 
-export const DashboardPage: React.FC = () => {
+export const        DashboardPage: React.FC = () => {
   const { auth, logout } = useAuth();
   const { apiUrl, testingConnection, testApiConnection } = useApi();
   const {
@@ -85,6 +85,8 @@ export const DashboardPage: React.FC = () => {
         triggerMessage={triggerMessage}
         hasToken={!!auth.token}
       />
+      
+      
     </div>
   );
 };

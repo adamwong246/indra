@@ -61,6 +61,7 @@
     "jest": "^30.2.0",
     "kysely": "^0.26.3",
     "pg": "^8.16.3",
+    "rakonto": "0.0.7",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-router-dom": "^6.8.1",
@@ -69,9 +70,12 @@
     "zod": "^3.22.4"
   },
   "devDependencies": {
+    "@storybook/addon-a11y": "^10.1.1",
+    "@storybook/addon-docs": "^10.1.1",
     "@storybook/addon-essentials": "^7.6.17",
     "@storybook/addon-interactions": "^7.6.17",
     "@storybook/addon-links": "^7.6.17",
+    "@storybook/addon-webpack5-compiler-swc": "^4.0.2",
     "@storybook/blocks": "^7.6.17",
     "@storybook/builder-webpack5": "^7.6.17",
     "@storybook/react": "^7.6.17",
@@ -87,9 +91,6 @@
     "ts-node": "^10.9.0",
     "tsx": "^4.7.0",
     "typescript": "^5.0.0",
-    "webpack": "^5.103.0",
-    "@storybook/addon-webpack5-compiler-swc": "^4.0.2",
-    "@storybook/addon-a11y": "^10.1.1",
-    "@storybook/addon-docs": "^10.1.1"
+    "webpack": "^5.103.0"
   }
 }
