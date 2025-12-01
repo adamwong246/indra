@@ -1,8 +1,8 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { BackendContext } from './Backend.js';
-import { UserMetricsModal } from './UserMetricsModal.js';
-import { RelationshipModal } from './RelationshipModal.js';
-import { AboutModal } from './AboutModal.js';
+import { UserMetricsModal } from './UserMetricsModal.jsx';
+import { RelationshipModal } from './RelationshipModal.jsx';
+import { AboutModal } from './AboutModal.jsx';
 
 export function ProfileBanner({ user }) {
     const backend = useContext(BackendContext);

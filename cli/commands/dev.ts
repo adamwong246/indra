@@ -1,27 +1,11 @@
 import { Command } from "commander";
 import esbuild from "esbuild";
+import esbuildConfig from "./esbuildConfig";
 import path from "path";
 import fs from "fs";
+import { htmlContent } from "./htmlContent";
 
-const htmlContent = (n: string) => `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> /public/${n} </title>
 
-      <link rel="stylesheet" href='/public/${n.replace(".tsx", ".css")}'>
-</head>
-<body>
-    <div id="root"></div>
-    <script type="module">
-        await import('/public/${n.replace(".tsx", ".js")}')
-        
-    </script>
-</body>
-</html>
-`;
 
 const entryPoints = [
   // `dev/IndraV3.tsx`,
@@ -30,21 +14,22 @@ const entryPoints = [
   // `dev/IndraV1.stories.tsx`,
   `src/frontend/LandingPage.dev.tsx`,
   `src/frontend/index.dev.tsx`,
+  `src/frontend/Indra.dev.tsx`,
 ];
 
-const coreBuildOptions = {
-  format: "esm",
-  splitting: true,
-  bundle: true,
-  outbase: ".",
-  outdir: "public",
-  platform: "browser",
-  loader: {
-    ".js": "jsx",
-    ".css": "css",
-  },
-  jsx: "automatic",
-};
+// const coreBuildOptions = {
+//   format: "esm",
+//   splitting: true,
+//   bundle: true,
+//   outbase: ".",
+//   outdir: "public",
+//   platform: "browser",
+//   loader: {
+//     ".js": "jsx",
+//     // ".css": "css",
+//   },
+//   jsx: "automatic",
+// };
 
 export function setupDevCommands(program: Command) {
   const devCommand = program.command("dev").description("Developer operations");
@@ -64,17 +49,25 @@ export function setupDevCommands(program: Command) {
           fs.mkdirSync(directoryPath, { recursive: true });
         }
 
+        const base = `/public/${filePath.replace(".tsx", "")}`;
+        
+        // console.log(htmlContent(`${base}.js`, `${base}.css`, 'INDRA'))
+        // process.exit()
         fs.writeFileSync(
           `./public/${filePath.replace(".tsx", "")}.html`,
-          htmlContent(filePath)
+          htmlContent(`${base}.js`, `${base}.css`, 'INDRA')
         );
       });
 
       const buildOptions = {
-        ...coreBuildOptions,
+        ...esbuildConfig,
         entryPoints,
         outdir: `public`,
+        outbase: ".",
+        // plugins: [sassPlugin({ type: "style" })],
       };
+
+      console.log("dev buildOptions", buildOptions)
 
       const ctx = await esbuild.context(buildOptions);
 

@@ -2,8 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import { BackendContext } from './Backend';
 import { useDB } from './DBContext';
 import { User, ChatRoom } from './store';
-
-import { BaseColor } from "./../IndraV0/style.js"
+import { BaseColor } from './style';
 
 interface RightSidebarProps {
     activeTab: string;

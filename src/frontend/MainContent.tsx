@@ -2,7 +2,7 @@ import React from 'react';
 import { Tab } from 'react-bootstrap';
 import { ChatWall } from './ChatWall';
 import { Settings } from './Settings';
-import { LandingPage } from './LandingPage';
+// import { LandingPage } from './LandingPage';
 import { useDB } from './DBContext';
 import { User, ChatRoom } from './store';
 
@@ -25,7 +25,8 @@ export const MainContent: React.FC<MainContentProps> = ({
         <div style={{ padding: '20px', minHeight: '100%' }}>
             <Tab.Content>
                 <Tab.Pane active={activeTab === 'about'}>
-                    <LandingPage />
+                    {/* <LandingPage /> */}
+                    landing page was here
                 </Tab.Pane>
                 <Tab.Pane active={activeTab === 'profile'}>
                     <ChatWall 

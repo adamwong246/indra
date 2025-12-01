@@ -1,7 +1,6 @@
 .aider*
 node_modules
 dist/**/*
-frontend-dist/**/*
 cdk.out/**/*
 testeranto/bundles/**/*
 *storybook.log

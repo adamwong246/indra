@@ -1,5 +1,5 @@
 import React from 'react';
-import { Post } from './Post.js';
+import { Post } from './Post.jsx';
 
 export function ChatWallContent({ 
     isLoading, 
@@ -10,8 +10,9 @@ export function ChatWallContent({
     context, 
     onReply, 
     onUserClick 
+}: {
+    isLoading: boolean
 }) {
-    console.log("ChatWallContent rendering with onUserClick:", onUserClick);
     if (isLoading) {
         return <div style={{ textAlign: 'center', padding: '20px' }}>Loading...</div>;
     }

@@ -1,11 +1,13 @@
+import cdkOutputs from "./cdk-outputs-test.json";
+
 export const config = {
-  testUserPool: 'us-east-1_oUHeHvZnh',
+  testUserPool: cdkOutputs.IndraStackTest.OutputsStackUserPoolId3D2E2F72,
   environments: {
     test: {
       apiUrl: 'https://kdll1o9svh.execute-api.us-east-1.amazonaws.com/prod/',
       frontendUrl: 'https://d9hox9ty0gcj6.cloudfront.net',
-      userPoolId: 'us-east-1_oUHeHvZnh',
-      userPoolClientId: '32jvlkltgjel6jt9bbjob7v3ae'
+      userPoolId: cdkOutputs.IndraStackTest.OutputsStackUserPoolId3D2E2F72,
+      userPoolClientId: cdkOutputs.IndraStackTest.OutputsStackUserPoolClientId984C3FCE,
     },
     prod: {
       // These will be populated after deploying the prod stack

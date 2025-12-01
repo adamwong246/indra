@@ -1,7 +1,13 @@
 import React from "react";
 import { Nav } from "react-bootstrap";
 
-export function Sidebar({ activeTab, setActiveTab }) {
+export function LeftSidebar({
+  activeTab,
+  setActiveTab,
+}: {
+  activeTab: string;
+  setActiveTab: (x: string) => unknown;
+}) {
   return (
     <Nav variant="pills" className="flex-column" style={{ padding: "20px 0" }}>
       {/* Main Sections */}
@@ -59,14 +65,16 @@ export function Sidebar({ activeTab, setActiveTab }) {
           💡 Recommendations
         </Nav.Link>
       </Nav.Item>
-      
+
       {/* Horizontal Rule */}
-      <hr style={{ 
-        margin: "10px 20px", 
-        borderColor: "#611f69",
-        opacity: 0.5 
-      }} />
-      
+      <hr
+        style={{
+          margin: "10px 20px",
+          borderColor: "#611f69",
+          opacity: 0.5,
+        }}
+      />
+
       <Nav.Item>
         <Nav.Link
           eventKey="friends"
@@ -142,14 +150,16 @@ export function Sidebar({ activeTab, setActiveTab }) {
           🚫 Blocked
         </Nav.Link>
       </Nav.Item>
-      
+
       {/* Horizontal Rule */}
-      <hr style={{ 
-        margin: "10px 20px", 
-        borderColor: "#611f69",
-        opacity: 0.5 
-      }} />
-      
+      <hr
+        style={{
+          margin: "10px 20px",
+          borderColor: "#611f69",
+          opacity: 0.5,
+        }}
+      />
+
       {/* About Link */}
       <Nav.Item>
         <Nav.Link
@@ -165,17 +175,17 @@ export function Sidebar({ activeTab, setActiveTab }) {
           ℹ️ About
         </Nav.Link>
       </Nav.Item>
-      
+
       {/* Login/Logout Button Stub */}
       <Nav.Item>
         <Nav.Link
           eventKey="login"
-          onClick={() => alert('Login/Logout functionality would go here')}
+          onClick={() => alert("Login/Logout functionality would go here")}
           style={{
             color: "white",
             borderRadius: 0,
             backgroundColor: "transparent",
-            cursor: 'pointer'
+            cursor: "pointer",
           }}
         >
           🔐 Login/Logout

@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 import { Command } from 'commander';
 
-import { setupAuthCommands } from './commands/auth.js';
-import { setupUserCommands } from './commands/user.js';
+import { setupUsersCommands } from './commands/users.js';
 import { setupUsageCommands } from './commands/usage.js';
 import { setupDeployCommands } from './commands/deploy.js';
 import { setupAwsCommands } from './commands/aws.js';
@@ -24,9 +23,7 @@ program
   .description('Indra Developer CLI Tool')
   .version('1.0.0');
 
-// Setup commands from modules
-setupAuthCommands(program);
-setupUserCommands(program);
+setupUsersCommands(program);
 setupUsageCommands(program);
 setupDeployCommands(program);
 setupAwsCommands(program);

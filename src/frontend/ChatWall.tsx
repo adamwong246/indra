@@ -1,14 +1,14 @@
 import React, { useState, useContext, useRef, useEffect } from "react";
-import { ChatInputForm } from "./ChatInputForm.js";
-import { SearchForm } from "./SearchForm.js";
+import { ChatInputForm } from "./ChatInputForm.jsx";
+import { SearchForm } from "./SearchForm.jsx";
 import { usePosts } from "./usePosts.js";
-import { ProfileBanner } from "./ProfileBanner.js";
-import { LikabilityModal } from "./LikabilityModal.js";
-import { FocusedPostBanner } from "./FocusedPostBanner.js";
-import { ChatWallContent } from "./ChatWallContent.js";
+import { ProfileBanner } from "./ProfileBanner.jsx";
+import { LikabilityModal } from "./LikabilityModal.jsx";
+import { FocusedPostBanner } from "./FocusedPostBanner.jsx";
+import { ChatWallContent } from "./ChatWallContent.jsx";
 import { BackendContext } from "./Backend.js";
-import { SubjectModal } from "./SubjectModal.js";
-import { SubjectBanner } from "./SubjectBanner.js";
+import { SubjectModal } from "./SubjectModal.jsx";
+import { SubjectBanner } from "./SubjectBanner.jsx";
 
 export function ChatWall({
   showInputForm = false,
@@ -421,11 +421,11 @@ export function ChatWall({
       />
       
       {/* Subject Modal */}
-      {console.log("showSubjectModal state:", showSubjectModal)}
+      {/* {console.log("showSubjectModal state:", showSubjectModal)} */}
       <SubjectModal
         show={showSubjectModal}
         onHide={() => {
-          console.log("Hiding subject modal");
+          // console.log("Hiding subject modal");
           setShowSubjectModal(false);
         }}
         subject={focusedSubject}
