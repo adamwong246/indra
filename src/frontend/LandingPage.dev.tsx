@@ -1,24 +1,12 @@
 import ReactDOM from "react-dom/client";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
-
-import { LandingPage } from "./LandingPage.js";
-
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import { LandingPage } from "./UI/LandingPage";
+import { BaseRouteProvider } from "./contexts/BaseRouteContext.js";
 import "./style.js";
-import {
-  BaseRouteProvider,
-  useBaseRoute,
-} from "./contexts/BaseRouteContext.js";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
 const DevLandingPage = () => {
-  // const baseRoute = useBaseRoute();
-
   return (
     <Router>
       <Routes>

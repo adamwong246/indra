@@ -26416,7 +26416,7 @@ var BaseRouteProvider = ({
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseRouteContext.Provider, { value: { baseRoute }, children });
 };
 
-// src/frontend/LandingPage.tsx
+// src/frontend/UI/LandingPage.tsx
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 function LandingPage() {
   const baseRoute = useBaseRoute();

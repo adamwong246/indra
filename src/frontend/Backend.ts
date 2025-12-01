@@ -1,6 +1,6 @@
 import React from "react";
 
-import { FakeBackend } from "./FakeBackend.js";
+import { FakeBackend } from "./data/FakeBackend.js";
 
 const backend = new FakeBackend();
 const BackendContext = React.createContext(backend); // Provide default value

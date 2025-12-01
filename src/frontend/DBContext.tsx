@@ -11,8 +11,8 @@ import {
   selectSubjects,
   selectFriends,
   selectBlockedUsers
-} from './selectors';
-import { User, ChatRoom } from './store';
+} from './data/selectors';
+import { User, ChatRoom } from './data/store';
 
 // Define the type for our context value
 interface DBContextValue {

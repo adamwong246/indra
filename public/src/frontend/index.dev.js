@@ -970,7 +970,7 @@ var require_react_development = __commonJS({
           }
           return lazyType;
         }
-        function forwardRef56(render) {
+        function forwardRef59(render) {
           {
             if (render != null && render.$$typeof === REACT_MEMO_TYPE2) {
               error("forwardRef requires a render function but received a `memo` component. Instead of forwardRef(memo(...)), use memo(forwardRef(...)).");
@@ -1083,7 +1083,7 @@ var require_react_development = __commonJS({
           }
           return dispatcher.useContext(Context2);
         }
-        function useState33(initialState2) {
+        function useState36(initialState2) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useState(initialState2);
         }
@@ -1095,7 +1095,7 @@ var require_react_development = __commonJS({
           var dispatcher = resolveDispatcher();
           return dispatcher.useRef(initialValue);
         }
-        function useEffect34(create, deps) {
+        function useEffect35(create, deps) {
           var dispatcher = resolveDispatcher();
           return dispatcher.useEffect(create, deps);
         }
@@ -1867,7 +1867,7 @@ var require_react_development = __commonJS({
         exports.createElement = createElement$1;
         exports.createFactory = createFactory;
         exports.createRef = createRef;
-        exports.forwardRef = forwardRef56;
+        exports.forwardRef = forwardRef59;
         exports.isValidElement = isValidElement3;
         exports.lazy = lazy;
         exports.memo = memo3;
@@ -1877,7 +1877,7 @@ var require_react_development = __commonJS({
         exports.useContext = useContext33;
         exports.useDebugValue = useDebugValue2;
         exports.useDeferredValue = useDeferredValue;
-        exports.useEffect = useEffect34;
+        exports.useEffect = useEffect35;
         exports.useId = useId;
         exports.useImperativeHandle = useImperativeHandle2;
         exports.useInsertionEffect = useInsertionEffect;
@@ -1885,7 +1885,7 @@ var require_react_development = __commonJS({
         exports.useMemo = useMemo14;
         exports.useReducer = useReducer2;
         exports.useRef = useRef22;
-        exports.useState = useState33;
+        exports.useState = useState36;
         exports.useSyncExternalStore = useSyncExternalStore2;
         exports.useTransition = useTransition2;
         exports.version = ReactVersion;
@@ -2381,9 +2381,9 @@ var require_react_dom_development = __commonJS({
         if (typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ !== "undefined" && typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart === "function") {
           __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(new Error());
         }
-        var React89 = require_react();
+        var React94 = require_react();
         var Scheduler = require_scheduler();
-        var ReactSharedInternals = React89.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React94.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         var suppressWarning = false;
         function setSuppressWarning(newSuppressWarning) {
           {
@@ -2432,7 +2432,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment9 = 7;
+        var Fragment10 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -3588,7 +3588,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef2:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment9:
+            case Fragment10:
               return "Fragment";
             case HostComponent:
               return type;
@@ -3988,7 +3988,7 @@ var require_react_dom_development = __commonJS({
           {
             if (props.value == null) {
               if (typeof props.children === "object" && props.children !== null) {
-                React89.Children.forEach(props.children, function(child) {
+                React94.Children.forEach(props.children, function(child) {
                   if (child == null) {
                     return;
                   }
@@ -12435,7 +12435,7 @@ var require_react_dom_development = __commonJS({
           }
         }
         var fakeInternalInstance = {};
-        var emptyRefsObject = new React89.Component().refs;
+        var emptyRefsObject = new React94.Component().refs;
         var didWarnAboutStateAssignmentForComponent;
         var didWarnAboutUninitializedState;
         var didWarnAboutGetSnapshotBeforeUpdateWithoutDidUpdate;
@@ -13259,7 +13259,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment9) {
+            if (current2 === null || current2.tag !== Fragment10) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -13662,7 +13662,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment9) {
+                  if (child.tag === Fragment10) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -17837,7 +17837,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment9:
+            case Fragment10:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -18110,7 +18110,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef2:
-            case Fragment9:
+            case Fragment10:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -22369,7 +22369,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment9, elements, key, mode);
+          var fiber = createFiber(Fragment10, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -23506,6 +23506,86 @@ var require_client = __commonJS({
   }
 });
 
+// node_modules/use-sync-external-store/cjs/use-sync-external-store-with-selector.development.js
+var require_use_sync_external_store_with_selector_development = __commonJS({
+  "node_modules/use-sync-external-store/cjs/use-sync-external-store-with-selector.development.js"(exports) {
+    "use strict";
+    (function() {
+      function is(x, y) {
+        return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
+      }
+      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
+      var React94 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore2 = React94.useSyncExternalStore, useRef22 = React94.useRef, useEffect35 = React94.useEffect, useMemo14 = React94.useMemo, useDebugValue2 = React94.useDebugValue;
+      exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
+        var instRef = useRef22(null);
+        if (null === instRef.current) {
+          var inst = { hasValue: false, value: null };
+          instRef.current = inst;
+        } else
+          inst = instRef.current;
+        instRef = useMemo14(
+          function() {
+            function memoizedSelector(nextSnapshot) {
+              if (!hasMemo) {
+                hasMemo = true;
+                memoizedSnapshot = nextSnapshot;
+                nextSnapshot = selector(nextSnapshot);
+                if (void 0 !== isEqual && inst.hasValue) {
+                  var currentSelection = inst.value;
+                  if (isEqual(currentSelection, nextSnapshot))
+                    return memoizedSelection = currentSelection;
+                }
+                return memoizedSelection = nextSnapshot;
+              }
+              currentSelection = memoizedSelection;
+              if (objectIs(memoizedSnapshot, nextSnapshot))
+                return currentSelection;
+              var nextSelection = selector(nextSnapshot);
+              if (void 0 !== isEqual && isEqual(currentSelection, nextSelection))
+                return memoizedSnapshot = nextSnapshot, currentSelection;
+              memoizedSnapshot = nextSnapshot;
+              return memoizedSelection = nextSelection;
+            }
+            var hasMemo = false, memoizedSnapshot, memoizedSelection, maybeGetServerSnapshot = void 0 === getServerSnapshot ? null : getServerSnapshot;
+            return [
+              function() {
+                return memoizedSelector(getSnapshot());
+              },
+              null === maybeGetServerSnapshot ? void 0 : function() {
+                return memoizedSelector(maybeGetServerSnapshot());
+              }
+            ];
+          },
+          [getSnapshot, getServerSnapshot, selector, isEqual]
+        );
+        var value = useSyncExternalStore2(subscribe, instRef[0], instRef[1]);
+        useEffect35(
+          function() {
+            inst.hasValue = true;
+            inst.value = value;
+          },
+          [value]
+        );
+        useDebugValue2(value);
+        return value;
+      };
+      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
+    })();
+  }
+});
+
+// node_modules/use-sync-external-store/with-selector.js
+var require_with_selector = __commonJS({
+  "node_modules/use-sync-external-store/with-selector.js"(exports, module) {
+    "use strict";
+    if (false) {
+      module.exports = null;
+    } else {
+      module.exports = require_use_sync_external_store_with_selector_development();
+    }
+  }
+});
+
 // node_modules/react/cjs/react-jsx-runtime.development.js
 var require_react_jsx_runtime_development = __commonJS({
   "node_modules/react/cjs/react-jsx-runtime.development.js"(exports) {
@@ -23513,7 +23593,7 @@ var require_react_jsx_runtime_development = __commonJS({
     if (true) {
       (function() {
         "use strict";
-        var React89 = require_react();
+        var React94 = require_react();
         var REACT_ELEMENT_TYPE = Symbol.for("react.element");
         var REACT_PORTAL_TYPE = Symbol.for("react.portal");
         var REACT_FRAGMENT_TYPE = Symbol.for("react.fragment");
@@ -23539,7 +23619,7 @@ var require_react_jsx_runtime_development = __commonJS({
           }
           return null;
         }
-        var ReactSharedInternals = React89.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
+        var ReactSharedInternals = React94.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
         function error(format) {
           {
             {
@@ -24374,11 +24454,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx37 = jsxWithValidationDynamic;
-        var jsxs33 = jsxWithValidationStatic;
+        var jsx61 = jsxWithValidationDynamic;
+        var jsxs49 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx37;
-        exports.jsxs = jsxs33;
+        exports.jsx = jsx61;
+        exports.jsxs = jsxs49;
       })();
     }
   }
@@ -24396,93 +24476,13 @@ var require_jsx_runtime = __commonJS({
   }
 });
 
-// node_modules/use-sync-external-store/cjs/use-sync-external-store-with-selector.development.js
-var require_use_sync_external_store_with_selector_development = __commonJS({
-  "node_modules/use-sync-external-store/cjs/use-sync-external-store-with-selector.development.js"(exports) {
-    "use strict";
-    (function() {
-      function is(x, y) {
-        return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
-      }
-      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React89 = require_react(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore2 = React89.useSyncExternalStore, useRef22 = React89.useRef, useEffect34 = React89.useEffect, useMemo14 = React89.useMemo, useDebugValue2 = React89.useDebugValue;
-      exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector, isEqual) {
-        var instRef = useRef22(null);
-        if (null === instRef.current) {
-          var inst = { hasValue: false, value: null };
-          instRef.current = inst;
-        } else
-          inst = instRef.current;
-        instRef = useMemo14(
-          function() {
-            function memoizedSelector(nextSnapshot) {
-              if (!hasMemo) {
-                hasMemo = true;
-                memoizedSnapshot = nextSnapshot;
-                nextSnapshot = selector(nextSnapshot);
-                if (void 0 !== isEqual && inst.hasValue) {
-                  var currentSelection = inst.value;
-                  if (isEqual(currentSelection, nextSnapshot))
-                    return memoizedSelection = currentSelection;
-                }
-                return memoizedSelection = nextSnapshot;
-              }
-              currentSelection = memoizedSelection;
-              if (objectIs(memoizedSnapshot, nextSnapshot))
-                return currentSelection;
-              var nextSelection = selector(nextSnapshot);
-              if (void 0 !== isEqual && isEqual(currentSelection, nextSelection))
-                return memoizedSnapshot = nextSnapshot, currentSelection;
-              memoizedSnapshot = nextSnapshot;
-              return memoizedSelection = nextSelection;
-            }
-            var hasMemo = false, memoizedSnapshot, memoizedSelection, maybeGetServerSnapshot = void 0 === getServerSnapshot ? null : getServerSnapshot;
-            return [
-              function() {
-                return memoizedSelector(getSnapshot());
-              },
-              null === maybeGetServerSnapshot ? void 0 : function() {
-                return memoizedSelector(maybeGetServerSnapshot());
-              }
-            ];
-          },
-          [getSnapshot, getServerSnapshot, selector, isEqual]
-        );
-        var value = useSyncExternalStore2(subscribe, instRef[0], instRef[1]);
-        useEffect34(
-          function() {
-            inst.hasValue = true;
-            inst.value = value;
-          },
-          [value]
-        );
-        useDebugValue2(value);
-        return value;
-      };
-      "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
-    })();
-  }
-});
-
-// node_modules/use-sync-external-store/with-selector.js
-var require_with_selector = __commonJS({
-  "node_modules/use-sync-external-store/with-selector.js"(exports, module) {
-    "use strict";
-    if (false) {
-      module.exports = null;
-    } else {
-      module.exports = require_use_sync_external_store_with_selector_development();
-    }
-  }
-});
-
 // node_modules/classnames/index.js
 var require_classnames = __commonJS({
   "node_modules/classnames/index.js"(exports, module) {
     (function() {
       "use strict";
       var hasOwn = {}.hasOwnProperty;
-      function classNames43() {
+      function classNames46() {
         var classes = "";
         for (var i = 0; i < arguments.length; i++) {
           var arg = arguments[i];
@@ -24500,7 +24500,7 @@ var require_classnames = __commonJS({
           return "";
         }
         if (Array.isArray(arg)) {
-          return classNames43.apply(null, arg);
+          return classNames46.apply(null, arg);
         }
         if (arg.toString !== Object.prototype.toString && !arg.toString.toString().includes("[native code]")) {
           return arg.toString();
@@ -24523,14 +24523,14 @@ var require_classnames = __commonJS({
         return value + newClass;
       }
       if (typeof module !== "undefined" && module.exports) {
-        classNames43.default = classNames43;
-        module.exports = classNames43;
+        classNames46.default = classNames46;
+        module.exports = classNames46;
       } else if (typeof define === "function" && typeof define.amd === "object" && define.amd) {
         define("classnames", [], function() {
-          return classNames43;
+          return classNames46;
         });
       } else {
-        window.classNames = classNames43;
+        window.classNames = classNames46;
       }
     })();
   }
@@ -24639,7 +24639,7 @@ var require_react_is_development = __commonJS({
         var ContextProvider = REACT_PROVIDER_TYPE;
         var Element2 = REACT_ELEMENT_TYPE;
         var ForwardRef2 = REACT_FORWARD_REF_TYPE2;
-        var Fragment9 = REACT_FRAGMENT_TYPE;
+        var Fragment10 = REACT_FRAGMENT_TYPE;
         var Lazy = REACT_LAZY_TYPE;
         var Memo2 = REACT_MEMO_TYPE2;
         var Portal = REACT_PORTAL_TYPE;
@@ -24698,7 +24698,7 @@ var require_react_is_development = __commonJS({
         exports.ContextProvider = ContextProvider;
         exports.Element = Element2;
         exports.ForwardRef = ForwardRef2;
-        exports.Fragment = Fragment9;
+        exports.Fragment = Fragment10;
         exports.Lazy = Lazy;
         exports.Memo = Memo2;
         exports.Portal = Portal;
@@ -25352,7 +25352,7 @@ var require_warning = __commonJS({
   "node_modules/warning/warning.js"(exports, module) {
     "use strict";
     var __DEV__ = true;
-    var warning4 = function() {
+    var warning6 = function() {
     };
     if (__DEV__) {
       printWarning = function printWarning2(format, args) {
@@ -25373,7 +25373,7 @@ var require_warning = __commonJS({
         } catch (x) {
         }
       };
-      warning4 = function(condition, format, args) {
+      warning6 = function(condition, format, args) {
         var len = arguments.length;
         args = new Array(len > 2 ? len - 2 : 0);
         for (var key = 2; key < len; key++) {
@@ -25390,19 +25390,350 @@ var require_warning = __commonJS({
       };
     }
     var printWarning;
-    module.exports = warning4;
+    module.exports = warning6;
   }
 });
 
 // src/frontend/index.dev.tsx
 var import_client = __toESM(require_client(), 1);
 
+// node_modules/react-redux/dist/react-redux.mjs
+var React = __toESM(require_react(), 1);
+var import_with_selector = __toESM(require_with_selector(), 1);
+var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
+var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
+var ForwardRef = REACT_FORWARD_REF_TYPE;
+var Memo = REACT_MEMO_TYPE;
+function defaultNoopBatch(callback) {
+  callback();
+}
+function createListenerCollection() {
+  let first = null;
+  let last = null;
+  return {
+    clear() {
+      first = null;
+      last = null;
+    },
+    notify() {
+      defaultNoopBatch(() => {
+        let listener = first;
+        while (listener) {
+          listener.callback();
+          listener = listener.next;
+        }
+      });
+    },
+    get() {
+      const listeners = [];
+      let listener = first;
+      while (listener) {
+        listeners.push(listener);
+        listener = listener.next;
+      }
+      return listeners;
+    },
+    subscribe(callback) {
+      let isSubscribed = true;
+      const listener = last = {
+        callback,
+        next: null,
+        prev: last
+      };
+      if (listener.prev) {
+        listener.prev.next = listener;
+      } else {
+        first = listener;
+      }
+      return function unsubscribe() {
+        if (!isSubscribed || first === null)
+          return;
+        isSubscribed = false;
+        if (listener.next) {
+          listener.next.prev = listener.prev;
+        } else {
+          last = listener.prev;
+        }
+        if (listener.prev) {
+          listener.prev.next = listener.next;
+        } else {
+          first = listener.next;
+        }
+      };
+    }
+  };
+}
+var nullListeners = {
+  notify() {
+  },
+  get: () => []
+};
+function createSubscription(store2, parentSub) {
+  let unsubscribe;
+  let listeners = nullListeners;
+  let subscriptionsAmount = 0;
+  let selfSubscribed = false;
+  function addNestedSub(listener) {
+    trySubscribe();
+    const cleanupListener = listeners.subscribe(listener);
+    let removed = false;
+    return () => {
+      if (!removed) {
+        removed = true;
+        cleanupListener();
+        tryUnsubscribe();
+      }
+    };
+  }
+  function notifyNestedSubs() {
+    listeners.notify();
+  }
+  function handleChangeWrapper() {
+    if (subscription.onStateChange) {
+      subscription.onStateChange();
+    }
+  }
+  function isSubscribed() {
+    return selfSubscribed;
+  }
+  function trySubscribe() {
+    subscriptionsAmount++;
+    if (!unsubscribe) {
+      unsubscribe = parentSub ? parentSub.addNestedSub(handleChangeWrapper) : store2.subscribe(handleChangeWrapper);
+      listeners = createListenerCollection();
+    }
+  }
+  function tryUnsubscribe() {
+    subscriptionsAmount--;
+    if (unsubscribe && subscriptionsAmount === 0) {
+      unsubscribe();
+      unsubscribe = void 0;
+      listeners.clear();
+      listeners = nullListeners;
+    }
+  }
+  function trySubscribeSelf() {
+    if (!selfSubscribed) {
+      selfSubscribed = true;
+      trySubscribe();
+    }
+  }
+  function tryUnsubscribeSelf() {
+    if (selfSubscribed) {
+      selfSubscribed = false;
+      tryUnsubscribe();
+    }
+  }
+  const subscription = {
+    addNestedSub,
+    notifyNestedSubs,
+    handleChangeWrapper,
+    isSubscribed,
+    trySubscribe: trySubscribeSelf,
+    tryUnsubscribe: tryUnsubscribeSelf,
+    getListeners: () => listeners
+  };
+  return subscription;
+}
+var canUseDOM = () => !!(typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined");
+var isDOM = /* @__PURE__ */ canUseDOM();
+var isRunningInReactNative = () => typeof navigator !== "undefined" && navigator.product === "ReactNative";
+var isReactNative = /* @__PURE__ */ isRunningInReactNative();
+var getUseIsomorphicLayoutEffect = () => isDOM || isReactNative ? React.useLayoutEffect : React.useEffect;
+var useIsomorphicLayoutEffect = /* @__PURE__ */ getUseIsomorphicLayoutEffect();
+var FORWARD_REF_STATICS = {
+  $$typeof: true,
+  render: true,
+  defaultProps: true,
+  displayName: true,
+  propTypes: true
+};
+var MEMO_STATICS = {
+  $$typeof: true,
+  compare: true,
+  defaultProps: true,
+  displayName: true,
+  propTypes: true,
+  type: true
+};
+var TYPE_STATICS = {
+  [ForwardRef]: FORWARD_REF_STATICS,
+  [Memo]: MEMO_STATICS
+};
+var objectPrototype = Object.prototype;
+var ContextKey = /* @__PURE__ */ Symbol.for(`react-redux-context`);
+var gT = typeof globalThis !== "undefined" ? globalThis : (
+  /* fall back to a per-module scope (pre-8.1 behaviour) if `globalThis` is not available */
+  {}
+);
+function getContext() {
+  if (!React.createContext)
+    return {};
+  const contextMap = gT[ContextKey] ??= /* @__PURE__ */ new Map();
+  let realContext = contextMap.get(React.createContext);
+  if (!realContext) {
+    realContext = React.createContext(
+      null
+    );
+    if (true) {
+      realContext.displayName = "ReactRedux";
+    }
+    contextMap.set(React.createContext, realContext);
+  }
+  return realContext;
+}
+var ReactReduxContext = /* @__PURE__ */ getContext();
+function Provider(providerProps) {
+  const { children, context: context4, serverState, store: store2 } = providerProps;
+  const contextValue = React.useMemo(() => {
+    const subscription = createSubscription(store2);
+    const baseContextValue = {
+      store: store2,
+      subscription,
+      getServerState: serverState ? () => serverState : void 0
+    };
+    if (false) {
+      return baseContextValue;
+    } else {
+      const { identityFunctionCheck = "once", stabilityCheck = "once" } = providerProps;
+      return /* @__PURE__ */ Object.assign(baseContextValue, {
+        stabilityCheck,
+        identityFunctionCheck
+      });
+    }
+  }, [store2, serverState]);
+  const previousState = React.useMemo(() => store2.getState(), [store2]);
+  useIsomorphicLayoutEffect(() => {
+    const { subscription } = contextValue;
+    subscription.onStateChange = subscription.notifyNestedSubs;
+    subscription.trySubscribe();
+    if (previousState !== store2.getState()) {
+      subscription.notifyNestedSubs();
+    }
+    return () => {
+      subscription.tryUnsubscribe();
+      subscription.onStateChange = void 0;
+    };
+  }, [contextValue, previousState]);
+  const Context2 = context4 || ReactReduxContext;
+  return /* @__PURE__ */ React.createElement(Context2.Provider, { value: contextValue }, children);
+}
+var Provider_default = Provider;
+function createReduxContextHook(context4 = ReactReduxContext) {
+  return function useReduxContext2() {
+    const contextValue = React.useContext(context4);
+    if (!contextValue) {
+      throw new Error(
+        "could not find react-redux context value; please ensure the component is wrapped in a <Provider>"
+      );
+    }
+    return contextValue;
+  };
+}
+var useReduxContext = /* @__PURE__ */ createReduxContextHook();
+var refEquality = (a, b) => a === b;
+function createSelectorHook(context4 = ReactReduxContext) {
+  const useReduxContext2 = context4 === ReactReduxContext ? useReduxContext : createReduxContextHook(context4);
+  const useSelector2 = (selector, equalityFnOrOptions = {}) => {
+    const { equalityFn = refEquality } = typeof equalityFnOrOptions === "function" ? { equalityFn: equalityFnOrOptions } : equalityFnOrOptions;
+    if (true) {
+      if (!selector) {
+        throw new Error(`You must pass a selector to useSelector`);
+      }
+      if (typeof selector !== "function") {
+        throw new Error(`You must pass a function as a selector to useSelector`);
+      }
+      if (typeof equalityFn !== "function") {
+        throw new Error(
+          `You must pass a function as an equality function to useSelector`
+        );
+      }
+    }
+    const reduxContext = useReduxContext2();
+    const { store: store2, subscription, getServerState } = reduxContext;
+    const firstRun = React.useRef(true);
+    const wrappedSelector = React.useCallback(
+      {
+        [selector.name](state) {
+          const selected = selector(state);
+          if (true) {
+            const { devModeChecks = {} } = typeof equalityFnOrOptions === "function" ? {} : equalityFnOrOptions;
+            const { identityFunctionCheck, stabilityCheck } = reduxContext;
+            const {
+              identityFunctionCheck: finalIdentityFunctionCheck,
+              stabilityCheck: finalStabilityCheck
+            } = {
+              stabilityCheck,
+              identityFunctionCheck,
+              ...devModeChecks
+            };
+            if (finalStabilityCheck === "always" || finalStabilityCheck === "once" && firstRun.current) {
+              const toCompare = selector(state);
+              if (!equalityFn(selected, toCompare)) {
+                let stack = void 0;
+                try {
+                  throw new Error();
+                } catch (e) {
+                  ;
+                  ({ stack } = e);
+                }
+                console.warn(
+                  "Selector " + (selector.name || "unknown") + " returned a different result when called with the same parameters. This can lead to unnecessary rerenders.\nSelectors that return a new reference (such as an object or an array) should be memoized: https://redux.js.org/usage/deriving-data-selectors#optimizing-selectors-with-memoization",
+                  {
+                    state,
+                    selected,
+                    selected2: toCompare,
+                    stack
+                  }
+                );
+              }
+            }
+            if (finalIdentityFunctionCheck === "always" || finalIdentityFunctionCheck === "once" && firstRun.current) {
+              if (selected === state) {
+                let stack = void 0;
+                try {
+                  throw new Error();
+                } catch (e) {
+                  ;
+                  ({ stack } = e);
+                }
+                console.warn(
+                  "Selector " + (selector.name || "unknown") + " returned the root state when called. This can lead to unnecessary rerenders.\nSelectors that return the entire state are almost certainly a mistake, as they will cause a rerender whenever *anything* in state changes.",
+                  { stack }
+                );
+              }
+            }
+            if (firstRun.current)
+              firstRun.current = false;
+          }
+          return selected;
+        }
+      }[selector.name],
+      [selector]
+    );
+    const selectedState = (0, import_with_selector.useSyncExternalStoreWithSelector)(
+      subscription.addNestedSub,
+      store2.getState,
+      getServerState || store2.getState,
+      wrappedSelector,
+      equalityFn
+    );
+    React.useDebugValue(selectedState);
+    return selectedState;
+  };
+  Object.assign(useSelector2, {
+    withTypes: () => useSelector2
+  });
+  return useSelector2;
+}
+var useSelector = /* @__PURE__ */ createSelectorHook();
+
 // node_modules/react-router-dom/dist/index.js
-var React2 = __toESM(require_react());
+var React3 = __toESM(require_react());
 var ReactDOM = __toESM(require_react_dom());
 
 // node_modules/react-router/dist/index.js
-var React = __toESM(require_react());
+var React2 = __toESM(require_react());
 
 // node_modules/@remix-run/router/dist/router.js
 function _extends() {
@@ -26060,27 +26391,27 @@ function _extends2() {
   };
   return _extends2.apply(this, arguments);
 }
-var DataRouterContext = /* @__PURE__ */ React.createContext(null);
+var DataRouterContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   DataRouterContext.displayName = "DataRouter";
 }
-var DataRouterStateContext = /* @__PURE__ */ React.createContext(null);
+var DataRouterStateContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   DataRouterStateContext.displayName = "DataRouterState";
 }
-var AwaitContext = /* @__PURE__ */ React.createContext(null);
+var AwaitContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   AwaitContext.displayName = "Await";
 }
-var NavigationContext = /* @__PURE__ */ React.createContext(null);
+var NavigationContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   NavigationContext.displayName = "Navigation";
 }
-var LocationContext = /* @__PURE__ */ React.createContext(null);
+var LocationContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   LocationContext.displayName = "Location";
 }
-var RouteContext = /* @__PURE__ */ React.createContext({
+var RouteContext = /* @__PURE__ */ React2.createContext({
   outlet: null,
   matches: [],
   isDataRoute: false
@@ -26088,7 +26419,7 @@ var RouteContext = /* @__PURE__ */ React.createContext({
 if (true) {
   RouteContext.displayName = "Route";
 }
-var RouteErrorContext = /* @__PURE__ */ React.createContext(null);
+var RouteErrorContext = /* @__PURE__ */ React2.createContext(null);
 if (true) {
   RouteErrorContext.displayName = "RouteError";
 }
@@ -26105,7 +26436,7 @@ function useHref(to, _temp) {
   let {
     basename,
     navigator: navigator2
-  } = React.useContext(NavigationContext);
+  } = React2.useContext(NavigationContext);
   let {
     hash,
     pathname,
@@ -26124,7 +26455,7 @@ function useHref(to, _temp) {
   });
 }
 function useInRouterContext() {
-  return React.useContext(LocationContext) != null;
+  return React2.useContext(LocationContext) != null;
 }
 function useLocation() {
   !useInRouterContext() ? true ? invariant(
@@ -26133,19 +26464,19 @@ function useLocation() {
     // router loaded. We can help them understand how to avoid that.
     "useLocation() may be used only in the context of a <Router> component."
   ) : invariant(false) : void 0;
-  return React.useContext(LocationContext).location;
+  return React2.useContext(LocationContext).location;
 }
 var navigateEffectWarning = "You should call navigate() in a React.useEffect(), not when your component is first rendered.";
-function useIsomorphicLayoutEffect(cb) {
-  let isStatic = React.useContext(NavigationContext).static;
+function useIsomorphicLayoutEffect2(cb) {
+  let isStatic = React2.useContext(NavigationContext).static;
   if (!isStatic) {
-    React.useLayoutEffect(cb);
+    React2.useLayoutEffect(cb);
   }
 }
 function useNavigate() {
   let {
     isDataRoute
-  } = React.useContext(RouteContext);
+  } = React2.useContext(RouteContext);
   return isDataRoute ? useNavigateStable() : useNavigateUnstable();
 }
 function useNavigateUnstable() {
@@ -26155,24 +26486,24 @@ function useNavigateUnstable() {
     // router loaded. We can help them understand how to avoid that.
     "useNavigate() may be used only in the context of a <Router> component."
   ) : invariant(false) : void 0;
-  let dataRouterContext = React.useContext(DataRouterContext);
+  let dataRouterContext = React2.useContext(DataRouterContext);
   let {
     basename,
     future,
     navigator: navigator2
-  } = React.useContext(NavigationContext);
+  } = React2.useContext(NavigationContext);
   let {
     matches
-  } = React.useContext(RouteContext);
+  } = React2.useContext(RouteContext);
   let {
     pathname: locationPathname
   } = useLocation();
   let routePathnamesJson = JSON.stringify(getResolveToMatches(matches, future.v7_relativeSplatPath));
-  let activeRef = React.useRef(false);
-  useIsomorphicLayoutEffect(() => {
+  let activeRef = React2.useRef(false);
+  useIsomorphicLayoutEffect2(() => {
     activeRef.current = true;
   });
-  let navigate = React.useCallback(function(to, options) {
+  let navigate = React2.useCallback(function(to, options) {
     if (options === void 0) {
       options = {};
     }
@@ -26197,15 +26528,15 @@ function useResolvedPath(to, _temp2) {
   } = _temp2 === void 0 ? {} : _temp2;
   let {
     future
-  } = React.useContext(NavigationContext);
+  } = React2.useContext(NavigationContext);
   let {
     matches
-  } = React.useContext(RouteContext);
+  } = React2.useContext(RouteContext);
   let {
     pathname: locationPathname
   } = useLocation();
   let routePathnamesJson = JSON.stringify(getResolveToMatches(matches, future.v7_relativeSplatPath));
-  return React.useMemo(() => resolveTo(to, JSON.parse(routePathnamesJson), locationPathname, relative === "path"), [to, routePathnamesJson, locationPathname, relative]);
+  return React2.useMemo(() => resolveTo(to, JSON.parse(routePathnamesJson), locationPathname, relative === "path"), [to, routePathnamesJson, locationPathname, relative]);
 }
 function useRoutes(routes, locationArg) {
   return useRoutesImpl(routes, locationArg);
@@ -26219,10 +26550,10 @@ function useRoutesImpl(routes, locationArg, dataRouterState, future) {
   ) : invariant(false) : void 0;
   let {
     navigator: navigator2
-  } = React.useContext(NavigationContext);
+  } = React2.useContext(NavigationContext);
   let {
     matches: parentMatches
-  } = React.useContext(RouteContext);
+  } = React2.useContext(RouteContext);
   let routeMatch = parentMatches[parentMatches.length - 1];
   let parentParams = routeMatch ? routeMatch.params : {};
   let parentPathname = routeMatch ? routeMatch.pathname : "/";
@@ -26272,7 +26603,7 @@ function useRoutesImpl(routes, locationArg, dataRouterState, future) {
     ])
   })), parentMatches, dataRouterState, future);
   if (locationArg && renderedMatches) {
-    return /* @__PURE__ */ React.createElement(LocationContext.Provider, {
+    return /* @__PURE__ */ React2.createElement(LocationContext.Provider, {
       value: {
         location: _extends2({
           pathname: "/",
@@ -26303,22 +26634,22 @@ function DefaultErrorComponent() {
   let devInfo = null;
   if (true) {
     console.error("Error handled by React Router default ErrorBoundary:", error);
-    devInfo = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", null, "\u{1F4BF} Hey developer \u{1F44B}"), /* @__PURE__ */ React.createElement("p", null, "You can provide a way better UX than this when your app throws errors by providing your own ", /* @__PURE__ */ React.createElement("code", {
+    devInfo = /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("p", null, "\u{1F4BF} Hey developer \u{1F44B}"), /* @__PURE__ */ React2.createElement("p", null, "You can provide a way better UX than this when your app throws errors by providing your own ", /* @__PURE__ */ React2.createElement("code", {
       style: codeStyles
-    }, "ErrorBoundary"), " or", " ", /* @__PURE__ */ React.createElement("code", {
+    }, "ErrorBoundary"), " or", " ", /* @__PURE__ */ React2.createElement("code", {
       style: codeStyles
     }, "errorElement"), " prop on your route."));
   }
-  return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("h2", null, "Unexpected Application Error!"), /* @__PURE__ */ React.createElement("h3", {
+  return /* @__PURE__ */ React2.createElement(React2.Fragment, null, /* @__PURE__ */ React2.createElement("h2", null, "Unexpected Application Error!"), /* @__PURE__ */ React2.createElement("h3", {
     style: {
       fontStyle: "italic"
     }
-  }, message), stack ? /* @__PURE__ */ React.createElement("pre", {
+  }, message), stack ? /* @__PURE__ */ React2.createElement("pre", {
     style: preStyles
   }, stack) : null, devInfo);
 }
-var defaultErrorElement = /* @__PURE__ */ React.createElement(DefaultErrorComponent, null);
-var RenderErrorBoundary = class extends React.Component {
+var defaultErrorElement = /* @__PURE__ */ React2.createElement(DefaultErrorComponent, null);
+var RenderErrorBoundary = class extends React2.Component {
   constructor(props) {
     super(props);
     this.state = {
@@ -26350,9 +26681,9 @@ var RenderErrorBoundary = class extends React.Component {
     console.error("React Router caught the following error during render", error, errorInfo);
   }
   render() {
-    return this.state.error !== void 0 ? /* @__PURE__ */ React.createElement(RouteContext.Provider, {
+    return this.state.error !== void 0 ? /* @__PURE__ */ React2.createElement(RouteContext.Provider, {
       value: this.props.routeContext
-    }, /* @__PURE__ */ React.createElement(RouteErrorContext.Provider, {
+    }, /* @__PURE__ */ React2.createElement(RouteErrorContext.Provider, {
       value: this.state.error,
       children: this.props.component
     })) : this.props.children;
@@ -26364,11 +26695,11 @@ function RenderedRoute(_ref) {
     match,
     children
   } = _ref;
-  let dataRouterContext = React.useContext(DataRouterContext);
+  let dataRouterContext = React2.useContext(DataRouterContext);
   if (dataRouterContext && dataRouterContext.static && dataRouterContext.staticContext && (match.route.errorElement || match.route.ErrorBoundary)) {
     dataRouterContext.staticContext._deepestRenderedBoundaryId = match.route.id;
   }
-  return /* @__PURE__ */ React.createElement(RouteContext.Provider, {
+  return /* @__PURE__ */ React2.createElement(RouteContext.Provider, {
     value: routeContext
   }, children);
 }
@@ -26456,13 +26787,13 @@ function _renderMatches(matches, parentMatches, dataRouterState, future) {
       } else if (shouldRenderHydrateFallback) {
         children = hydrateFallbackElement;
       } else if (match.route.Component) {
-        children = /* @__PURE__ */ React.createElement(match.route.Component, null);
+        children = /* @__PURE__ */ React2.createElement(match.route.Component, null);
       } else if (match.route.element) {
         children = match.route.element;
       } else {
         children = outlet;
       }
-      return /* @__PURE__ */ React.createElement(RenderedRoute, {
+      return /* @__PURE__ */ React2.createElement(RenderedRoute, {
         match,
         routeContext: {
           outlet,
@@ -26472,7 +26803,7 @@ function _renderMatches(matches, parentMatches, dataRouterState, future) {
         children
       });
     };
-    return dataRouterState && (match.route.ErrorBoundary || match.route.errorElement || index === 0) ? /* @__PURE__ */ React.createElement(RenderErrorBoundary, {
+    return dataRouterState && (match.route.ErrorBoundary || match.route.errorElement || index === 0) ? /* @__PURE__ */ React2.createElement(RenderErrorBoundary, {
       location: dataRouterState.location,
       revalidation: dataRouterState.revalidation,
       component: errorElement,
@@ -26509,17 +26840,17 @@ function getDataRouterConsoleError(hookName) {
   return hookName + " must be used within a data router.  See https://reactrouter.com/v6/routers/picking-a-router.";
 }
 function useDataRouterContext(hookName) {
-  let ctx = React.useContext(DataRouterContext);
+  let ctx = React2.useContext(DataRouterContext);
   !ctx ? true ? invariant(false, getDataRouterConsoleError(hookName)) : invariant(false) : void 0;
   return ctx;
 }
 function useDataRouterState(hookName) {
-  let state = React.useContext(DataRouterStateContext);
+  let state = React2.useContext(DataRouterStateContext);
   !state ? true ? invariant(false, getDataRouterConsoleError(hookName)) : invariant(false) : void 0;
   return state;
 }
 function useRouteContext(hookName) {
-  let route = React.useContext(RouteContext);
+  let route = React2.useContext(RouteContext);
   !route ? true ? invariant(false, getDataRouterConsoleError(hookName)) : invariant(false) : void 0;
   return route;
 }
@@ -26541,11 +26872,11 @@ function useMatches() {
     matches,
     loaderData
   } = useDataRouterState(DataRouterStateHook.UseMatches);
-  return React.useMemo(() => matches.map((m) => convertRouteMatchToUiMatch(m, loaderData)), [matches, loaderData]);
+  return React2.useMemo(() => matches.map((m) => convertRouteMatchToUiMatch(m, loaderData)), [matches, loaderData]);
 }
 function useRouteError() {
   var _state$errors;
-  let error = React.useContext(RouteErrorContext);
+  let error = React2.useContext(RouteErrorContext);
   let state = useDataRouterState(DataRouterStateHook.UseRouteError);
   let routeId = useCurrentRouteId(DataRouterStateHook.UseRouteError);
   if (error !== void 0) {
@@ -26558,11 +26889,11 @@ function useNavigateStable() {
     router
   } = useDataRouterContext(DataRouterHook.UseNavigateStable);
   let id = useCurrentRouteId(DataRouterStateHook.UseNavigateStable);
-  let activeRef = React.useRef(false);
-  useIsomorphicLayoutEffect(() => {
+  let activeRef = React2.useRef(false);
+  useIsomorphicLayoutEffect2(() => {
     activeRef.current = true;
   });
-  let navigate = React.useCallback(function(to, options) {
+  let navigate = React2.useCallback(function(to, options) {
     if (options === void 0) {
       options = {};
     }
@@ -26617,7 +26948,7 @@ function logV6DeprecationWarnings(renderFuture, routerFuture) {
   }
 }
 var START_TRANSITION = "startTransition";
-var startTransitionImpl = React[START_TRANSITION];
+var startTransitionImpl = React2[START_TRANSITION];
 function Navigate(_ref4) {
   let {
     to,
@@ -26634,18 +26965,18 @@ function Navigate(_ref4) {
   let {
     future,
     static: isStatic
-  } = React.useContext(NavigationContext);
+  } = React2.useContext(NavigationContext);
   true ? warning(!isStatic, "<Navigate> must not be used on the initial render in a <StaticRouter>. This is a no-op, but you should modify your code so the <Navigate> is only ever rendered in response to some user interaction or state change.") : void 0;
   let {
     matches
-  } = React.useContext(RouteContext);
+  } = React2.useContext(RouteContext);
   let {
     pathname: locationPathname
   } = useLocation();
   let navigate = useNavigate();
   let path = resolveTo(to, getResolveToMatches(matches, future.v7_relativeSplatPath), locationPathname, relative === "path");
   let jsonPath = JSON.stringify(path);
-  React.useEffect(() => navigate(JSON.parse(jsonPath), {
+  React2.useEffect(() => navigate(JSON.parse(jsonPath), {
     replace: replace2,
     state,
     relative
@@ -26667,7 +26998,7 @@ function Router(_ref5) {
   } = _ref5;
   !!useInRouterContext() ? true ? invariant(false, "You cannot render a <Router> inside another <Router>. You should never have more than one in your app.") : invariant(false) : void 0;
   let basename = basenameProp.replace(/^\/*/, "/");
-  let navigationContext = React.useMemo(() => ({
+  let navigationContext = React2.useMemo(() => ({
     basename,
     navigator: navigator2,
     static: staticProp,
@@ -26685,7 +27016,7 @@ function Router(_ref5) {
     state = null,
     key = "default"
   } = locationProp;
-  let locationContext = React.useMemo(() => {
+  let locationContext = React2.useMemo(() => {
     let trailingPathname = stripBasename(pathname, basename);
     if (trailingPathname == null) {
       return null;
@@ -26705,9 +27036,9 @@ function Router(_ref5) {
   if (locationContext == null) {
     return null;
   }
-  return /* @__PURE__ */ React.createElement(NavigationContext.Provider, {
+  return /* @__PURE__ */ React2.createElement(NavigationContext.Provider, {
     value: navigationContext
-  }, /* @__PURE__ */ React.createElement(LocationContext.Provider, {
+  }, /* @__PURE__ */ React2.createElement(LocationContext.Provider, {
     children,
     value: locationContext
   }));
@@ -26726,12 +27057,12 @@ function createRoutesFromChildren(children, parentPath) {
     parentPath = [];
   }
   let routes = [];
-  React.Children.forEach(children, (element, index) => {
-    if (!/* @__PURE__ */ React.isValidElement(element)) {
+  React2.Children.forEach(children, (element, index) => {
+    if (!/* @__PURE__ */ React2.isValidElement(element)) {
       return;
     }
     let treePath = [...parentPath, index];
-    if (element.type === React.Fragment) {
+    if (element.type === React2.Fragment) {
       routes.push.apply(routes, createRoutesFromChildren(element.props.children, treePath));
       return;
     }
@@ -26900,22 +27231,22 @@ try {
   window.__reactRouterVersion = REACT_ROUTER_VERSION;
 } catch (e) {
 }
-var ViewTransitionContext = /* @__PURE__ */ React2.createContext({
+var ViewTransitionContext = /* @__PURE__ */ React3.createContext({
   isTransitioning: false
 });
 if (true) {
   ViewTransitionContext.displayName = "ViewTransition";
 }
-var FetchersContext = /* @__PURE__ */ React2.createContext(/* @__PURE__ */ new Map());
+var FetchersContext = /* @__PURE__ */ React3.createContext(/* @__PURE__ */ new Map());
 if (true) {
   FetchersContext.displayName = "Fetchers";
 }
 var START_TRANSITION2 = "startTransition";
-var startTransitionImpl2 = React2[START_TRANSITION2];
+var startTransitionImpl2 = React3[START_TRANSITION2];
 var FLUSH_SYNC = "flushSync";
 var flushSyncImpl = ReactDOM[FLUSH_SYNC];
 var USE_ID = "useId";
-var useIdImpl = React2[USE_ID];
+var useIdImpl = React3[USE_ID];
 function BrowserRouter(_ref4) {
   let {
     basename,
@@ -26923,7 +27254,7 @@ function BrowserRouter(_ref4) {
     future,
     window: window2
   } = _ref4;
-  let historyRef = React2.useRef();
+  let historyRef = React3.useRef();
   if (historyRef.current == null) {
     historyRef.current = createBrowserHistory({
       window: window2,
@@ -26931,19 +27262,19 @@ function BrowserRouter(_ref4) {
     });
   }
   let history = historyRef.current;
-  let [state, setStateImpl] = React2.useState({
+  let [state, setStateImpl] = React3.useState({
     action: history.action,
     location: history.location
   });
   let {
     v7_startTransition
   } = future || {};
-  let setState = React2.useCallback((newState) => {
+  let setState = React3.useCallback((newState) => {
     v7_startTransition && startTransitionImpl2 ? startTransitionImpl2(() => setStateImpl(newState)) : setStateImpl(newState);
   }, [setStateImpl, v7_startTransition]);
-  React2.useLayoutEffect(() => history.listen(setState), [history, setState]);
-  React2.useEffect(() => logV6DeprecationWarnings(future), [future]);
-  return /* @__PURE__ */ React2.createElement(Router, {
+  React3.useLayoutEffect(() => history.listen(setState), [history, setState]);
+  React3.useEffect(() => logV6DeprecationWarnings(future), [future]);
+  return /* @__PURE__ */ React3.createElement(Router, {
     basename,
     children,
     location: state.location,
@@ -26959,19 +27290,19 @@ function HistoryRouter(_ref6) {
     future,
     history
   } = _ref6;
-  let [state, setStateImpl] = React2.useState({
+  let [state, setStateImpl] = React3.useState({
     action: history.action,
     location: history.location
   });
   let {
     v7_startTransition
   } = future || {};
-  let setState = React2.useCallback((newState) => {
+  let setState = React3.useCallback((newState) => {
     v7_startTransition && startTransitionImpl2 ? startTransitionImpl2(() => setStateImpl(newState)) : setStateImpl(newState);
   }, [setStateImpl, v7_startTransition]);
-  React2.useLayoutEffect(() => history.listen(setState), [history, setState]);
-  React2.useEffect(() => logV6DeprecationWarnings(future), [future]);
-  return /* @__PURE__ */ React2.createElement(Router, {
+  React3.useLayoutEffect(() => history.listen(setState), [history, setState]);
+  React3.useEffect(() => logV6DeprecationWarnings(future), [future]);
+  return /* @__PURE__ */ React3.createElement(Router, {
     basename,
     children,
     location: state.location,
@@ -26985,7 +27316,7 @@ if (true) {
 }
 var isBrowser = typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined";
 var ABSOLUTE_URL_REGEX = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
-var Link = /* @__PURE__ */ React2.forwardRef(function LinkWithRef(_ref7, ref) {
+var Link = /* @__PURE__ */ React3.forwardRef(function LinkWithRef(_ref7, ref) {
   let {
     onClick,
     relative,
@@ -26999,7 +27330,7 @@ var Link = /* @__PURE__ */ React2.forwardRef(function LinkWithRef(_ref7, ref) {
   } = _ref7, rest = _objectWithoutPropertiesLoose(_ref7, _excluded);
   let {
     basename
-  } = React2.useContext(NavigationContext);
+  } = React3.useContext(NavigationContext);
   let absoluteHref;
   let isExternal = false;
   if (typeof to === "string" && ABSOLUTE_URL_REGEX.test(to)) {
@@ -27039,7 +27370,7 @@ var Link = /* @__PURE__ */ React2.forwardRef(function LinkWithRef(_ref7, ref) {
   }
   return (
     // eslint-disable-next-line jsx-a11y/anchor-has-content
-    /* @__PURE__ */ React2.createElement("a", _extends3({}, rest, {
+    /* @__PURE__ */ React3.createElement("a", _extends3({}, rest, {
       href: absoluteHref || href,
       onClick: isExternal || reloadDocument ? onClick : handleClick,
       ref,
@@ -27050,7 +27381,7 @@ var Link = /* @__PURE__ */ React2.forwardRef(function LinkWithRef(_ref7, ref) {
 if (true) {
   Link.displayName = "Link";
 }
-var NavLink = /* @__PURE__ */ React2.forwardRef(function NavLinkWithRef(_ref8, ref) {
+var NavLink = /* @__PURE__ */ React3.forwardRef(function NavLinkWithRef(_ref8, ref) {
   let {
     "aria-current": ariaCurrentProp = "page",
     caseSensitive = false,
@@ -27065,11 +27396,11 @@ var NavLink = /* @__PURE__ */ React2.forwardRef(function NavLinkWithRef(_ref8, r
     relative: rest.relative
   });
   let location = useLocation();
-  let routerState = React2.useContext(DataRouterStateContext);
+  let routerState = React3.useContext(DataRouterStateContext);
   let {
     navigator: navigator2,
     basename
-  } = React2.useContext(NavigationContext);
+  } = React3.useContext(NavigationContext);
   let isTransitioning = routerState != null && // Conditional usage is OK here because the usage of a data router is static
   // eslint-disable-next-line react-hooks/rules-of-hooks
   useViewTransitionState(path) && viewTransition === true;
@@ -27100,7 +27431,7 @@ var NavLink = /* @__PURE__ */ React2.forwardRef(function NavLinkWithRef(_ref8, r
     className = [classNameProp, isActive ? "active" : null, isPending ? "pending" : null, isTransitioning ? "transitioning" : null].filter(Boolean).join(" ");
   }
   let style2 = typeof styleProp === "function" ? styleProp(renderProps) : styleProp;
-  return /* @__PURE__ */ React2.createElement(Link, _extends3({}, rest, {
+  return /* @__PURE__ */ React3.createElement(Link, _extends3({}, rest, {
     "aria-current": ariaCurrent,
     className,
     ref,
@@ -27112,7 +27443,7 @@ var NavLink = /* @__PURE__ */ React2.forwardRef(function NavLinkWithRef(_ref8, r
 if (true) {
   NavLink.displayName = "NavLink";
 }
-var Form = /* @__PURE__ */ React2.forwardRef((_ref9, forwardedRef) => {
+var Form = /* @__PURE__ */ React3.forwardRef((_ref9, forwardedRef) => {
   let {
     fetcherKey,
     navigate,
@@ -27149,7 +27480,7 @@ var Form = /* @__PURE__ */ React2.forwardRef((_ref9, forwardedRef) => {
       viewTransition
     });
   };
-  return /* @__PURE__ */ React2.createElement("form", _extends3({
+  return /* @__PURE__ */ React3.createElement("form", _extends3({
     ref: forwardedRef,
     method: formMethod,
     action: formAction,
@@ -27191,12 +27522,12 @@ function getDataRouterConsoleError2(hookName) {
   return hookName + " must be used within a data router.  See https://reactrouter.com/v6/routers/picking-a-router.";
 }
 function useDataRouterContext2(hookName) {
-  let ctx = React2.useContext(DataRouterContext);
+  let ctx = React3.useContext(DataRouterContext);
   !ctx ? true ? invariant(false, getDataRouterConsoleError2(hookName)) : invariant(false) : void 0;
   return ctx;
 }
 function useDataRouterState2(hookName) {
-  let state = React2.useContext(DataRouterStateContext);
+  let state = React3.useContext(DataRouterStateContext);
   !state ? true ? invariant(false, getDataRouterConsoleError2(hookName)) : invariant(false) : void 0;
   return state;
 }
@@ -27214,7 +27545,7 @@ function useLinkClickHandler(to, _temp) {
   let path = useResolvedPath(to, {
     relative
   });
-  return React2.useCallback((event) => {
+  return React3.useCallback((event) => {
     if (shouldProcessLinkClick(event, target)) {
       event.preventDefault();
       let replace2 = replaceProp !== void 0 ? replaceProp : createPath(location) === createPath(path);
@@ -27241,9 +27572,9 @@ function useSubmit() {
   } = useDataRouterContext2(DataRouterHook2.UseSubmit);
   let {
     basename
-  } = React2.useContext(NavigationContext);
+  } = React3.useContext(NavigationContext);
   let currentRouteId = useRouteId();
-  return React2.useCallback(function(target, options) {
+  return React3.useCallback(function(target, options) {
     if (options === void 0) {
       options = {};
     }
@@ -27287,8 +27618,8 @@ function useFormAction(action, _temp2) {
   } = _temp2 === void 0 ? {} : _temp2;
   let {
     basename
-  } = React2.useContext(NavigationContext);
-  let routeContext = React2.useContext(RouteContext);
+  } = React3.useContext(NavigationContext);
+  let routeContext = React3.useContext(RouteContext);
   !routeContext ? true ? invariant(false, "useFormAction must be used inside a RouteContext") : invariant(false) : void 0;
   let [match] = routeContext.matches.slice(-1);
   let path = _extends3({}, useResolvedPath(action ? action : ".", {
@@ -27331,17 +27662,17 @@ function useScrollRestoration(_temp4) {
   } = useDataRouterState2(DataRouterStateHook2.UseScrollRestoration);
   let {
     basename
-  } = React2.useContext(NavigationContext);
+  } = React3.useContext(NavigationContext);
   let location = useLocation();
   let matches = useMatches();
   let navigation = useNavigation();
-  React2.useEffect(() => {
+  React3.useEffect(() => {
     window.history.scrollRestoration = "manual";
     return () => {
       window.history.scrollRestoration = "auto";
     };
   }, []);
-  usePageHide(React2.useCallback(() => {
+  usePageHide(React3.useCallback(() => {
     if (navigation.state === "idle") {
       let key = (getKey ? getKey(location, matches) : null) || location.key;
       savedScrollPositions[key] = window.scrollY;
@@ -27354,7 +27685,7 @@ function useScrollRestoration(_temp4) {
     window.history.scrollRestoration = "auto";
   }, [storageKey, getKey, navigation.state, location, matches]));
   if (typeof document !== "undefined") {
-    React2.useLayoutEffect(() => {
+    React3.useLayoutEffect(() => {
       try {
         let sessionPositions = sessionStorage.getItem(storageKey || SCROLL_RESTORATION_STORAGE_KEY);
         if (sessionPositions) {
@@ -27363,7 +27694,7 @@ function useScrollRestoration(_temp4) {
       } catch (e) {
       }
     }, [storageKey]);
-    React2.useLayoutEffect(() => {
+    React3.useLayoutEffect(() => {
       let getKeyWithoutBasename = getKey && basename !== "/" ? (location2, matches2) => getKey(
         // Strip the basename to match useLocation()
         _extends3({}, location2, {
@@ -27374,7 +27705,7 @@ function useScrollRestoration(_temp4) {
       let disableScrollRestoration = router == null ? void 0 : router.enableScrollRestoration(savedScrollPositions, () => window.scrollY, getKeyWithoutBasename);
       return () => disableScrollRestoration && disableScrollRestoration();
     }, [router, basename, getKey]);
-    React2.useLayoutEffect(() => {
+    React3.useLayoutEffect(() => {
       if (restoreScrollPosition === false) {
         return;
       }
@@ -27400,7 +27731,7 @@ function usePageHide(callback, options) {
   let {
     capture
   } = options || {};
-  React2.useEffect(() => {
+  React3.useEffect(() => {
     let opts = capture != null ? {
       capture
     } : void 0;
@@ -27414,7 +27745,7 @@ function useViewTransitionState(to, opts) {
   if (opts === void 0) {
     opts = {};
   }
-  let vtContext = React2.useContext(ViewTransitionContext);
+  let vtContext = React3.useContext(ViewTransitionContext);
   !(vtContext != null) ? true ? invariant(false, "`useViewTransitionState` must be used within `react-router-dom`'s `RouterProvider`.  Did you accidentally import `RouterProvider` from `react-router`?") : invariant(false) : void 0;
   let {
     basename
@@ -27430,951 +27761,8 @@ function useViewTransitionState(to, opts) {
   return matchPath(path.pathname, nextPath) != null || matchPath(path.pathname, currentPath) != null;
 }
 
-// src/frontend/contexts/BaseRouteContext.tsx
-var import_react = __toESM(require_react(), 1);
-var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
-var BaseRouteContext = (0, import_react.createContext)(void 0);
-var useBaseRoute = () => {
-  const context4 = (0, import_react.useContext)(BaseRouteContext);
-  if (context4 === void 0) {
-    throw new Error("useBaseRoute must be used within a BaseRouteProvider");
-  }
-  return context4.baseRoute;
-};
-var BaseRouteProvider = ({
-  baseRoute,
-  children
-}) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseRouteContext.Provider, { value: { baseRoute }, children });
-};
-
-// src/frontend/hooks/useAuth.ts
-var import_react2 = __toESM(require_react(), 1);
-var useAuth = () => {
-  const [auth, setAuth] = (0, import_react2.useState)({
-    isAuthenticated: false,
-    user: null,
-    token: null
-  });
-  (0, import_react2.useEffect)(() => {
-    const storedAuth = localStorage.getItem("indra-auth");
-    if (storedAuth) {
-      const authData = JSON.parse(storedAuth);
-      setAuth(authData);
-    }
-  }, []);
-  const login = (userData, token, refreshToken, idToken) => {
-    const newAuth = {
-      isAuthenticated: true,
-      user: userData,
-      token,
-      refreshToken,
-      idToken
-    };
-    setAuth(newAuth);
-    localStorage.setItem("indra-auth", JSON.stringify(newAuth));
-  };
-  const logout = () => {
-    setAuth({ isAuthenticated: false, user: null, token: null });
-    localStorage.removeItem("indra-auth");
-  };
-  return {
-    auth,
-    login,
-    logout,
-    setAuth
-  };
-};
-
-// src/frontend/LandingPage.tsx
-var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
-function LandingPage() {
-  const baseRoute = useBaseRoute();
-  const navigate = useNavigate();
-  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-    minHeight: "100vh",
-    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    color: "white",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
-    padding: "40px 20px",
-    textAlign: "center"
-  }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { marginBottom: "60px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { style: {
-        fontSize: "4rem",
-        fontWeight: "bold",
-        marginBottom: "20px",
-        textShadow: "2px 2px 4px rgba(0,0,0,0.3)"
-      }, children: "Indra" }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-        fontSize: "1.5rem",
-        opacity: 0.9,
-        maxWidth: "600px",
-        margin: "0 auto"
-      }, children: "Scrolling down got you down? Try a healthier, happier social network." })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-      gap: "30px",
-      maxWidth: "1200px",
-      width: "100%",
-      marginBottom: "60px"
-    }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F4AC}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Free of Dark Patterns" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6"
-        }, children: "Indra is designed to help, not hurt. We'll never use deceptive design or UX patterns that harm the user." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F31F}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Pay as you go" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6"
-        }, children: "Indra is metered, which means you pay for only what you use, and you'll never see an advertisement. The average user spends about 5$ a month." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F512}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Privacy for everyone" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6"
-        }, children: "Control your data and who sees your content with comprehensive privacy settings. We'll will never sell your data." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F9E0}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Self-Moderation" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6"
-        }, children: "Indra is the first entirely self-moderated social network. Users validate one another and everyone one polices the content. We provide easy tools for reporting illegal content to the police." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F310}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Indra is free (as in free speech)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6"
-        }, children: "Indra will never be an arbiter of truth or morality. Our user's can decide for themselves whats real and whats right, but we provide the means of rating content based on it's likability, age appropriateness, fact or fiction, truth or deceptive and even machine generated or human made." })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: {
-        background: "rgba(255, 255, 255, 0.1)",
-        padding: "30px",
-        borderRadius: "15px",
-        backdropFilter: "blur(10px)",
-        border: "1px solid rgba(255, 255, 255, 0.2)",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center"
-      }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          fontSize: "3rem",
-          marginBottom: "20px"
-        }, children: "\u{1F680}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { style: {
-          fontSize: "1.5rem",
-          marginBottom: "15px"
-        }, children: "Ready to Get Started?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-          opacity: 0.8,
-          lineHeight: "1.6",
-          marginBottom: "20px"
-        }, children: "Join thousands of users already connecting on Indra." }),
-        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-          display: "flex",
-          flexDirection: "column",
-          gap: "10px"
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-          "button",
-          {
-            style: {
-              padding: "12px 24px",
-              fontSize: "1rem",
-              fontWeight: "bold",
-              backgroundColor: "white",
-              color: "#667eea",
-              border: "none",
-              borderRadius: "25px",
-              cursor: "pointer",
-              transition: "transform 0.2s ease",
-              width: "100%"
-            },
-            onMouseEnter: (e) => e.target.style.transform = "scale(1.05)",
-            onMouseLeave: (e) => e.target.style.transform = "scale(1)",
-            onClick: () => navigate(`${baseRoute}/auth`),
-            children: "Sign Up Free"
-          }
-        ) })
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { style: {
-      marginTop: "60px",
-      paddingTop: "30px",
-      borderTop: "1px solid rgba(255, 255, 255, 0.2)",
-      width: "100%",
-      maxWidth: "1200px"
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { style: {
-      opacity: 0.7,
-      fontSize: "0.9rem"
-    }, children: "\xA9 2024 Indra. All rights reserved." }) })
-  ] });
-}
-
-// src/frontend/pages/AuthPage.tsx
-var import_react6 = __toESM(require_react(), 1);
-
-// src/frontend/components/Auth/AuthTabs.tsx
-var import_jsx_runtime3 = __toESM(require_jsx_runtime(), 1);
-console.log("HelloAuthTabs");
-var AuthTabs = ({ showLogin, onTabChange }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "auth-tabs", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-      "button",
-      {
-        className: `tab ${showLogin ? "active" : ""}`,
-        onClick: () => onTabChange(true),
-        children: "Login"
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
-      "button",
-      {
-        className: `tab ${!showLogin ? "active" : ""}`,
-        onClick: () => onTabChange(false),
-        children: "Sign Up"
-      }
-    )
-  ] });
-};
-
-// src/frontend/components/Auth/AuthFooter.tsx
-var import_jsx_runtime4 = __toESM(require_jsx_runtime(), 1);
-var AuthFooter = ({ showLogin, onSwitchMode }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { children: [
-    showLogin ? "Don't have an account?" : "Already have an account?",
-    /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(
-      "button",
-      {
-        type: "button",
-        onClick: onSwitchMode,
-        className: "auth-switch-btn",
-        children: showLogin ? "Sign Up" : "Sign In"
-      }
-    )
-  ] }) });
-};
-
-// src/frontend/components/Auth/ApiUrlInput.tsx
-var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
-var ApiUrlInput = ({
-  apiUrl,
-  onTestConnection,
-  testingConnection
-}) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "form-group", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("label", { children: "API Status:" }),
-    /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
-        "button",
-        {
-          type: "button",
-          onClick: onTestConnection,
-          disabled: testingConnection || !apiUrl,
-          className: "test-api-btn",
-          children: testingConnection ? "Testing..." : "Test API Connection"
-        }
-      ),
-      apiUrl && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("small", { style: { color: "#666", fontSize: "12px" }, children: [
-        "API URL: ",
-        apiUrl
-      ] })
-    ] })
-  ] });
-};
-
-// src/frontend/components/Auth/LoginForm.tsx
-var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
-var LoginForm = ({
-  email,
-  password,
-  onEmailChange,
-  onPasswordChange,
-  onSubmit,
-  loading
-}) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("form", { onSubmit, className: "auth-form", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { children: "Email Address" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        "input",
-        {
-          type: "email",
-          value: email,
-          onChange: (e) => onEmailChange(e.target.value),
-          placeholder: "Enter your email",
-          required: true
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("label", { children: "Password" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-        "input",
-        {
-          type: "password",
-          value: password,
-          onChange: (e) => onPasswordChange(e.target.value),
-          placeholder: "Enter your password",
-          required: true,
-          minLength: 6
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
-      "button",
-      {
-        type: "submit",
-        disabled: loading,
-        className: "auth-submit-btn",
-        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "loading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "spinner" }),
-          "Signing in..."
-        ] }) : "Sign In"
-      }
-    )
-  ] });
-};
-
-// src/frontend/components/Auth/SignupForm.tsx
-var import_jsx_runtime7 = __toESM(require_jsx_runtime(), 1);
-var SignupForm = ({
-  name,
-  email,
-  password,
-  onNameChange,
-  onEmailChange,
-  onPasswordChange,
-  onSubmit,
-  loading
-}) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("form", { onSubmit, className: "auth-form", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { children: "Full Name" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-        "input",
-        {
-          type: "text",
-          value: name,
-          onChange: (e) => onNameChange(e.target.value),
-          placeholder: "Enter your full name",
-          required: true
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { children: "Email Address" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-        "input",
-        {
-          type: "email",
-          value: email,
-          onChange: (e) => onEmailChange(e.target.value),
-          placeholder: "Enter your email",
-          required: true
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { children: "Password" }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-        "input",
-        {
-          type: "password",
-          value: password,
-          onChange: (e) => onPasswordChange(e.target.value),
-          placeholder: "Enter your password",
-          required: true,
-          minLength: 6
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
-      "button",
-      {
-        type: "submit",
-        disabled: loading,
-        className: "auth-submit-btn",
-        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "loading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "spinner" }),
-          "Creating account..."
-        ] }) : "Create Account"
-      }
-    )
-  ] });
-};
-
-// src/frontend/components/Auth/ConfirmationForm.tsx
-var import_jsx_runtime8 = __toESM(require_jsx_runtime(), 1);
-var ConfirmationForm = ({
-  email,
-  confirmationCode,
-  onConfirmationCodeChange,
-  onSubmit,
-  onResendCode,
-  onBackToLogin,
-  loading
-}) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "auth-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "auth-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: "Confirm Your Account" }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: "Enter the confirmation code sent to your email" })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("form", { onSubmit, className: "auth-form", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "form-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("label", { children: "Email" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-          "input",
-          {
-            type: "email",
-            value: email,
-            disabled: true,
-            className: "api-url-input"
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "form-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("label", { children: "Confirmation Code" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-          "input",
-          {
-            type: "text",
-            value: confirmationCode,
-            onChange: (e) => onConfirmationCodeChange(e.target.value),
-            placeholder: "Enter 6-digit code",
-            required: true,
-            maxLength: 6
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-          "button",
-          {
-            type: "button",
-            onClick: onResendCode,
-            disabled: loading,
-            className: "auth-switch-btn resend-code-btn",
-            children: "Resend Code"
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-        "button",
-        {
-          type: "submit",
-          disabled: loading,
-          className: "auth-submit-btn",
-          children: loading ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("span", { className: "loading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "spinner" }),
-            "Confirming..."
-          ] }) : "Confirm Account"
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-      "button",
-      {
-        type: "button",
-        onClick: onBackToLogin,
-        className: "auth-switch-btn",
-        children: "Back to Sign In"
-      }
-    ) })
-  ] }) });
-};
-
-// src/frontend/hooks/useApi.ts
-var import_react3 = __toESM(require_react(), 1);
-
-// src/frontend/config.ts
-var getApiUrl = () => {
-  if (typeof window !== "undefined" && window.INDRA_CONFIG?.API_URL) {
-    return window.INDRA_CONFIG.API_URL;
-  }
-  if (true) {
-    return "http://localhost:3000";
-  }
-  return "";
-};
-
-// src/frontend/hooks/useApi.ts
-var useApi = () => {
-  const [apiUrl] = (0, import_react3.useState)(() => {
-    const injectedUrl = getApiUrl();
-    if (injectedUrl)
-      return injectedUrl;
-    if (true) {
-      return "http://localhost:3000";
-    }
-    return "";
-  });
-  const [testingConnection, setTestingConnection] = (0, import_react3.useState)(false);
-  const testApiConnection = async () => {
-    if (!apiUrl) {
-      throw new Error("API URL is not configured");
-    }
-    setTestingConnection(true);
-    try {
-      const testUrl = `${apiUrl.replace(/\/$/, "")}/auth/login`;
-      console.log("Testing API connection to:", testUrl);
-      const response = await fetch(testUrl, {
-        method: "OPTIONS",
-        headers: {
-          "Content-Type": "application/json",
-          "Access-Control-Request-Method": "POST",
-          "Access-Control-Request-Headers": "Content-Type"
-        }
-      });
-      console.log("API test response status:", response.status);
-      if (response.status === 200) {
-        return "\u2705 API is reachable! CORS is configured correctly.";
-      } else {
-        return `\u26A0\uFE0F API responded with status: ${response.status}. The API might be reachable but CORS configuration may be incorrect.`;
-      }
-    } catch (error) {
-      console.error("API test error:", error);
-      throw new Error("\u274C API is not reachable. Please check the deployment status.");
-    } finally {
-      setTestingConnection(false);
-    }
-  };
-  return {
-    apiUrl,
-    testingConnection,
-    testApiConnection
-  };
-};
-
-// src/frontend/hooks/useAuthOperations.ts
-var import_react4 = __toESM(require_react(), 1);
-var useAuthOperations = () => {
-  const [formData, setFormData] = (0, import_react4.useState)({
-    email: "",
-    password: "",
-    name: ""
-  });
-  const [loading, setLoading] = (0, import_react4.useState)(false);
-  const [message, setMessage] = (0, import_react4.useState)("");
-  const handleAuth = async (apiUrl, showLogin, onLoginSuccess, onSignupSuccess) => {
-    console.log("handleAuth called with:", { apiUrl, showLogin, formData });
-    if (!apiUrl) {
-      setMessage("Please enter your API URL");
-      return;
-    }
-    if (!formData.email || !formData.password) {
-      setMessage("Please fill in all required fields");
-      return;
-    }
-    if (!showLogin && !formData.name) {
-      setMessage("Please enter your name");
-      return;
-    }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setMessage("Please enter a valid email address");
-      return;
-    }
-    if (formData.password.length < 6) {
-      setMessage("Password must be at least 6 characters long");
-      return;
-    }
-    setLoading(true);
-    setMessage("");
-    try {
-      const endpoint = showLogin ? "login" : "signup";
-      const url = `${apiUrl.replace(/\/$/, "")}/auth/${endpoint}`;
-      console.log("Making request to:", url);
-      const response = await fetch(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(formData)
-      });
-      console.log("Response status:", response.status);
-      if (response.ok) {
-        const data = await response.json();
-        console.log("Response data:", data);
-        if (showLogin) {
-          onLoginSuccess(data);
-          setFormData({ email: "", password: "", name: "" });
-        } else {
-          onSignupSuccess(data);
-        }
-      } else {
-        const data = await response.json();
-        console.log("Error response:", data);
-        setMessage(`Error: ${data.error || "Authentication failed"}`);
-      }
-    } catch (error) {
-      console.error("Network error:", error);
-      setMessage("Network error: Unable to connect to the server");
-    } finally {
-      setLoading(false);
-    }
-  };
-  return {
-    formData,
-    setFormData,
-    loading,
-    setLoading,
-    message,
-    setMessage,
-    handleAuth
-  };
-};
-
-// src/frontend/hooks/useUsageOperations.ts
-var import_react5 = __toESM(require_react(), 1);
-var useUsageOperations = () => {
-  const [userId, setUserId] = (0, import_react5.useState)("");
-  const [userUsage, setUserUsage] = (0, import_react5.useState)(null);
-  const [userCosts, setUserCosts] = (0, import_react5.useState)(null);
-  const [loading, setLoading] = (0, import_react5.useState)(false);
-  const [message, setMessage] = (0, import_react5.useState)("");
-  const getUserUsage = async (apiUrl) => {
-    if (!apiUrl || !userId) {
-      setMessage("Please enter both API URL and User ID");
-      return;
-    }
-    setLoading(true);
-    setMessage("");
-    try {
-      const [usageResponse, costsResponse] = await Promise.all([
-        fetch(`${apiUrl.replace(/\/$/, "")}/usage/${userId}`),
-        fetch(`${apiUrl.replace(/\/$/, "")}/costs/${userId}`)
-      ]);
-      if (usageResponse.ok) {
-        const data = await usageResponse.json();
-        setUserUsage(data);
-        setMessage("Usage data loaded successfully!");
-      } else {
-        const error = await usageResponse.json();
-        setMessage(`Error: ${error.error}`);
-        setUserUsage(null);
-      }
-      if (costsResponse.ok) {
-        const costsData = await costsResponse.json();
-        setUserCosts(costsData);
-      } else {
-        setUserCosts(null);
-      }
-    } catch (error) {
-      setMessage("Failed to fetch usage data");
-      setUserUsage(null);
-      setUserCosts(null);
-    } finally {
-      setLoading(false);
-    }
-  };
-  return {
-    userId,
-    setUserId,
-    userUsage,
-    setUserUsage,
-    userCosts,
-    setUserCosts,
-    loading,
-    setLoading,
-    message,
-    setMessage,
-    getUserUsage
-  };
-};
-
-// src/frontend/pages/AuthPage.tsx
-var import_jsx_runtime9 = __toESM(require_jsx_runtime(), 1);
-var AuthPage = () => {
-  const { auth, login } = useAuth();
-  const { apiUrl, testingConnection, testApiConnection } = useApi();
-  const {
-    formData,
-    setFormData,
-    loading,
-    setLoading,
-    message,
-    setMessage,
-    handleAuth
-  } = useAuthOperations();
-  const {
-    message: usageMessage
-  } = useUsageOperations();
-  const navigate = useNavigate();
-  const [showLogin, setShowLogin] = (0, import_react6.useState)(true);
-  const [showConfirmation, setShowConfirmation] = (0, import_react6.useState)(false);
-  const [pendingEmail, setPendingEmail] = (0, import_react6.useState)("");
-  const [confirmationCode, setConfirmationCode] = (0, import_react6.useState)("");
-  const handleLoginSuccess = (data) => {
-    login(
-      { userId: data.userId, email: data.email, name: data.name },
-      data.token,
-      data.refreshToken,
-      data.idToken
-    );
-    setMessage("Login successful!");
-    navigate("/dashboard");
-  };
-  const handleSignupSuccess = (data) => {
-    if (data.needsConfirmation) {
-      setPendingEmail(formData.email);
-      setShowConfirmation(true);
-      setMessage(data.message || "Please check your email for the confirmation code");
-      setFormData({ ...formData, password: "" });
-    } else {
-      setMessage("Account created successfully! Please sign in.");
-      setShowLogin(true);
-      setFormData({ email: "", password: "", name: "" });
-    }
-  };
-  const handleTestConnection = async () => {
-    try {
-      const result = await testApiConnection();
-      setMessage(result);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "An error occurred");
-    }
-  };
-  const handleAuthSubmit = async (e) => {
-    e.preventDefault();
-    console.log("handleAuthSubmit called");
-    await handleAuth(apiUrl, showLogin, handleLoginSuccess, handleSignupSuccess);
-  };
-  if (showConfirmation) {
-    const handleConfirmation = async (e) => {
-      e.preventDefault();
-      if (!confirmationCode) {
-        setMessage("Please enter the confirmation code");
-        return;
-      }
-      setLoading(true);
-      setMessage("");
-      try {
-        const url = `${apiUrl.replace(/\/$/, "")}/auth/confirm`;
-        const response = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: pendingEmail,
-            confirmationCode
-          })
-        });
-        const data = await response.json();
-        if (response.ok) {
-          setMessage("Account confirmed successfully! You can now sign in.");
-          setShowConfirmation(false);
-          setShowLogin(true);
-          setConfirmationCode("");
-          setPendingEmail("");
-          setFormData({ email: pendingEmail, password: "", name: "" });
-        } else {
-          setMessage(`Error: ${data.error || "Confirmation failed"}`);
-        }
-      } catch (error) {
-        setMessage("Network error: Unable to confirm account");
-      } finally {
-        setLoading(false);
-      }
-    };
-    const resendConfirmationCode = async () => {
-      setLoading(true);
-      setMessage("");
-      try {
-        const url = `${apiUrl.replace(/\/$/, "")}/auth/resend-confirmation`;
-        const response = await fetch(url, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            email: pendingEmail
-          })
-        });
-        const data = await response.json();
-        if (response.ok) {
-          setMessage("Confirmation code sent successfully! Check your email.");
-        } else {
-          setMessage(`Error: ${data.error || "Failed to resend code"}`);
-        }
-      } catch (error) {
-        setMessage("Network error: Unable to resend confirmation code");
-      } finally {
-        setLoading(false);
-      }
-    };
-    return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      ConfirmationForm,
-      {
-        email: pendingEmail,
-        confirmationCode,
-        onConfirmationCodeChange: setConfirmationCode,
-        onSubmit: handleConfirmation,
-        onResendCode: resendConfirmationCode,
-        onBackToLogin: () => {
-          setShowConfirmation(false);
-          setShowLogin(true);
-          setConfirmationCode("");
-          setPendingEmail("");
-          setMessage("");
-        },
-        loading
-      }
-    );
-  }
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "auth-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "auth-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h1", { children: "Indra" }),
-      /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-        "button",
-        {
-          onClick: () => navigate("/"),
-          style: {
-            background: "none",
-            border: "none",
-            color: "#667eea",
-            cursor: "pointer",
-            textDecoration: "underline",
-            marginTop: "10px"
-          },
-          children: "\u2190 Back to Home"
-        }
-      )
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      ApiUrlInput,
-      {
-        apiUrl,
-        onTestConnection: handleTestConnection,
-        testingConnection
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(AuthTabs, { showLogin, onTabChange: setShowLogin }),
-    showLogin ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      LoginForm,
-      {
-        email: formData.email,
-        password: formData.password,
-        onEmailChange: (email) => setFormData({ ...formData, email }),
-        onPasswordChange: (password) => setFormData({ ...formData, password }),
-        onSubmit: handleAuthSubmit,
-        loading
-      }
-    ) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      SignupForm,
-      {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-        onNameChange: (name) => setFormData({ ...formData, name }),
-        onEmailChange: (email) => setFormData({ ...formData, email }),
-        onPasswordChange: (password) => setFormData({ ...formData, password }),
-        onSubmit: handleAuthSubmit,
-        loading
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      AuthFooter,
-      {
-        showLogin,
-        onSwitchMode: () => {
-          setShowLogin(!showLogin);
-          setMessage("");
-        }
-      }
-    ),
-    (message || usageMessage) && /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-      "div",
-      {
-        className: `auth-message ${(message || usageMessage).includes("Error") ? "error" : "success"}`,
-        children: message || usageMessage
-      }
-    )
-  ] }) });
-};
-
-// src/frontend/IndraApp.tsx
-var import_react77 = __toESM(require_react(), 1);
-
 // src/frontend/Backend.ts
-var import_react7 = __toESM(require_react(), 1);
+var import_react = __toESM(require_react(), 1);
 
 // node_modules/redux/es/redux.js
 var $$observable = function() {
@@ -28582,7 +27970,7 @@ function createStore(reducer, preloadedState, enhancer) {
   }, _ref2[$$observable] = observable, _ref2;
 }
 
-// src/frontend/store.ts
+// src/frontend/data/store.ts
 var UPDATE_USERS = "UPDATE_USERS";
 var UPDATE_CURRENT_USER = "UPDATE_CURRENT_USER";
 var UPDATE_RELATIONSHIPS = "UPDATE_RELATIONSHIPS";
@@ -28633,7 +28021,7 @@ function rootReducer(state = initialState, action) {
 }
 var store = createStore(rootReducer);
 
-// src/frontend/Posts.ts
+// src/frontend/data/Posts.ts
 var Posts_default = [
   // Add all posts from the original Posts.ts file
   // ... (all the posts from above)
@@ -28776,7 +28164,7 @@ var Posts_default = [
   }
 ];
 
-// src/frontend/InitDb.js
+// src/frontend/data/InitDb.ts
 var InitDb = {
   users: [
     {
@@ -29125,7 +28513,7 @@ var InitDb = {
   ]
 };
 
-// src/frontend/BackendUtils.ts
+// src/frontend/data/BackendUtils.ts
 var getUser = (state, uid) => state.users.find((u) => u.uid === uid);
 var addUser = (state, name) => {
   const newUser = {
@@ -29548,12 +28936,11 @@ var getPosts = (state, context4, room = null, profileUserUid = null) => {
     default:
       filteredPosts = [];
   }
-  filteredPosts.sort((a, b) => b.timestamp - a.timestamp);
   const formattedPosts = filteredPosts.map((post) => formatPost(state, post));
   return formattedPosts;
 };
 
-// src/frontend/FakeBackend.ts
+// src/frontend/data/FakeBackend.ts
 var FakeBackend = class {
   constructor() {
     const users = InitDb.users.map((user) => ({
@@ -29872,341 +29259,28 @@ var FakeBackend = class {
 
 // src/frontend/Backend.ts
 var backend = new FakeBackend();
-var BackendContext = import_react7.default.createContext(backend);
+var BackendContext = import_react.default.createContext(backend);
+
+// src/frontend/contexts/BaseRouteContext.tsx
+var import_react2 = __toESM(require_react(), 1);
+var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
+var BaseRouteContext = (0, import_react2.createContext)(void 0);
+var useBaseRoute = () => {
+  const context4 = (0, import_react2.useContext)(BaseRouteContext);
+  if (context4 === void 0) {
+    throw new Error("useBaseRoute must be used within a BaseRouteProvider");
+  }
+  return context4.baseRoute;
+};
+var BaseRouteProvider = ({
+  baseRoute,
+  children
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseRouteContext.Provider, { value: { baseRoute }, children });
+};
 
 // src/frontend/DBContext.tsx
-var import_react8 = __toESM(require_react(), 1);
-
-// node_modules/react-redux/dist/react-redux.mjs
-var React6 = __toESM(require_react(), 1);
-var import_with_selector = __toESM(require_with_selector(), 1);
-var REACT_FORWARD_REF_TYPE = /* @__PURE__ */ Symbol.for("react.forward_ref");
-var REACT_MEMO_TYPE = /* @__PURE__ */ Symbol.for("react.memo");
-var ForwardRef = REACT_FORWARD_REF_TYPE;
-var Memo = REACT_MEMO_TYPE;
-function defaultNoopBatch(callback) {
-  callback();
-}
-function createListenerCollection() {
-  let first = null;
-  let last = null;
-  return {
-    clear() {
-      first = null;
-      last = null;
-    },
-    notify() {
-      defaultNoopBatch(() => {
-        let listener = first;
-        while (listener) {
-          listener.callback();
-          listener = listener.next;
-        }
-      });
-    },
-    get() {
-      const listeners = [];
-      let listener = first;
-      while (listener) {
-        listeners.push(listener);
-        listener = listener.next;
-      }
-      return listeners;
-    },
-    subscribe(callback) {
-      let isSubscribed = true;
-      const listener = last = {
-        callback,
-        next: null,
-        prev: last
-      };
-      if (listener.prev) {
-        listener.prev.next = listener;
-      } else {
-        first = listener;
-      }
-      return function unsubscribe() {
-        if (!isSubscribed || first === null)
-          return;
-        isSubscribed = false;
-        if (listener.next) {
-          listener.next.prev = listener.prev;
-        } else {
-          last = listener.prev;
-        }
-        if (listener.prev) {
-          listener.prev.next = listener.next;
-        } else {
-          first = listener.next;
-        }
-      };
-    }
-  };
-}
-var nullListeners = {
-  notify() {
-  },
-  get: () => []
-};
-function createSubscription(store2, parentSub) {
-  let unsubscribe;
-  let listeners = nullListeners;
-  let subscriptionsAmount = 0;
-  let selfSubscribed = false;
-  function addNestedSub(listener) {
-    trySubscribe();
-    const cleanupListener = listeners.subscribe(listener);
-    let removed = false;
-    return () => {
-      if (!removed) {
-        removed = true;
-        cleanupListener();
-        tryUnsubscribe();
-      }
-    };
-  }
-  function notifyNestedSubs() {
-    listeners.notify();
-  }
-  function handleChangeWrapper() {
-    if (subscription.onStateChange) {
-      subscription.onStateChange();
-    }
-  }
-  function isSubscribed() {
-    return selfSubscribed;
-  }
-  function trySubscribe() {
-    subscriptionsAmount++;
-    if (!unsubscribe) {
-      unsubscribe = parentSub ? parentSub.addNestedSub(handleChangeWrapper) : store2.subscribe(handleChangeWrapper);
-      listeners = createListenerCollection();
-    }
-  }
-  function tryUnsubscribe() {
-    subscriptionsAmount--;
-    if (unsubscribe && subscriptionsAmount === 0) {
-      unsubscribe();
-      unsubscribe = void 0;
-      listeners.clear();
-      listeners = nullListeners;
-    }
-  }
-  function trySubscribeSelf() {
-    if (!selfSubscribed) {
-      selfSubscribed = true;
-      trySubscribe();
-    }
-  }
-  function tryUnsubscribeSelf() {
-    if (selfSubscribed) {
-      selfSubscribed = false;
-      tryUnsubscribe();
-    }
-  }
-  const subscription = {
-    addNestedSub,
-    notifyNestedSubs,
-    handleChangeWrapper,
-    isSubscribed,
-    trySubscribe: trySubscribeSelf,
-    tryUnsubscribe: tryUnsubscribeSelf,
-    getListeners: () => listeners
-  };
-  return subscription;
-}
-var canUseDOM = () => !!(typeof window !== "undefined" && typeof window.document !== "undefined" && typeof window.document.createElement !== "undefined");
-var isDOM = /* @__PURE__ */ canUseDOM();
-var isRunningInReactNative = () => typeof navigator !== "undefined" && navigator.product === "ReactNative";
-var isReactNative = /* @__PURE__ */ isRunningInReactNative();
-var getUseIsomorphicLayoutEffect = () => isDOM || isReactNative ? React6.useLayoutEffect : React6.useEffect;
-var useIsomorphicLayoutEffect2 = /* @__PURE__ */ getUseIsomorphicLayoutEffect();
-var FORWARD_REF_STATICS = {
-  $$typeof: true,
-  render: true,
-  defaultProps: true,
-  displayName: true,
-  propTypes: true
-};
-var MEMO_STATICS = {
-  $$typeof: true,
-  compare: true,
-  defaultProps: true,
-  displayName: true,
-  propTypes: true,
-  type: true
-};
-var TYPE_STATICS = {
-  [ForwardRef]: FORWARD_REF_STATICS,
-  [Memo]: MEMO_STATICS
-};
-var objectPrototype = Object.prototype;
-var ContextKey = /* @__PURE__ */ Symbol.for(`react-redux-context`);
-var gT = typeof globalThis !== "undefined" ? globalThis : (
-  /* fall back to a per-module scope (pre-8.1 behaviour) if `globalThis` is not available */
-  {}
-);
-function getContext() {
-  if (!React6.createContext)
-    return {};
-  const contextMap = gT[ContextKey] ??= /* @__PURE__ */ new Map();
-  let realContext = contextMap.get(React6.createContext);
-  if (!realContext) {
-    realContext = React6.createContext(
-      null
-    );
-    if (true) {
-      realContext.displayName = "ReactRedux";
-    }
-    contextMap.set(React6.createContext, realContext);
-  }
-  return realContext;
-}
-var ReactReduxContext = /* @__PURE__ */ getContext();
-function Provider(providerProps) {
-  const { children, context: context4, serverState, store: store2 } = providerProps;
-  const contextValue = React6.useMemo(() => {
-    const subscription = createSubscription(store2);
-    const baseContextValue = {
-      store: store2,
-      subscription,
-      getServerState: serverState ? () => serverState : void 0
-    };
-    if (false) {
-      return baseContextValue;
-    } else {
-      const { identityFunctionCheck = "once", stabilityCheck = "once" } = providerProps;
-      return /* @__PURE__ */ Object.assign(baseContextValue, {
-        stabilityCheck,
-        identityFunctionCheck
-      });
-    }
-  }, [store2, serverState]);
-  const previousState = React6.useMemo(() => store2.getState(), [store2]);
-  useIsomorphicLayoutEffect2(() => {
-    const { subscription } = contextValue;
-    subscription.onStateChange = subscription.notifyNestedSubs;
-    subscription.trySubscribe();
-    if (previousState !== store2.getState()) {
-      subscription.notifyNestedSubs();
-    }
-    return () => {
-      subscription.tryUnsubscribe();
-      subscription.onStateChange = void 0;
-    };
-  }, [contextValue, previousState]);
-  const Context2 = context4 || ReactReduxContext;
-  return /* @__PURE__ */ React6.createElement(Context2.Provider, { value: contextValue }, children);
-}
-var Provider_default = Provider;
-function createReduxContextHook(context4 = ReactReduxContext) {
-  return function useReduxContext2() {
-    const contextValue = React6.useContext(context4);
-    if (!contextValue) {
-      throw new Error(
-        "could not find react-redux context value; please ensure the component is wrapped in a <Provider>"
-      );
-    }
-    return contextValue;
-  };
-}
-var useReduxContext = /* @__PURE__ */ createReduxContextHook();
-var refEquality = (a, b) => a === b;
-function createSelectorHook(context4 = ReactReduxContext) {
-  const useReduxContext2 = context4 === ReactReduxContext ? useReduxContext : createReduxContextHook(context4);
-  const useSelector2 = (selector, equalityFnOrOptions = {}) => {
-    const { equalityFn = refEquality } = typeof equalityFnOrOptions === "function" ? { equalityFn: equalityFnOrOptions } : equalityFnOrOptions;
-    if (true) {
-      if (!selector) {
-        throw new Error(`You must pass a selector to useSelector`);
-      }
-      if (typeof selector !== "function") {
-        throw new Error(`You must pass a function as a selector to useSelector`);
-      }
-      if (typeof equalityFn !== "function") {
-        throw new Error(
-          `You must pass a function as an equality function to useSelector`
-        );
-      }
-    }
-    const reduxContext = useReduxContext2();
-    const { store: store2, subscription, getServerState } = reduxContext;
-    const firstRun = React6.useRef(true);
-    const wrappedSelector = React6.useCallback(
-      {
-        [selector.name](state) {
-          const selected = selector(state);
-          if (true) {
-            const { devModeChecks = {} } = typeof equalityFnOrOptions === "function" ? {} : equalityFnOrOptions;
-            const { identityFunctionCheck, stabilityCheck } = reduxContext;
-            const {
-              identityFunctionCheck: finalIdentityFunctionCheck,
-              stabilityCheck: finalStabilityCheck
-            } = {
-              stabilityCheck,
-              identityFunctionCheck,
-              ...devModeChecks
-            };
-            if (finalStabilityCheck === "always" || finalStabilityCheck === "once" && firstRun.current) {
-              const toCompare = selector(state);
-              if (!equalityFn(selected, toCompare)) {
-                let stack = void 0;
-                try {
-                  throw new Error();
-                } catch (e) {
-                  ;
-                  ({ stack } = e);
-                }
-                console.warn(
-                  "Selector " + (selector.name || "unknown") + " returned a different result when called with the same parameters. This can lead to unnecessary rerenders.\nSelectors that return a new reference (such as an object or an array) should be memoized: https://redux.js.org/usage/deriving-data-selectors#optimizing-selectors-with-memoization",
-                  {
-                    state,
-                    selected,
-                    selected2: toCompare,
-                    stack
-                  }
-                );
-              }
-            }
-            if (finalIdentityFunctionCheck === "always" || finalIdentityFunctionCheck === "once" && firstRun.current) {
-              if (selected === state) {
-                let stack = void 0;
-                try {
-                  throw new Error();
-                } catch (e) {
-                  ;
-                  ({ stack } = e);
-                }
-                console.warn(
-                  "Selector " + (selector.name || "unknown") + " returned the root state when called. This can lead to unnecessary rerenders.\nSelectors that return the entire state are almost certainly a mistake, as they will cause a rerender whenever *anything* in state changes.",
-                  { stack }
-                );
-              }
-            }
-            if (firstRun.current)
-              firstRun.current = false;
-          }
-          return selected;
-        }
-      }[selector.name],
-      [selector]
-    );
-    const selectedState = (0, import_with_selector.useSyncExternalStoreWithSelector)(
-      subscription.addNestedSub,
-      store2.getState,
-      getServerState || store2.getState,
-      wrappedSelector,
-      equalityFn
-    );
-    React6.useDebugValue(selectedState);
-    return selectedState;
-  };
-  Object.assign(useSelector2, {
-    withTypes: () => useSelector2
-  });
-  return useSelector2;
-}
-var useSelector = /* @__PURE__ */ createSelectorHook();
+var import_react3 = __toESM(require_react(), 1);
 
 // node_modules/reselect/dist/reselect.mjs
 var runIdentityFunctionCheck = (resultFunc, inputSelectorsResults, outputSelectorResult) => {
@@ -30522,7 +29596,7 @@ var createStructuredSelector = Object.assign(
   { withTypes: () => createStructuredSelector }
 );
 
-// src/frontend/selectors.ts
+// src/frontend/data/selectors.ts
 var getUsers = (state) => state.users;
 var getCurrentUser = (state) => state.currentUser;
 var getRelationships = (state) => state.relationships;
@@ -30583,10 +29657,10 @@ var selectBlockedUsers = createSelector(
 );
 
 // src/frontend/DBContext.tsx
-var import_jsx_runtime10 = __toESM(require_jsx_runtime(), 1);
-var DBContext = (0, import_react8.createContext)(void 0);
+var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
+var DBContext = (0, import_react3.createContext)(void 0);
 var useDB = () => {
-  const context4 = (0, import_react8.useContext)(DBContext);
+  const context4 = (0, import_react3.useContext)(DBContext);
   if (!context4) {
     throw new Error("useDB must be used within a DBProvider");
   }
@@ -30603,7 +29677,7 @@ var DBProvider = ({ children }) => {
   const subjects = useSelector(selectSubjects);
   const friends = useSelector(selectFriends);
   const blockedUsers = useSelector(selectBlockedUsers);
-  const contextValue = (0, import_react8.useMemo)(() => ({
+  const contextValue = (0, import_react3.useMemo)(() => ({
     users,
     currentUser,
     relationships,
@@ -30626,162 +29700,49 @@ var DBProvider = ({ children }) => {
     friends,
     blockedUsers
   ]);
-  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(DBContext.Provider, { value: contextValue, children });
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(DBContext.Provider, { value: contextValue, children });
 };
 
-// src/frontend/style.ts
-var BaseColor = "#4A154B";
-
-// src/frontend/HorizontalNav.tsx
-var import_jsx_runtime11 = __toESM(require_jsx_runtime(), 1);
-function HorizontalNav({
-  activeTab,
-  setActiveTab,
-  onMyProfileClick
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-    "div",
-    {
-      style: {
-        backgroundColor: BaseColor,
-        padding: "10px 20px",
-        borderBottom: "1px solid #611f69"
-      },
-      children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
-        "div",
-        {
-          style: {
-            display: "flex",
-            gap: "15px",
-            overflowX: "auto"
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-              "button",
-              {
-                style: {
-                  background: activeTab === "profile" ? "#611f69" : "transparent",
-                  border: "none",
-                  color: "white",
-                  padding: "8px 16px",
-                  borderRadius: "20px",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  fontSize: "14px",
-                  transition: "background-color 0.2s ease"
-                },
-                onClick: () => {
-                  setActiveTab("profile");
-                  if (onMyProfileClick) {
-                    onMyProfileClick();
-                  }
-                },
-                onMouseEnter: (e) => {
-                  if (activeTab !== "profile") {
-                    e.target.style.backgroundColor = "#611f69";
-                  }
-                },
-                onMouseLeave: (e) => {
-                  if (activeTab !== "profile") {
-                    e.target.style.backgroundColor = "transparent";
-                  }
-                },
-                children: "\u{1F464} My Profile"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-              "button",
-              {
-                style: {
-                  background: activeTab === "search" ? "#611f69" : "transparent",
-                  border: "none",
-                  color: "white",
-                  padding: "8px 16px",
-                  borderRadius: "20px",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  fontSize: "14px",
-                  transition: "background-color 0.2s ease"
-                },
-                onClick: () => {
-                  console.log("Search tab clicked directly");
-                  setActiveTab("search");
-                },
-                onMouseEnter: (e) => {
-                  if (activeTab !== "search") {
-                    e.target.style.backgroundColor = "#611f69";
-                  }
-                },
-                onMouseLeave: (e) => {
-                  if (activeTab !== "search") {
-                    e.target.style.backgroundColor = "transparent";
-                  }
-                },
-                children: "\u{1F50D} Search"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-              "button",
-              {
-                style: {
-                  background: activeTab === "notifications" ? "#611f69" : "transparent",
-                  border: "none",
-                  color: "white",
-                  padding: "8px 16px",
-                  borderRadius: "20px",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  fontSize: "14px",
-                  transition: "background-color 0.2s ease"
-                },
-                onClick: () => setActiveTab("notifications"),
-                onMouseEnter: (e) => {
-                  if (activeTab !== "notifications") {
-                    e.target.style.backgroundColor = "#611f69";
-                  }
-                },
-                onMouseLeave: (e) => {
-                  if (activeTab !== "notifications") {
-                    e.target.style.backgroundColor = "transparent";
-                  }
-                },
-                children: "\u{1F514} Notifications"
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
-              "button",
-              {
-                style: {
-                  background: activeTab === "settings" ? "#611f69" : "transparent",
-                  border: "none",
-                  color: "white",
-                  padding: "8px 16px",
-                  borderRadius: "20px",
-                  cursor: "pointer",
-                  whiteSpace: "nowrap",
-                  fontSize: "14px",
-                  transition: "background-color 0.2s ease"
-                },
-                onClick: () => setActiveTab("settings"),
-                onMouseEnter: (e) => {
-                  if (activeTab !== "settings") {
-                    e.target.style.backgroundColor = "#611f69";
-                  }
-                },
-                onMouseLeave: (e) => {
-                  if (activeTab !== "settings") {
-                    e.target.style.backgroundColor = "transparent";
-                  }
-                },
-                children: "\u2699\uFE0F Settings"
-              }
-            )
-          ]
-        }
-      )
+// src/frontend/hooks/useAuth.ts
+var import_react4 = __toESM(require_react(), 1);
+var useAuth = () => {
+  const [auth, setAuth] = (0, import_react4.useState)({
+    isAuthenticated: false,
+    user: null,
+    token: null
+  });
+  (0, import_react4.useEffect)(() => {
+    const storedAuth = localStorage.getItem("indra-auth");
+    if (storedAuth) {
+      const authData = JSON.parse(storedAuth);
+      setAuth(authData);
     }
-  );
-}
+  }, []);
+  const login = (userData, token, refreshToken, idToken) => {
+    const newAuth = {
+      isAuthenticated: true,
+      user: userData,
+      token,
+      refreshToken,
+      idToken
+    };
+    setAuth(newAuth);
+    localStorage.setItem("indra-auth", JSON.stringify(newAuth));
+  };
+  const logout = () => {
+    setAuth({ isAuthenticated: false, user: null, token: null });
+    localStorage.removeItem("indra-auth");
+  };
+  return {
+    auth,
+    login,
+    logout,
+    setAuth
+  };
+};
+
+// src/frontend/IndraApp.tsx
+var import_react77 = __toESM(require_react(), 1);
 
 // node_modules/@babel/runtime/helpers/esm/extends.js
 function _extends4() {
@@ -30810,7 +29771,7 @@ function _objectWithoutPropertiesLoose2(r, e) {
 }
 
 // node_modules/uncontrollable/lib/esm/hook.js
-var import_react9 = __toESM(require_react());
+var import_react5 = __toESM(require_react());
 
 // node_modules/uncontrollable/lib/esm/utils.js
 var import_invariant = __toESM(require_browser());
@@ -30836,15 +29797,15 @@ function _toPrimitive(input, hint) {
   return (hint === "string" ? String : Number)(input);
 }
 function useUncontrolledProp(propValue, defaultValue, handler) {
-  var wasPropRef = (0, import_react9.useRef)(propValue !== void 0);
-  var _useState = (0, import_react9.useState)(defaultValue), stateValue = _useState[0], setState = _useState[1];
+  var wasPropRef = (0, import_react5.useRef)(propValue !== void 0);
+  var _useState = (0, import_react5.useState)(defaultValue), stateValue = _useState[0], setState = _useState[1];
   var isProp2 = propValue !== void 0;
   var wasProp = wasPropRef.current;
   wasPropRef.current = isProp2;
   if (!isProp2 && wasProp && stateValue !== defaultValue) {
     setState(defaultValue);
   }
-  return [isProp2 ? propValue : stateValue, (0, import_react9.useCallback)(function(value) {
+  return [isProp2 ? propValue : stateValue, (0, import_react5.useCallback)(function(value) {
     for (var _len = arguments.length, args = new Array(_len > 1 ? _len - 1 : 0), _key = 1; _key < _len; _key++) {
       args[_key - 1] = arguments[_key];
     }
@@ -30876,7 +29837,7 @@ function _inheritsLoose(t, o) {
 }
 
 // node_modules/uncontrollable/lib/esm/uncontrollable.js
-var import_react10 = __toESM(require_react());
+var import_react6 = __toESM(require_react());
 
 // node_modules/react-lifecycles-compat/react-lifecycles-compat.es.js
 function componentWillMount() {
@@ -30916,12 +29877,12 @@ componentWillUpdate.__suppressDeprecationWarning = true;
 var import_invariant2 = __toESM(require_browser());
 
 // node_modules/react-bootstrap/esm/ThemeProvider.js
-var React9 = __toESM(require_react());
-var import_react11 = __toESM(require_react());
-var import_jsx_runtime12 = __toESM(require_jsx_runtime());
+var React8 = __toESM(require_react());
+var import_react7 = __toESM(require_react());
+var import_jsx_runtime3 = __toESM(require_jsx_runtime());
 var DEFAULT_BREAKPOINTS = ["xxl", "xl", "lg", "md", "sm", "xs"];
 var DEFAULT_MIN_BREAKPOINT = "xs";
-var ThemeContext = /* @__PURE__ */ React9.createContext({
+var ThemeContext = /* @__PURE__ */ React8.createContext({
   prefixes: {},
   breakpoints: DEFAULT_BREAKPOINTS,
   minBreakpoint: DEFAULT_MIN_BREAKPOINT
@@ -30933,25 +29894,25 @@ var {
 function useBootstrapPrefix(prefix, defaultPrefix) {
   const {
     prefixes
-  } = (0, import_react11.useContext)(ThemeContext);
+  } = (0, import_react7.useContext)(ThemeContext);
   return prefix || prefixes[defaultPrefix] || defaultPrefix;
 }
 function useBootstrapBreakpoints() {
   const {
     breakpoints
-  } = (0, import_react11.useContext)(ThemeContext);
+  } = (0, import_react7.useContext)(ThemeContext);
   return breakpoints;
 }
 function useBootstrapMinBreakpoint() {
   const {
     minBreakpoint
-  } = (0, import_react11.useContext)(ThemeContext);
+  } = (0, import_react7.useContext)(ThemeContext);
   return minBreakpoint;
 }
 function useIsRTL() {
   const {
     dir
-  } = (0, import_react11.useContext)(ThemeContext);
+  } = (0, import_react7.useContext)(ThemeContext);
   return dir === "rtl";
 }
 
@@ -31015,7 +29976,7 @@ var css_default = style;
 
 // node_modules/react-transition-group/esm/Transition.js
 var import_prop_types2 = __toESM(require_prop_types());
-var import_react13 = __toESM(require_react());
+var import_react9 = __toESM(require_react());
 var import_react_dom = __toESM(require_react_dom());
 
 // node_modules/react-transition-group/esm/config.js
@@ -31044,8 +30005,8 @@ var classNamesShape = true ? import_prop_types.default.oneOfType([import_prop_ty
 })]) : null;
 
 // node_modules/react-transition-group/esm/TransitionGroupContext.js
-var import_react12 = __toESM(require_react());
-var TransitionGroupContext_default = import_react12.default.createContext(null);
+var import_react8 = __toESM(require_react());
+var TransitionGroupContext_default = import_react8.default.createContext(null);
 
 // node_modules/react-transition-group/esm/utils/reflow.js
 var forceReflow = function forceReflow2(node) {
@@ -31261,13 +30222,13 @@ var Transition = /* @__PURE__ */ function(_React$Component) {
     var _this$props = this.props, children = _this$props.children, _in = _this$props.in, _mountOnEnter = _this$props.mountOnEnter, _unmountOnExit = _this$props.unmountOnExit, _appear = _this$props.appear, _enter = _this$props.enter, _exit = _this$props.exit, _timeout = _this$props.timeout, _addEndListener = _this$props.addEndListener, _onEnter = _this$props.onEnter, _onEntering = _this$props.onEntering, _onEntered = _this$props.onEntered, _onExit = _this$props.onExit, _onExiting = _this$props.onExiting, _onExited = _this$props.onExited, _nodeRef = _this$props.nodeRef, childProps = _objectWithoutPropertiesLoose2(_this$props, ["children", "in", "mountOnEnter", "unmountOnExit", "appear", "enter", "exit", "timeout", "addEndListener", "onEnter", "onEntering", "onEntered", "onExit", "onExiting", "onExited", "nodeRef"]);
     return (
       // allows for nested Transitions
-      /* @__PURE__ */ import_react13.default.createElement(TransitionGroupContext_default.Provider, {
+      /* @__PURE__ */ import_react9.default.createElement(TransitionGroupContext_default.Provider, {
         value: null
-      }, typeof children === "function" ? children(status, childProps) : import_react13.default.cloneElement(import_react13.default.Children.only(children), childProps))
+      }, typeof children === "function" ? children(status, childProps) : import_react9.default.cloneElement(import_react9.default.Children.only(children), childProps))
     );
   };
   return Transition2;
-}(import_react13.default.Component);
+}(import_react9.default.Component);
 Transition.contextType = TransitionGroupContext_default;
 Transition.propTypes = true ? {
   /**
@@ -31464,12 +30425,12 @@ Transition.EXITING = EXITING;
 var Transition_default = Transition;
 
 // node_modules/@restart/ui/esm/utils.js
-var React12 = __toESM(require_react());
+var React11 = __toESM(require_react());
 function isEscKey(e) {
   return e.code === "Escape" || e.keyCode === 27;
 }
 function getReactVersion() {
-  const parts = React12.version.split(".");
+  const parts = React11.version.split(".");
   return {
     major: +parts[0],
     minor: +parts[1],
@@ -31619,10 +30580,10 @@ function triggerBrowserReflow(node) {
 }
 
 // node_modules/react-bootstrap/esm/TransitionWrapper.js
-var import_react15 = __toESM(require_react());
+var import_react11 = __toESM(require_react());
 
 // node_modules/@restart/hooks/esm/useMergedRefs.js
-var import_react14 = __toESM(require_react());
+var import_react10 = __toESM(require_react());
 var toFnRef = (ref) => !ref || typeof ref === "function" ? ref : (value) => {
   ref.current = value;
 };
@@ -31637,7 +30598,7 @@ function mergeRefs(refA, refB) {
   };
 }
 function useMergedRefs(refA, refB) {
-  return (0, import_react14.useMemo)(() => mergeRefs(refA, refB), [refA, refB]);
+  return (0, import_react10.useMemo)(() => mergeRefs(refA, refB), [refA, refB]);
 }
 var useMergedRefs_default = useMergedRefs;
 
@@ -31651,8 +30612,8 @@ function safeFindDOMNode(componentOrElement) {
 }
 
 // node_modules/react-bootstrap/esm/TransitionWrapper.js
-var import_jsx_runtime13 = __toESM(require_jsx_runtime());
-var TransitionWrapper = /* @__PURE__ */ import_react15.default.forwardRef(({
+var import_jsx_runtime4 = __toESM(require_jsx_runtime());
+var TransitionWrapper = /* @__PURE__ */ import_react11.default.forwardRef(({
   onEnter,
   onEntering,
   onEntered,
@@ -31664,7 +30625,7 @@ var TransitionWrapper = /* @__PURE__ */ import_react15.default.forwardRef(({
   childRef,
   ...props
 }, ref) => {
-  const nodeRef = (0, import_react15.useRef)(null);
+  const nodeRef = (0, import_react11.useRef)(null);
   const mergedRef = useMergedRefs_default(nodeRef, childRef);
   const attachRef = (r) => {
     mergedRef(safeFindDOMNode(r));
@@ -31674,14 +30635,14 @@ var TransitionWrapper = /* @__PURE__ */ import_react15.default.forwardRef(({
       callback(nodeRef.current, param);
     }
   };
-  const handleEnter = (0, import_react15.useCallback)(normalize(onEnter), [onEnter]);
-  const handleEntering = (0, import_react15.useCallback)(normalize(onEntering), [onEntering]);
-  const handleEntered = (0, import_react15.useCallback)(normalize(onEntered), [onEntered]);
-  const handleExit = (0, import_react15.useCallback)(normalize(onExit), [onExit]);
-  const handleExiting = (0, import_react15.useCallback)(normalize(onExiting), [onExiting]);
-  const handleExited = (0, import_react15.useCallback)(normalize(onExited), [onExited]);
-  const handleAddEndListener = (0, import_react15.useCallback)(normalize(addEndListener), [addEndListener]);
-  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Transition_default, {
+  const handleEnter = (0, import_react11.useCallback)(normalize(onEnter), [onEnter]);
+  const handleEntering = (0, import_react11.useCallback)(normalize(onEntering), [onEntering]);
+  const handleEntered = (0, import_react11.useCallback)(normalize(onEntered), [onEntered]);
+  const handleExit = (0, import_react11.useCallback)(normalize(onExit), [onExit]);
+  const handleExiting = (0, import_react11.useCallback)(normalize(onExiting), [onExiting]);
+  const handleExited = (0, import_react11.useCallback)(normalize(onExited), [onExited]);
+  const handleAddEndListener = (0, import_react11.useCallback)(normalize(addEndListener), [addEndListener]);
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Transition_default, {
     ref,
     ...props,
     onEnter: handleEnter,
@@ -31698,7 +30659,7 @@ var TransitionWrapper = /* @__PURE__ */ import_react15.default.forwardRef(({
         ...innerProps,
         ref: attachRef
       })
-    ) : /* @__PURE__ */ import_react15.default.cloneElement(children, {
+    ) : /* @__PURE__ */ import_react11.default.cloneElement(children, {
       ref: attachRef
     })
   });
@@ -31707,13 +30668,13 @@ TransitionWrapper.displayName = "TransitionWrapper";
 var TransitionWrapper_default = TransitionWrapper;
 
 // node_modules/@restart/hooks/esm/useEventCallback.js
-var import_react17 = __toESM(require_react());
+var import_react13 = __toESM(require_react());
 
 // node_modules/@restart/hooks/esm/useCommittedRef.js
-var import_react16 = __toESM(require_react());
+var import_react12 = __toESM(require_react());
 function useCommittedRef(value) {
-  const ref = (0, import_react16.useRef)(value);
-  (0, import_react16.useEffect)(() => {
+  const ref = (0, import_react12.useRef)(value);
+  (0, import_react12.useEffect)(() => {
     ref.current = value;
   }, [value]);
   return ref;
@@ -31723,18 +30684,18 @@ var useCommittedRef_default = useCommittedRef;
 // node_modules/@restart/hooks/esm/useEventCallback.js
 function useEventCallback(fn) {
   const ref = useCommittedRef_default(fn);
-  return (0, import_react17.useCallback)(function(...args) {
+  return (0, import_react13.useCallback)(function(...args) {
     return ref.current && ref.current(...args);
   }, [ref]);
 }
 
 // node_modules/react-bootstrap/esm/divWithClassName.js
-var React14 = __toESM(require_react());
+var React13 = __toESM(require_react());
 var import_classnames = __toESM(require_classnames());
-var import_jsx_runtime14 = __toESM(require_jsx_runtime());
+var import_jsx_runtime5 = __toESM(require_jsx_runtime());
 var divWithClassName_default = (className) => (
   // eslint-disable-next-line react/display-name
-  /* @__PURE__ */ React14.forwardRef((p, ref) => /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", {
+  /* @__PURE__ */ React13.forwardRef((p, ref) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", {
     ...p,
     ref,
     className: (0, import_classnames.default)(p.className, className)
@@ -31742,16 +30703,16 @@ var divWithClassName_default = (className) => (
 );
 
 // node_modules/@restart/ui/esm/Anchor.js
-var React16 = __toESM(require_react());
+var React15 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useCallbackRef.js
-var import_react18 = __toESM(require_react());
+var import_react14 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useCommittedRef.js
-var import_react19 = __toESM(require_react());
+var import_react15 = __toESM(require_react());
 function useCommittedRef2(value) {
-  const ref = (0, import_react19.useRef)(value);
-  (0, import_react19.useEffect)(() => {
+  const ref = (0, import_react15.useRef)(value);
+  (0, import_react15.useEffect)(() => {
     ref.current = value;
   }, [value]);
   return ref;
@@ -31759,35 +30720,35 @@ function useCommittedRef2(value) {
 var useCommittedRef_default2 = useCommittedRef2;
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useEventCallback.js
-var import_react20 = __toESM(require_react());
+var import_react16 = __toESM(require_react());
 function useEventCallback2(fn) {
   const ref = useCommittedRef_default2(fn);
-  return (0, import_react20.useCallback)(function(...args) {
+  return (0, import_react16.useCallback)(function(...args) {
     return ref.current && ref.current(...args);
   }, [ref]);
 }
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useEventListener.js
-var import_react21 = __toESM(require_react());
+var import_react17 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useGlobalListener.js
-var import_react22 = __toESM(require_react());
+var import_react18 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useInterval.js
-var import_react23 = __toESM(require_react());
+var import_react19 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useRafInterval.js
-var import_react24 = __toESM(require_react());
+var import_react20 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useMergeState.js
-var import_react25 = __toESM(require_react());
+var import_react21 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useMounted.js
-var import_react26 = __toESM(require_react());
+var import_react22 = __toESM(require_react());
 function useMounted() {
-  const mounted = (0, import_react26.useRef)(true);
-  const isMounted = (0, import_react26.useRef)(() => mounted.current);
-  (0, import_react26.useEffect)(() => {
+  const mounted = (0, import_react22.useRef)(true);
+  const isMounted = (0, import_react22.useRef)(() => mounted.current);
+  (0, import_react22.useEffect)(() => {
     mounted.current = true;
     return () => {
       mounted.current = false;
@@ -31797,32 +30758,32 @@ function useMounted() {
 }
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/usePrevious.js
-var import_react27 = __toESM(require_react());
+var import_react23 = __toESM(require_react());
 function usePrevious(value) {
-  const ref = (0, import_react27.useRef)(null);
-  (0, import_react27.useEffect)(() => {
+  const ref = (0, import_react23.useRef)(null);
+  (0, import_react23.useEffect)(() => {
     ref.current = value;
   });
   return ref.current;
 }
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useImage.js
-var import_react28 = __toESM(require_react());
+var import_react24 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useResizeObserver.js
-var import_react30 = __toESM(require_react());
+var import_react26 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useIsomorphicEffect.js
-var import_react29 = __toESM(require_react());
+var import_react25 = __toESM(require_react());
 var isReactNative2 = typeof global !== "undefined" && // @ts-ignore
 global.navigator && // @ts-ignore
 global.navigator.product === "ReactNative";
 var isDOM2 = typeof document !== "undefined";
-var useIsomorphicEffect_default = isDOM2 || isReactNative2 ? import_react29.useLayoutEffect : import_react29.useEffect;
+var useIsomorphicEffect_default = isDOM2 || isReactNative2 ? import_react25.useLayoutEffect : import_react25.useEffect;
 
 // node_modules/@restart/ui/esm/Button.js
-var React15 = __toESM(require_react());
-var import_jsx_runtime15 = __toESM(require_jsx_runtime());
+var React14 = __toESM(require_react());
+var import_jsx_runtime6 = __toESM(require_jsx_runtime());
 var _excluded4 = ["as", "disabled"];
 function _objectWithoutPropertiesLoose3(r, e) {
   if (null == r)
@@ -31902,7 +30863,7 @@ function useButtonProps({
     onKeyDown: handleKeyDown
   }, meta];
 }
-var Button = /* @__PURE__ */ React15.forwardRef((_ref, ref) => {
+var Button = /* @__PURE__ */ React14.forwardRef((_ref, ref) => {
   let {
     as: asProp,
     disabled
@@ -31913,7 +30874,7 @@ var Button = /* @__PURE__ */ React15.forwardRef((_ref, ref) => {
     tagName: asProp,
     disabled
   }, props));
-  return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Component2, Object.assign({}, props, buttonProps, {
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Component2, Object.assign({}, props, buttonProps, {
     ref
   }));
 });
@@ -31921,7 +30882,7 @@ Button.displayName = "Button";
 var Button_default = Button;
 
 // node_modules/@restart/ui/esm/Anchor.js
-var import_jsx_runtime16 = __toESM(require_jsx_runtime());
+var import_jsx_runtime7 = __toESM(require_jsx_runtime());
 var _excluded5 = ["onKeyDown"];
 function _objectWithoutPropertiesLoose4(r, e) {
   if (null == r)
@@ -31938,7 +30899,7 @@ function _objectWithoutPropertiesLoose4(r, e) {
 function isTrivialHref2(href) {
   return !href || href.trim() === "#";
 }
-var Anchor = /* @__PURE__ */ React16.forwardRef((_ref, ref) => {
+var Anchor = /* @__PURE__ */ React15.forwardRef((_ref, ref) => {
   let {
     onKeyDown
   } = _ref, props = _objectWithoutPropertiesLoose4(_ref, _excluded5);
@@ -31950,13 +30911,13 @@ var Anchor = /* @__PURE__ */ React16.forwardRef((_ref, ref) => {
     onKeyDown == null ? void 0 : onKeyDown(e);
   });
   if (isTrivialHref2(props.href) || props.role === "button") {
-    return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", Object.assign({
+    return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", Object.assign({
       ref
     }, props, buttonProps, {
       onKeyDown: handleKeyDown
     }));
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", Object.assign({
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("a", Object.assign({
     ref
   }, props, {
     onKeyDown
@@ -31967,14 +30928,14 @@ var Anchor_default = Anchor;
 
 // node_modules/react-bootstrap/esm/Fade.js
 var import_classnames2 = __toESM(require_classnames());
-var React17 = __toESM(require_react());
-var import_react31 = __toESM(require_react());
-var import_jsx_runtime17 = __toESM(require_jsx_runtime());
+var React16 = __toESM(require_react());
+var import_react27 = __toESM(require_react());
+var import_jsx_runtime8 = __toESM(require_jsx_runtime());
 var fadeStyles = {
   [ENTERING]: "show",
   [ENTERED]: "show"
 };
-var Fade = /* @__PURE__ */ React17.forwardRef(({
+var Fade = /* @__PURE__ */ React16.forwardRef(({
   className,
   children,
   transitionClasses = {},
@@ -31989,17 +30950,17 @@ var Fade = /* @__PURE__ */ React17.forwardRef(({
     appear: false,
     ...rest
   };
-  const handleEnter = (0, import_react31.useCallback)((node, isAppearing) => {
+  const handleEnter = (0, import_react27.useCallback)((node, isAppearing) => {
     triggerBrowserReflow(node);
     onEnter == null || onEnter(node, isAppearing);
   }, [onEnter]);
-  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(TransitionWrapper_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(TransitionWrapper_default, {
     ref,
     addEndListener: transitionEndListener,
     ...props,
     onEnter: handleEnter,
     childRef: getChildRef(children),
-    children: (status, innerProps) => /* @__PURE__ */ React17.cloneElement(children, {
+    children: (status, innerProps) => /* @__PURE__ */ React16.cloneElement(children, {
       ...innerProps,
       className: (0, import_classnames2.default)("fade", className, children.props.className, fadeStyles[status], transitionClasses[status])
     })
@@ -32010,9 +30971,9 @@ var Fade_default = Fade;
 
 // node_modules/react-bootstrap/esm/CloseButton.js
 var import_prop_types3 = __toESM(require_prop_types());
-var React18 = __toESM(require_react());
+var React17 = __toESM(require_react());
 var import_classnames3 = __toESM(require_classnames());
-var import_jsx_runtime18 = __toESM(require_jsx_runtime());
+var import_jsx_runtime9 = __toESM(require_jsx_runtime());
 var propTypes = {
   /** An accessible label indicating the relevant information about the Close Button. */
   "aria-label": import_prop_types3.default.string,
@@ -32025,12 +30986,12 @@ var propTypes = {
    */
   variant: import_prop_types3.default.oneOf(["white"])
 };
-var CloseButton = /* @__PURE__ */ React18.forwardRef(({
+var CloseButton = /* @__PURE__ */ React17.forwardRef(({
   className,
   variant,
   "aria-label": ariaLabel = "Close",
   ...props
-}, ref) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", {
+}, ref) => /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("button", {
   ref,
   type: "button",
   className: (0, import_classnames3.default)("btn-close", variant && `btn-close-${variant}`, className),
@@ -32041,10 +31002,33 @@ CloseButton.displayName = "CloseButton";
 CloseButton.propTypes = propTypes;
 var CloseButton_default = CloseButton;
 
-// node_modules/react-bootstrap/esm/Button.js
+// node_modules/react-bootstrap/esm/Badge.js
 var import_classnames4 = __toESM(require_classnames());
+var React18 = __toESM(require_react());
+var import_jsx_runtime10 = __toESM(require_jsx_runtime());
+var Badge = /* @__PURE__ */ React18.forwardRef(({
+  bsPrefix,
+  bg = "primary",
+  pill = false,
+  text,
+  className,
+  as: Component2 = "span",
+  ...props
+}, ref) => {
+  const prefix = useBootstrapPrefix(bsPrefix, "badge");
+  return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Component2, {
+    ref,
+    ...props,
+    className: (0, import_classnames4.default)(className, prefix, pill && `rounded-pill`, text && `text-${text}`, bg && `bg-${bg}`)
+  });
+});
+Badge.displayName = "Badge";
+var Badge_default = Badge;
+
+// node_modules/react-bootstrap/esm/Button.js
+var import_classnames5 = __toESM(require_classnames());
 var React19 = __toESM(require_react());
-var import_jsx_runtime19 = __toESM(require_jsx_runtime());
+var import_jsx_runtime11 = __toESM(require_jsx_runtime());
 var Button2 = /* @__PURE__ */ React19.forwardRef(({
   as,
   bsPrefix,
@@ -32064,25 +31048,25 @@ var Button2 = /* @__PURE__ */ React19.forwardRef(({
     ...props
   });
   const Component2 = tagName;
-  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Component2, {
     ...buttonProps,
     ...props,
     ref,
     disabled,
-    className: (0, import_classnames4.default)(className, prefix, active && "active", variant && `${prefix}-${variant}`, size2 && `${prefix}-${size2}`, props.href && disabled && "disabled")
+    className: (0, import_classnames5.default)(className, prefix, active && "active", variant && `${prefix}-${variant}`, size2 && `${prefix}-${size2}`, props.href && disabled && "disabled")
   });
 });
 Button2.displayName = "Button";
 var Button_default2 = Button2;
 
 // node_modules/react-bootstrap/esm/Card.js
-var import_classnames14 = __toESM(require_classnames());
+var import_classnames15 = __toESM(require_classnames());
 var React30 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/CardBody.js
 var React20 = __toESM(require_react());
-var import_classnames5 = __toESM(require_classnames());
-var import_jsx_runtime20 = __toESM(require_jsx_runtime());
+var import_classnames6 = __toESM(require_classnames());
+var import_jsx_runtime12 = __toESM(require_jsx_runtime());
 var CardBody = /* @__PURE__ */ React20.forwardRef(({
   className,
   bsPrefix,
@@ -32090,9 +31074,9 @@ var CardBody = /* @__PURE__ */ React20.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-body");
-  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Component2, {
     ref,
-    className: (0, import_classnames5.default)(className, bsPrefix),
+    className: (0, import_classnames6.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32101,8 +31085,8 @@ var CardBody_default = CardBody;
 
 // node_modules/react-bootstrap/esm/CardFooter.js
 var React21 = __toESM(require_react());
-var import_classnames6 = __toESM(require_classnames());
-var import_jsx_runtime21 = __toESM(require_jsx_runtime());
+var import_classnames7 = __toESM(require_classnames());
+var import_jsx_runtime13 = __toESM(require_jsx_runtime());
 var CardFooter = /* @__PURE__ */ React21.forwardRef(({
   className,
   bsPrefix,
@@ -32110,9 +31094,9 @@ var CardFooter = /* @__PURE__ */ React21.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-footer");
-  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Component2, {
     ref,
-    className: (0, import_classnames6.default)(className, bsPrefix),
+    className: (0, import_classnames7.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32120,9 +31104,9 @@ CardFooter.displayName = "CardFooter";
 var CardFooter_default = CardFooter;
 
 // node_modules/react-bootstrap/esm/CardHeader.js
-var import_classnames7 = __toESM(require_classnames());
+var import_classnames8 = __toESM(require_classnames());
 var React23 = __toESM(require_react());
-var import_react32 = __toESM(require_react());
+var import_react28 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/CardHeaderContext.js
 var React22 = __toESM(require_react());
@@ -32131,7 +31115,7 @@ context.displayName = "CardHeaderContext";
 var CardHeaderContext_default = context;
 
 // node_modules/react-bootstrap/esm/CardHeader.js
-var import_jsx_runtime22 = __toESM(require_jsx_runtime());
+var import_jsx_runtime14 = __toESM(require_jsx_runtime());
 var CardHeader = /* @__PURE__ */ React23.forwardRef(({
   bsPrefix,
   className,
@@ -32140,15 +31124,15 @@ var CardHeader = /* @__PURE__ */ React23.forwardRef(({
   ...props
 }, ref) => {
   const prefix = useBootstrapPrefix(bsPrefix, "card-header");
-  const contextValue = (0, import_react32.useMemo)(() => ({
+  const contextValue = (0, import_react28.useMemo)(() => ({
     cardHeaderBsPrefix: prefix
   }), [prefix]);
-  return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(CardHeaderContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(CardHeaderContext_default.Provider, {
     value: contextValue,
-    children: /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Component2, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Component2, {
       ref,
       ...props,
-      className: (0, import_classnames7.default)(className, prefix)
+      className: (0, import_classnames8.default)(className, prefix)
     })
   });
 });
@@ -32156,9 +31140,9 @@ CardHeader.displayName = "CardHeader";
 var CardHeader_default = CardHeader;
 
 // node_modules/react-bootstrap/esm/CardImg.js
-var import_classnames8 = __toESM(require_classnames());
+var import_classnames9 = __toESM(require_classnames());
 var React24 = __toESM(require_react());
-var import_jsx_runtime23 = __toESM(require_jsx_runtime());
+var import_jsx_runtime15 = __toESM(require_jsx_runtime());
 var CardImg = /* @__PURE__ */ React24.forwardRef(
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   ({
@@ -32169,9 +31153,9 @@ var CardImg = /* @__PURE__ */ React24.forwardRef(
     ...props
   }, ref) => {
     const prefix = useBootstrapPrefix(bsPrefix, "card-img");
-    return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Component2, {
+    return /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Component2, {
       ref,
-      className: (0, import_classnames8.default)(variant ? `${prefix}-${variant}` : prefix, className),
+      className: (0, import_classnames9.default)(variant ? `${prefix}-${variant}` : prefix, className),
       ...props
     });
   }
@@ -32181,8 +31165,8 @@ var CardImg_default = CardImg;
 
 // node_modules/react-bootstrap/esm/CardImgOverlay.js
 var React25 = __toESM(require_react());
-var import_classnames9 = __toESM(require_classnames());
-var import_jsx_runtime24 = __toESM(require_jsx_runtime());
+var import_classnames10 = __toESM(require_classnames());
+var import_jsx_runtime16 = __toESM(require_jsx_runtime());
 var CardImgOverlay = /* @__PURE__ */ React25.forwardRef(({
   className,
   bsPrefix,
@@ -32190,9 +31174,9 @@ var CardImgOverlay = /* @__PURE__ */ React25.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-img-overlay");
-  return /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(Component2, {
     ref,
-    className: (0, import_classnames9.default)(className, bsPrefix),
+    className: (0, import_classnames10.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32201,8 +31185,8 @@ var CardImgOverlay_default = CardImgOverlay;
 
 // node_modules/react-bootstrap/esm/CardLink.js
 var React26 = __toESM(require_react());
-var import_classnames10 = __toESM(require_classnames());
-var import_jsx_runtime25 = __toESM(require_jsx_runtime());
+var import_classnames11 = __toESM(require_classnames());
+var import_jsx_runtime17 = __toESM(require_jsx_runtime());
 var CardLink = /* @__PURE__ */ React26.forwardRef(({
   className,
   bsPrefix,
@@ -32210,9 +31194,9 @@ var CardLink = /* @__PURE__ */ React26.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-link");
-  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Component2, {
     ref,
-    className: (0, import_classnames10.default)(className, bsPrefix),
+    className: (0, import_classnames11.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32221,8 +31205,8 @@ var CardLink_default = CardLink;
 
 // node_modules/react-bootstrap/esm/CardSubtitle.js
 var React27 = __toESM(require_react());
-var import_classnames11 = __toESM(require_classnames());
-var import_jsx_runtime26 = __toESM(require_jsx_runtime());
+var import_classnames12 = __toESM(require_classnames());
+var import_jsx_runtime18 = __toESM(require_jsx_runtime());
 var DivStyledAsH6 = divWithClassName_default("h6");
 var CardSubtitle = /* @__PURE__ */ React27.forwardRef(({
   className,
@@ -32231,9 +31215,9 @@ var CardSubtitle = /* @__PURE__ */ React27.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-subtitle");
-  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Component2, {
     ref,
-    className: (0, import_classnames11.default)(className, bsPrefix),
+    className: (0, import_classnames12.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32242,8 +31226,8 @@ var CardSubtitle_default = CardSubtitle;
 
 // node_modules/react-bootstrap/esm/CardText.js
 var React28 = __toESM(require_react());
-var import_classnames12 = __toESM(require_classnames());
-var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+var import_classnames13 = __toESM(require_classnames());
+var import_jsx_runtime19 = __toESM(require_jsx_runtime());
 var CardText = /* @__PURE__ */ React28.forwardRef(({
   className,
   bsPrefix,
@@ -32251,9 +31235,9 @@ var CardText = /* @__PURE__ */ React28.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-text");
-  return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Component2, {
     ref,
-    className: (0, import_classnames12.default)(className, bsPrefix),
+    className: (0, import_classnames13.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32262,8 +31246,8 @@ var CardText_default = CardText;
 
 // node_modules/react-bootstrap/esm/CardTitle.js
 var React29 = __toESM(require_react());
-var import_classnames13 = __toESM(require_classnames());
-var import_jsx_runtime28 = __toESM(require_jsx_runtime());
+var import_classnames14 = __toESM(require_classnames());
+var import_jsx_runtime20 = __toESM(require_jsx_runtime());
 var DivStyledAsH5 = divWithClassName_default("h5");
 var CardTitle = /* @__PURE__ */ React29.forwardRef(({
   className,
@@ -32272,9 +31256,9 @@ var CardTitle = /* @__PURE__ */ React29.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "card-title");
-  return /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Component2, {
     ref,
-    className: (0, import_classnames13.default)(className, bsPrefix),
+    className: (0, import_classnames14.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32282,7 +31266,7 @@ CardTitle.displayName = "CardTitle";
 var CardTitle_default = CardTitle;
 
 // node_modules/react-bootstrap/esm/Card.js
-var import_jsx_runtime29 = __toESM(require_jsx_runtime());
+var import_jsx_runtime21 = __toESM(require_jsx_runtime());
 var Card = /* @__PURE__ */ React30.forwardRef(({
   bsPrefix,
   className,
@@ -32296,11 +31280,11 @@ var Card = /* @__PURE__ */ React30.forwardRef(({
   ...props
 }, ref) => {
   const prefix = useBootstrapPrefix(bsPrefix, "card");
-  return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Component2, {
     ref,
     ...props,
-    className: (0, import_classnames14.default)(className, prefix, bg && `bg-${bg}`, text && `text-${text}`, border && `border-${border}`),
-    children: body ? /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(CardBody_default, {
+    className: (0, import_classnames15.default)(className, prefix, bg && `bg-${bg}`, text && `text-${text}`, border && `border-${border}`),
+    children: body ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(CardBody_default, {
       children
     }) : children
   });
@@ -32319,18 +31303,18 @@ var Card_default = Object.assign(Card, {
 });
 
 // node_modules/@restart/hooks/esm/useUpdatedRef.js
-var import_react33 = __toESM(require_react());
+var import_react29 = __toESM(require_react());
 function useUpdatedRef(value) {
-  const valueRef = (0, import_react33.useRef)(value);
+  const valueRef = (0, import_react29.useRef)(value);
   valueRef.current = value;
   return valueRef;
 }
 
 // node_modules/@restart/hooks/esm/useWillUnmount.js
-var import_react34 = __toESM(require_react());
+var import_react30 = __toESM(require_react());
 function useWillUnmount(fn) {
   const onUnmount = useUpdatedRef(fn);
-  (0, import_react34.useEffect)(() => () => onUnmount.current(), []);
+  (0, import_react30.useEffect)(() => () => onUnmount.current(), []);
 }
 
 // node_modules/react-bootstrap/esm/ElementChildren.js
@@ -32340,9 +31324,9 @@ function hasChildOfType(children, type) {
 }
 
 // node_modules/react-bootstrap/esm/Col.js
-var import_classnames15 = __toESM(require_classnames());
+var import_classnames16 = __toESM(require_classnames());
 var React32 = __toESM(require_react());
-var import_jsx_runtime30 = __toESM(require_jsx_runtime());
+var import_jsx_runtime22 = __toESM(require_jsx_runtime());
 function useCol({
   as,
   bsPrefix,
@@ -32379,7 +31363,7 @@ function useCol({
   });
   return [{
     ...props,
-    className: (0, import_classnames15.default)(className, ...spans, ...classes)
+    className: (0, import_classnames16.default)(className, ...spans, ...classes)
   }, {
     as,
     bsPrefix,
@@ -32397,10 +31381,10 @@ var Col = /* @__PURE__ */ React32.forwardRef(
       bsPrefix,
       spans
     }] = useCol(props);
-    return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Component2, {
+    return /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Component2, {
       ...colProps,
       ref,
-      className: (0, import_classnames15.default)(className, !spans.length && bsPrefix)
+      className: (0, import_classnames16.default)(className, !spans.length && bsPrefix)
     });
   }
 );
@@ -32408,9 +31392,9 @@ Col.displayName = "Col";
 var Col_default = Col;
 
 // node_modules/react-bootstrap/esm/Container.js
-var import_classnames16 = __toESM(require_classnames());
+var import_classnames17 = __toESM(require_classnames());
 var React33 = __toESM(require_react());
-var import_jsx_runtime31 = __toESM(require_jsx_runtime());
+var import_jsx_runtime23 = __toESM(require_jsx_runtime());
 var Container = /* @__PURE__ */ React33.forwardRef(({
   bsPrefix,
   fluid = false,
@@ -32421,10 +31405,10 @@ var Container = /* @__PURE__ */ React33.forwardRef(({
 }, ref) => {
   const prefix = useBootstrapPrefix(bsPrefix, "container");
   const suffix = typeof fluid === "string" ? `-${fluid}` : "-fluid";
-  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Component2, {
     ref,
     ...props,
-    className: (0, import_classnames16.default)(className, fluid ? `${prefix}${suffix}` : prefix)
+    className: (0, import_classnames17.default)(className, fluid ? `${prefix}${suffix}` : prefix)
   });
 });
 Container.displayName = "Container";
@@ -32437,17 +31421,17 @@ function qsa(element, selector) {
 }
 
 // node_modules/@restart/ui/node_modules/uncontrollable/lib/esm/index.js
-var import_react35 = __toESM(require_react());
+var import_react31 = __toESM(require_react());
 function useUncontrolledProp2(propValue, defaultValue, handler) {
-  const wasPropRef = (0, import_react35.useRef)(propValue !== void 0);
-  const [stateValue, setState] = (0, import_react35.useState)(defaultValue);
+  const wasPropRef = (0, import_react31.useRef)(propValue !== void 0);
+  const [stateValue, setState] = (0, import_react31.useState)(defaultValue);
   const isProp2 = propValue !== void 0;
   const wasProp = wasPropRef.current;
   wasPropRef.current = isProp2;
   if (!isProp2 && wasProp && stateValue !== defaultValue) {
     setState(defaultValue);
   }
-  return [isProp2 ? propValue : stateValue, (0, import_react35.useCallback)((...args) => {
+  return [isProp2 ? propValue : stateValue, (0, import_react31.useCallback)((...args) => {
     const [value, ...rest] = args;
     let returnValue = handler == null ? void 0 : handler(value, ...rest);
     setState(value);
@@ -32456,9 +31440,9 @@ function useUncontrolledProp2(propValue, defaultValue, handler) {
 }
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useForceUpdate.js
-var import_react36 = __toESM(require_react());
+var import_react32 = __toESM(require_react());
 function useForceUpdate() {
-  const [, dispatch] = (0, import_react36.useReducer)((revision) => revision + 1, 0);
+  const [, dispatch] = (0, import_react32.useReducer)((revision) => revision + 1, 0);
   return dispatch;
 }
 
@@ -32471,21 +31455,21 @@ function contains(context4, node) {
 }
 
 // node_modules/@react-aria/ssr/dist/SSRProvider.mjs
-var import_react37 = __toESM(require_react(), 1);
+var import_react33 = __toESM(require_react(), 1);
 var $b5e257d569688ac6$var$defaultContext = {
   prefix: String(Math.round(Math.random() * 1e10)),
   current: 0
 };
-var $b5e257d569688ac6$var$SSRContext = /* @__PURE__ */ (0, import_react37.default).createContext($b5e257d569688ac6$var$defaultContext);
-var $b5e257d569688ac6$var$IsSSRContext = /* @__PURE__ */ (0, import_react37.default).createContext(false);
+var $b5e257d569688ac6$var$SSRContext = /* @__PURE__ */ (0, import_react33.default).createContext($b5e257d569688ac6$var$defaultContext);
+var $b5e257d569688ac6$var$IsSSRContext = /* @__PURE__ */ (0, import_react33.default).createContext(false);
 var $b5e257d569688ac6$var$canUseDOM = Boolean(typeof window !== "undefined" && window.document && window.document.createElement);
 var $b5e257d569688ac6$var$componentIds = /* @__PURE__ */ new WeakMap();
 function $b5e257d569688ac6$var$useCounter(isDisabled = false) {
-  let ctx = (0, import_react37.useContext)($b5e257d569688ac6$var$SSRContext);
-  let ref = (0, import_react37.useRef)(null);
+  let ctx = (0, import_react33.useContext)($b5e257d569688ac6$var$SSRContext);
+  let ref = (0, import_react33.useRef)(null);
   if (ref.current === null && !isDisabled) {
     var _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner, _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED;
-    let currentOwner = (_React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = (0, import_react37.default).__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED) === null || _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED === void 0 ? void 0 : (_React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner = _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner) === null || _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner === void 0 ? void 0 : _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner.current;
+    let currentOwner = (_React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED = (0, import_react33.default).__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED) === null || _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED === void 0 ? void 0 : (_React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner = _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner) === null || _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner === void 0 ? void 0 : _React___SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED_ReactCurrentOwner.current;
     if (currentOwner) {
       let prevComponentValue = $b5e257d569688ac6$var$componentIds.get(currentOwner);
       if (prevComponentValue == null)
@@ -32503,7 +31487,7 @@ function $b5e257d569688ac6$var$useCounter(isDisabled = false) {
   return ref.current;
 }
 function $b5e257d569688ac6$var$useLegacySSRSafeId(defaultId) {
-  let ctx = (0, import_react37.useContext)($b5e257d569688ac6$var$SSRContext);
+  let ctx = (0, import_react33.useContext)($b5e257d569688ac6$var$SSRContext);
   if (ctx === $b5e257d569688ac6$var$defaultContext && !$b5e257d569688ac6$var$canUseDOM && true)
     console.warn("When server rendering, you must wrap your application in an <SSRProvider> to ensure consistent ids are generated between the client and server.");
   let counter = $b5e257d569688ac6$var$useCounter(!!defaultId);
@@ -32511,12 +31495,12 @@ function $b5e257d569688ac6$var$useLegacySSRSafeId(defaultId) {
   return defaultId || `${prefix}-${counter}`;
 }
 function $b5e257d569688ac6$var$useModernSSRSafeId(defaultId) {
-  let id = (0, import_react37.default).useId();
-  let [didSSR] = (0, import_react37.useState)($b5e257d569688ac6$export$535bd6ca7f90a273());
+  let id = (0, import_react33.default).useId();
+  let [didSSR] = (0, import_react33.useState)($b5e257d569688ac6$export$535bd6ca7f90a273());
   let prefix = didSSR || false ? "react-aria" : `react-aria${$b5e257d569688ac6$var$defaultContext.prefix}`;
   return defaultId || `${prefix}-${id}`;
 }
-var $b5e257d569688ac6$export$619500959fc48b26 = typeof (0, import_react37.default)["useId"] === "function" ? $b5e257d569688ac6$var$useModernSSRSafeId : $b5e257d569688ac6$var$useLegacySSRSafeId;
+var $b5e257d569688ac6$export$619500959fc48b26 = typeof (0, import_react33.default)["useId"] === "function" ? $b5e257d569688ac6$var$useModernSSRSafeId : $b5e257d569688ac6$var$useLegacySSRSafeId;
 function $b5e257d569688ac6$var$getSnapshot() {
   return false;
 }
@@ -32528,9 +31512,9 @@ function $b5e257d569688ac6$var$subscribe(onStoreChange) {
   };
 }
 function $b5e257d569688ac6$export$535bd6ca7f90a273() {
-  if (typeof (0, import_react37.default)["useSyncExternalStore"] === "function")
-    return (0, import_react37.default)["useSyncExternalStore"]($b5e257d569688ac6$var$subscribe, $b5e257d569688ac6$var$getSnapshot, $b5e257d569688ac6$var$getServerSnapshot);
-  return (0, import_react37.useContext)($b5e257d569688ac6$var$IsSSRContext);
+  if (typeof (0, import_react33.default)["useSyncExternalStore"] === "function")
+    return (0, import_react33.default)["useSyncExternalStore"]($b5e257d569688ac6$var$subscribe, $b5e257d569688ac6$var$getSnapshot, $b5e257d569688ac6$var$getServerSnapshot);
+  return (0, import_react33.useContext)($b5e257d569688ac6$var$IsSSRContext);
 }
 
 // node_modules/@restart/ui/esm/SelectableContext.js
@@ -32560,11 +31544,11 @@ function dataProp(property) {
 }
 
 // node_modules/@restart/ui/esm/useWindow.js
-var import_react38 = __toESM(require_react());
-var Context = /* @__PURE__ */ (0, import_react38.createContext)(canUseDOM_default ? window : void 0);
+var import_react34 = __toESM(require_react());
+var Context = /* @__PURE__ */ (0, import_react34.createContext)(canUseDOM_default ? window : void 0);
 var WindowProvider = Context.Provider;
 function useWindow() {
-  return (0, import_react38.useContext)(Context);
+  return (0, import_react34.useContext)(Context);
 }
 
 // node_modules/react-bootstrap/esm/InputGroupContext.js
@@ -32580,20 +31564,20 @@ context3.displayName = "NavbarContext";
 var NavbarContext_default = context3;
 
 // node_modules/react-bootstrap/esm/Form.js
-var import_classnames28 = __toESM(require_classnames());
+var import_classnames29 = __toESM(require_classnames());
 var import_prop_types5 = __toESM(require_prop_types());
 var React52 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/FormCheck.js
-var import_classnames20 = __toESM(require_classnames());
+var import_classnames21 = __toESM(require_classnames());
 var React42 = __toESM(require_react());
-var import_react41 = __toESM(require_react());
+var import_react37 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/Feedback.js
-var import_classnames17 = __toESM(require_classnames());
+var import_classnames18 = __toESM(require_classnames());
 var React38 = __toESM(require_react());
 var import_prop_types4 = __toESM(require_prop_types());
-var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+var import_jsx_runtime24 = __toESM(require_jsx_runtime());
 var propTypes2 = {
   /**
    * Specify whether the feedback is for valid or invalid fields
@@ -32613,10 +31597,10 @@ var Feedback = /* @__PURE__ */ React38.forwardRef(
     type = "valid",
     tooltip = false,
     ...props
-  }, ref) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Component2, {
+  }, ref) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Component2, {
     ...props,
     ref,
-    className: (0, import_classnames17.default)(className, `${type}-${tooltip ? "tooltip" : "feedback"}`)
+    className: (0, import_classnames18.default)(className, `${type}-${tooltip ? "tooltip" : "feedback"}`)
   })
 );
 Feedback.displayName = "Feedback";
@@ -32624,9 +31608,9 @@ Feedback.propTypes = propTypes2;
 var Feedback_default = Feedback;
 
 // node_modules/react-bootstrap/esm/FormCheckInput.js
-var import_classnames18 = __toESM(require_classnames());
+var import_classnames19 = __toESM(require_classnames());
 var React40 = __toESM(require_react());
-var import_react39 = __toESM(require_react());
+var import_react35 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/FormContext.js
 var React39 = __toESM(require_react());
@@ -32634,7 +31618,7 @@ var FormContext = /* @__PURE__ */ React39.createContext({});
 var FormContext_default = FormContext;
 
 // node_modules/react-bootstrap/esm/FormCheckInput.js
-var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+var import_jsx_runtime25 = __toESM(require_jsx_runtime());
 var FormCheckInput = /* @__PURE__ */ React40.forwardRef(({
   id,
   bsPrefix,
@@ -32648,24 +31632,24 @@ var FormCheckInput = /* @__PURE__ */ React40.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react39.useContext)(FormContext_default);
+  } = (0, import_react35.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-check-input");
-  return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(Component2, {
     ...props,
     ref,
     type,
     id: id || controlId,
-    className: (0, import_classnames18.default)(className, bsPrefix, isValid && "is-valid", isInvalid && "is-invalid")
+    className: (0, import_classnames19.default)(className, bsPrefix, isValid && "is-valid", isInvalid && "is-invalid")
   });
 });
 FormCheckInput.displayName = "FormCheckInput";
 var FormCheckInput_default = FormCheckInput;
 
 // node_modules/react-bootstrap/esm/FormCheckLabel.js
-var import_classnames19 = __toESM(require_classnames());
+var import_classnames20 = __toESM(require_classnames());
 var React41 = __toESM(require_react());
-var import_react40 = __toESM(require_react());
-var import_jsx_runtime34 = __toESM(require_jsx_runtime());
+var import_react36 = __toESM(require_react());
+var import_jsx_runtime26 = __toESM(require_jsx_runtime());
 var FormCheckLabel = /* @__PURE__ */ React41.forwardRef(({
   bsPrefix,
   className,
@@ -32674,22 +31658,22 @@ var FormCheckLabel = /* @__PURE__ */ React41.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react40.useContext)(FormContext_default);
+  } = (0, import_react36.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-check-label");
-  return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("label", {
+  return /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("label", {
     ...props,
     ref,
     htmlFor: htmlFor || controlId,
-    className: (0, import_classnames19.default)(className, bsPrefix)
+    className: (0, import_classnames20.default)(className, bsPrefix)
   });
 });
 FormCheckLabel.displayName = "FormCheckLabel";
 var FormCheckLabel_default = FormCheckLabel;
 
 // node_modules/react-bootstrap/esm/FormCheck.js
-var import_jsx_runtime35 = __toESM(require_jsx_runtime());
-var import_jsx_runtime36 = __toESM(require_jsx_runtime());
-var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+var import_jsx_runtime27 = __toESM(require_jsx_runtime());
+var import_jsx_runtime28 = __toESM(require_jsx_runtime());
+var import_jsx_runtime29 = __toESM(require_jsx_runtime());
 var FormCheck = /* @__PURE__ */ React42.forwardRef(({
   id,
   bsPrefix,
@@ -32716,12 +31700,12 @@ var FormCheck = /* @__PURE__ */ React42.forwardRef(({
   bsSwitchPrefix = useBootstrapPrefix(bsSwitchPrefix, "form-switch");
   const {
     controlId
-  } = (0, import_react41.useContext)(FormContext_default);
-  const innerFormContext = (0, import_react41.useMemo)(() => ({
+  } = (0, import_react37.useContext)(FormContext_default);
+  const innerFormContext = (0, import_react37.useMemo)(() => ({
     controlId: id || controlId
   }), [controlId, id]);
   const hasLabel = !children && label != null && label !== false || hasChildOfType(children, FormCheckLabel_default);
-  const input = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormCheckInput_default, {
+  const input = /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FormCheckInput_default, {
     ...props,
     type: type === "switch" ? "checkbox" : type,
     ref,
@@ -32730,16 +31714,16 @@ var FormCheck = /* @__PURE__ */ React42.forwardRef(({
     disabled,
     as
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FormContext_default.Provider, {
     value: innerFormContext,
-    children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", {
+    children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", {
       style: style2,
-      className: (0, import_classnames20.default)(className, hasLabel && bsPrefix, inline && `${bsPrefix}-inline`, reverse && `${bsPrefix}-reverse`, type === "switch" && bsSwitchPrefix),
-      children: children || /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime36.Fragment, {
-        children: [input, hasLabel && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(FormCheckLabel_default, {
+      className: (0, import_classnames21.default)(className, hasLabel && bsPrefix, inline && `${bsPrefix}-inline`, reverse && `${bsPrefix}-reverse`, type === "switch" && bsSwitchPrefix),
+      children: children || /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)(import_jsx_runtime28.Fragment, {
+        children: [input, hasLabel && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(FormCheckLabel_default, {
           title,
           children: label
-        }), feedback && /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Feedback_default, {
+        }), feedback && /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(Feedback_default, {
           type: feedbackType,
           tooltip: feedbackTooltip,
           children: feedback
@@ -32755,11 +31739,11 @@ var FormCheck_default = Object.assign(FormCheck, {
 });
 
 // node_modules/react-bootstrap/esm/FormControl.js
-var import_classnames21 = __toESM(require_classnames());
+var import_classnames22 = __toESM(require_classnames());
 var React43 = __toESM(require_react());
-var import_react42 = __toESM(require_react());
+var import_react38 = __toESM(require_react());
 var import_warning = __toESM(require_warning());
-var import_jsx_runtime38 = __toESM(require_jsx_runtime());
+var import_jsx_runtime30 = __toESM(require_jsx_runtime());
 var FormControl = /* @__PURE__ */ React43.forwardRef(({
   bsPrefix,
   type,
@@ -32777,17 +31761,17 @@ var FormControl = /* @__PURE__ */ React43.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react42.useContext)(FormContext_default);
+  } = (0, import_react38.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-control");
   true ? (0, import_warning.default)(controlId == null || !id, "`controlId` is ignored on `<FormControl>` when `id` is specified.") : void 0;
-  return /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime30.jsx)(Component2, {
     ...props,
     type,
     size: htmlSize,
     ref,
     readOnly,
     id: id || controlId,
-    className: (0, import_classnames21.default)(className, plaintext ? `${bsPrefix}-plaintext` : bsPrefix, size2 && `${bsPrefix}-${size2}`, type === "color" && `${bsPrefix}-color`, isValid && "is-valid", isInvalid && "is-invalid")
+    className: (0, import_classnames22.default)(className, plaintext ? `${bsPrefix}-plaintext` : bsPrefix, size2 && `${bsPrefix}-${size2}`, type === "color" && `${bsPrefix}-color`, isValid && "is-valid", isInvalid && "is-invalid")
   });
 });
 FormControl.displayName = "FormControl";
@@ -32797,8 +31781,8 @@ var FormControl_default = Object.assign(FormControl, {
 
 // node_modules/react-bootstrap/esm/FormFloating.js
 var React44 = __toESM(require_react());
-var import_classnames22 = __toESM(require_classnames());
-var import_jsx_runtime39 = __toESM(require_jsx_runtime());
+var import_classnames23 = __toESM(require_classnames());
+var import_jsx_runtime31 = __toESM(require_jsx_runtime());
 var FormFloating = /* @__PURE__ */ React44.forwardRef(({
   className,
   bsPrefix,
@@ -32806,9 +31790,9 @@ var FormFloating = /* @__PURE__ */ React44.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-floating");
-  return /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(Component2, {
     ref,
-    className: (0, import_classnames22.default)(className, bsPrefix),
+    className: (0, import_classnames23.default)(className, bsPrefix),
     ...props
   });
 });
@@ -32817,20 +31801,20 @@ var FormFloating_default = FormFloating;
 
 // node_modules/react-bootstrap/esm/FormGroup.js
 var React45 = __toESM(require_react());
-var import_react43 = __toESM(require_react());
-var import_jsx_runtime40 = __toESM(require_jsx_runtime());
+var import_react39 = __toESM(require_react());
+var import_jsx_runtime32 = __toESM(require_jsx_runtime());
 var FormGroup = /* @__PURE__ */ React45.forwardRef(({
   controlId,
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   as: Component2 = "div",
   ...props
 }, ref) => {
-  const context4 = (0, import_react43.useMemo)(() => ({
+  const context4 = (0, import_react39.useMemo)(() => ({
     controlId
   }), [controlId]);
-  return /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(FormContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(FormContext_default.Provider, {
     value: context4,
-    children: /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Component2, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Component2, {
       ...props,
       ref
     })
@@ -32840,11 +31824,11 @@ FormGroup.displayName = "FormGroup";
 var FormGroup_default = FormGroup;
 
 // node_modules/react-bootstrap/esm/FormLabel.js
-var import_classnames23 = __toESM(require_classnames());
+var import_classnames24 = __toESM(require_classnames());
 var React46 = __toESM(require_react());
-var import_react44 = __toESM(require_react());
+var import_react40 = __toESM(require_react());
 var import_warning2 = __toESM(require_warning());
-var import_jsx_runtime41 = __toESM(require_jsx_runtime());
+var import_jsx_runtime33 = __toESM(require_jsx_runtime());
 var FormLabel = /* @__PURE__ */ React46.forwardRef(({
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   as: Component2 = "label",
@@ -32857,23 +31841,23 @@ var FormLabel = /* @__PURE__ */ React46.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react44.useContext)(FormContext_default);
+  } = (0, import_react40.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-label");
   let columnClass = "col-form-label";
   if (typeof column === "string")
     columnClass = `${columnClass} ${columnClass}-${column}`;
-  const classes = (0, import_classnames23.default)(className, bsPrefix, visuallyHidden && "visually-hidden", column && columnClass);
+  const classes = (0, import_classnames24.default)(className, bsPrefix, visuallyHidden && "visually-hidden", column && columnClass);
   true ? (0, import_warning2.default)(controlId == null || !htmlFor, "`controlId` is ignored on `<FormLabel>` when `htmlFor` is specified.") : void 0;
   htmlFor = htmlFor || controlId;
   if (column)
-    return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Col_default, {
+    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Col_default, {
       ref,
       as: "label",
       className: classes,
       htmlFor,
       ...props
     });
-  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Component2, {
     ref,
     className: classes,
     htmlFor,
@@ -32884,10 +31868,10 @@ FormLabel.displayName = "FormLabel";
 var FormLabel_default = FormLabel;
 
 // node_modules/react-bootstrap/esm/FormRange.js
-var import_classnames24 = __toESM(require_classnames());
+var import_classnames25 = __toESM(require_classnames());
 var React47 = __toESM(require_react());
-var import_react45 = __toESM(require_react());
-var import_jsx_runtime42 = __toESM(require_jsx_runtime());
+var import_react41 = __toESM(require_react());
+var import_jsx_runtime34 = __toESM(require_jsx_runtime());
 var FormRange = /* @__PURE__ */ React47.forwardRef(({
   bsPrefix,
   className,
@@ -32896,13 +31880,13 @@ var FormRange = /* @__PURE__ */ React47.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react45.useContext)(FormContext_default);
+  } = (0, import_react41.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-range");
-  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("input", {
+  return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("input", {
     ...props,
     type: "range",
     ref,
-    className: (0, import_classnames24.default)(className, bsPrefix),
+    className: (0, import_classnames25.default)(className, bsPrefix),
     id: id || controlId
   });
 });
@@ -32910,10 +31894,10 @@ FormRange.displayName = "FormRange";
 var FormRange_default = FormRange;
 
 // node_modules/react-bootstrap/esm/FormSelect.js
-var import_classnames25 = __toESM(require_classnames());
+var import_classnames26 = __toESM(require_classnames());
 var React48 = __toESM(require_react());
-var import_react46 = __toESM(require_react());
-var import_jsx_runtime43 = __toESM(require_jsx_runtime());
+var import_react42 = __toESM(require_react());
+var import_jsx_runtime35 = __toESM(require_jsx_runtime());
 var FormSelect = /* @__PURE__ */ React48.forwardRef(({
   bsPrefix,
   size: size2,
@@ -32926,13 +31910,13 @@ var FormSelect = /* @__PURE__ */ React48.forwardRef(({
 }, ref) => {
   const {
     controlId
-  } = (0, import_react46.useContext)(FormContext_default);
+  } = (0, import_react42.useContext)(FormContext_default);
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-select");
-  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)("select", {
+  return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("select", {
     ...props,
     size: htmlSize,
     ref,
-    className: (0, import_classnames25.default)(className, bsPrefix, size2 && `${bsPrefix}-${size2}`, isValid && `is-valid`, isInvalid && `is-invalid`),
+    className: (0, import_classnames26.default)(className, bsPrefix, size2 && `${bsPrefix}-${size2}`, isValid && `is-valid`, isInvalid && `is-invalid`),
     id: id || controlId
   });
 });
@@ -32940,9 +31924,9 @@ FormSelect.displayName = "FormSelect";
 var FormSelect_default = FormSelect;
 
 // node_modules/react-bootstrap/esm/FormText.js
-var import_classnames26 = __toESM(require_classnames());
+var import_classnames27 = __toESM(require_classnames());
 var React49 = __toESM(require_react());
-var import_jsx_runtime44 = __toESM(require_jsx_runtime());
+var import_jsx_runtime36 = __toESM(require_jsx_runtime());
 var FormText = /* @__PURE__ */ React49.forwardRef(
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   ({
@@ -32953,10 +31937,10 @@ var FormText = /* @__PURE__ */ React49.forwardRef(
     ...props
   }, ref) => {
     bsPrefix = useBootstrapPrefix(bsPrefix, "form-text");
-    return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Component2, {
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Component2, {
       ...props,
       ref,
-      className: (0, import_classnames26.default)(className, bsPrefix, muted && "text-muted")
+      className: (0, import_classnames27.default)(className, bsPrefix, muted && "text-muted")
     });
   }
 );
@@ -32965,8 +31949,8 @@ var FormText_default = FormText;
 
 // node_modules/react-bootstrap/esm/Switch.js
 var React50 = __toESM(require_react());
-var import_jsx_runtime45 = __toESM(require_jsx_runtime());
-var Switch = /* @__PURE__ */ React50.forwardRef((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(FormCheck_default, {
+var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+var Switch = /* @__PURE__ */ React50.forwardRef((props, ref) => /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(FormCheck_default, {
   ...props,
   ref,
   type: "switch"
@@ -32978,10 +31962,10 @@ var Switch_default = Object.assign(Switch, {
 });
 
 // node_modules/react-bootstrap/esm/FloatingLabel.js
-var import_classnames27 = __toESM(require_classnames());
+var import_classnames28 = __toESM(require_classnames());
 var React51 = __toESM(require_react());
-var import_jsx_runtime46 = __toESM(require_jsx_runtime());
-var import_jsx_runtime47 = __toESM(require_jsx_runtime());
+var import_jsx_runtime38 = __toESM(require_jsx_runtime());
+var import_jsx_runtime39 = __toESM(require_jsx_runtime());
 var FloatingLabel = /* @__PURE__ */ React51.forwardRef(({
   bsPrefix,
   className,
@@ -32991,12 +31975,12 @@ var FloatingLabel = /* @__PURE__ */ React51.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "form-floating");
-  return /* @__PURE__ */ (0, import_jsx_runtime47.jsxs)(FormGroup_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)(FormGroup_default, {
     ref,
-    className: (0, import_classnames27.default)(className, bsPrefix),
+    className: (0, import_classnames28.default)(className, bsPrefix),
     controlId,
     ...props,
-    children: [children, /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("label", {
+    children: [children, /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("label", {
       htmlFor: controlId,
       children: label
     })]
@@ -33006,7 +31990,7 @@ FloatingLabel.displayName = "FloatingLabel";
 var FloatingLabel_default = FloatingLabel;
 
 // node_modules/react-bootstrap/esm/Form.js
-var import_jsx_runtime48 = __toESM(require_jsx_runtime());
+var import_jsx_runtime40 = __toESM(require_jsx_runtime());
 var propTypes3 = {
   /**
    * The Form `ref` will be forwarded to the underlying element,
@@ -33030,10 +32014,10 @@ var Form2 = /* @__PURE__ */ React52.forwardRef(({
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   as: Component2 = "form",
   ...props
-}, ref) => /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(Component2, {
+}, ref) => /* @__PURE__ */ (0, import_jsx_runtime40.jsx)(Component2, {
   ...props,
   ref,
-  className: (0, import_classnames28.default)(className, validated && "was-validated")
+  className: (0, import_classnames29.default)(className, validated && "was-validated")
 }));
 Form2.displayName = "Form";
 Form2.propTypes = propTypes3;
@@ -33051,14 +32035,14 @@ var Form_default = Object.assign(Form2, {
 });
 
 // node_modules/react-bootstrap/esm/InputGroup.js
-var import_classnames30 = __toESM(require_classnames());
+var import_classnames31 = __toESM(require_classnames());
 var React54 = __toESM(require_react());
-var import_react47 = __toESM(require_react());
+var import_react43 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/InputGroupText.js
 var React53 = __toESM(require_react());
-var import_classnames29 = __toESM(require_classnames());
-var import_jsx_runtime49 = __toESM(require_jsx_runtime());
+var import_classnames30 = __toESM(require_classnames());
+var import_jsx_runtime41 = __toESM(require_jsx_runtime());
 var InputGroupText = /* @__PURE__ */ React53.forwardRef(({
   className,
   bsPrefix,
@@ -33066,9 +32050,9 @@ var InputGroupText = /* @__PURE__ */ React53.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "input-group-text");
-  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime41.jsx)(Component2, {
     ref,
-    className: (0, import_classnames29.default)(className, bsPrefix),
+    className: (0, import_classnames30.default)(className, bsPrefix),
     ...props
   });
 });
@@ -33076,15 +32060,15 @@ InputGroupText.displayName = "InputGroupText";
 var InputGroupText_default = InputGroupText;
 
 // node_modules/react-bootstrap/esm/InputGroup.js
-var import_jsx_runtime50 = __toESM(require_jsx_runtime());
-var InputGroupCheckbox = (props) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(InputGroupText_default, {
-  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FormCheckInput_default, {
+var import_jsx_runtime42 = __toESM(require_jsx_runtime());
+var InputGroupCheckbox = (props) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(InputGroupText_default, {
+  children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(FormCheckInput_default, {
     type: "checkbox",
     ...props
   })
 });
-var InputGroupRadio = (props) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(InputGroupText_default, {
-  children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(FormCheckInput_default, {
+var InputGroupRadio = (props) => /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(InputGroupText_default, {
+  children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(FormCheckInput_default, {
     type: "radio",
     ...props
   })
@@ -33099,13 +32083,13 @@ var InputGroup = /* @__PURE__ */ React54.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "input-group");
-  const contextValue = (0, import_react47.useMemo)(() => ({}), []);
-  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(InputGroupContext_default.Provider, {
+  const contextValue = (0, import_react43.useMemo)(() => ({}), []);
+  return /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(InputGroupContext_default.Provider, {
     value: contextValue,
-    children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Component2, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(Component2, {
       ref,
       ...props,
-      className: (0, import_classnames30.default)(className, bsPrefix, size2 && `${bsPrefix}-${size2}`, hasValidation && "has-validation")
+      className: (0, import_classnames31.default)(className, bsPrefix, size2 && `${bsPrefix}-${size2}`, hasValidation && "has-validation")
     })
   });
 });
@@ -33116,12 +32100,17 @@ var InputGroup_default = Object.assign(InputGroup, {
   Checkbox: InputGroupCheckbox
 });
 
+// node_modules/react-bootstrap/esm/ListGroup.js
+var import_classnames33 = __toESM(require_classnames());
+var React59 = __toESM(require_react());
+var import_warning4 = __toESM(require_warning());
+
 // node_modules/@restart/ui/esm/Nav.js
 var React57 = __toESM(require_react());
-var import_react50 = __toESM(require_react());
+var import_react46 = __toESM(require_react());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useMergedRefs.js
-var import_react48 = __toESM(require_react());
+var import_react44 = __toESM(require_react());
 var toFnRef2 = (ref) => !ref || typeof ref === "function" ? ref : (value) => {
   ref.current = value;
 };
@@ -33136,7 +32125,7 @@ function mergeRefs2(refA, refB) {
   };
 }
 function useMergedRefs2(refA, refB) {
-  return (0, import_react48.useMemo)(() => mergeRefs2(refA, refB), [refA, refB]);
+  return (0, import_react44.useMemo)(() => mergeRefs2(refA, refB), [refA, refB]);
 }
 var useMergedRefs_default2 = useMergedRefs2;
 
@@ -33147,8 +32136,8 @@ var TabContext_default = TabContext;
 
 // node_modules/@restart/ui/esm/NavItem.js
 var React56 = __toESM(require_react());
-var import_react49 = __toESM(require_react());
-var import_jsx_runtime51 = __toESM(require_jsx_runtime());
+var import_react45 = __toESM(require_react());
+var import_jsx_runtime43 = __toESM(require_jsx_runtime());
 var _excluded6 = ["as", "active", "eventKey"];
 function _objectWithoutPropertiesLoose5(r, e) {
   if (null == r)
@@ -33170,9 +32159,9 @@ function useNavItem({
   role,
   disabled
 }) {
-  const parentOnSelect = (0, import_react49.useContext)(SelectableContext_default);
-  const navContext = (0, import_react49.useContext)(NavContext_default);
-  const tabContext = (0, import_react49.useContext)(TabContext_default);
+  const parentOnSelect = (0, import_react45.useContext)(SelectableContext_default);
+  const navContext = (0, import_react45.useContext)(NavContext_default);
+  const tabContext = (0, import_react45.useContext)(TabContext_default);
   let isActive = active;
   const props = {
     role
@@ -33224,7 +32213,7 @@ var NavItem = /* @__PURE__ */ React56.forwardRef((_ref, ref) => {
     active
   }, options));
   props[dataAttr("active")] = meta.isActive;
-  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(Component2, Object.assign({}, options, props, {
+  return /* @__PURE__ */ (0, import_jsx_runtime43.jsx)(Component2, Object.assign({}, options, props, {
     ref
   }));
 });
@@ -33232,7 +32221,7 @@ NavItem.displayName = "NavItem";
 var NavItem_default = NavItem;
 
 // node_modules/@restart/ui/esm/Nav.js
-var import_jsx_runtime52 = __toESM(require_jsx_runtime());
+var import_jsx_runtime44 = __toESM(require_jsx_runtime());
 var _excluded7 = ["as", "onSelect", "activeKey", "role", "onKeyDown"];
 function _objectWithoutPropertiesLoose6(r, e) {
   if (null == r)
@@ -33259,9 +32248,9 @@ var Nav = /* @__PURE__ */ React57.forwardRef((_ref, ref) => {
     onKeyDown
   } = _ref, props = _objectWithoutPropertiesLoose6(_ref, _excluded7);
   const forceUpdate = useForceUpdate();
-  const needsRefocusRef = (0, import_react50.useRef)(false);
-  const parentOnSelect = (0, import_react50.useContext)(SelectableContext_default);
-  const tabContext = (0, import_react50.useContext)(TabContext_default);
+  const needsRefocusRef = (0, import_react46.useRef)(false);
+  const parentOnSelect = (0, import_react46.useContext)(SelectableContext_default);
+  const tabContext = (0, import_react46.useContext)(TabContext_default);
   let getControlledId, getControllerId;
   if (tabContext) {
     role = role || "tablist";
@@ -33269,7 +32258,7 @@ var Nav = /* @__PURE__ */ React57.forwardRef((_ref, ref) => {
     getControlledId = tabContext.getControlledId;
     getControllerId = tabContext.getControllerId;
   }
-  const listNode = (0, import_react50.useRef)(null);
+  const listNode = (0, import_react46.useRef)(null);
   const getNextActiveTab = (offset) => {
     const currentListNode = listNode.current;
     if (!currentListNode)
@@ -33319,7 +32308,7 @@ var Nav = /* @__PURE__ */ React57.forwardRef((_ref, ref) => {
     needsRefocusRef.current = true;
     forceUpdate();
   };
-  (0, import_react50.useEffect)(() => {
+  (0, import_react46.useEffect)(() => {
     if (listNode.current && needsRefocusRef.current) {
       const activeChild = listNode.current.querySelector(`[${EVENT_KEY_ATTR}][aria-selected=true]`);
       activeChild == null ? void 0 : activeChild.focus();
@@ -33327,9 +32316,9 @@ var Nav = /* @__PURE__ */ React57.forwardRef((_ref, ref) => {
     needsRefocusRef.current = false;
   });
   const mergedRef = useMergedRefs_default2(ref, listNode);
-  return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(SelectableContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(SelectableContext_default.Provider, {
     value: handleSelect,
-    children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(NavContext_default.Provider, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(NavContext_default.Provider, {
       value: {
         role,
         // used by NavLink to determine it's role
@@ -33337,7 +32326,7 @@ var Nav = /* @__PURE__ */ React57.forwardRef((_ref, ref) => {
         getControlledId: getControlledId || noop2,
         getControllerId: getControllerId || noop2
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Component2, Object.assign({}, props, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime44.jsx)(Component2, Object.assign({}, props, {
         onKeyDown: handleKeyDown,
         ref: mergedRef,
         role
@@ -33350,8 +32339,88 @@ var Nav_default = Object.assign(Nav, {
   Item: NavItem_default
 });
 
+// node_modules/react-bootstrap/esm/ListGroupItem.js
+var import_classnames32 = __toESM(require_classnames());
+var React58 = __toESM(require_react());
+var import_warning3 = __toESM(require_warning());
+var import_jsx_runtime45 = __toESM(require_jsx_runtime());
+var ListGroupItem = /* @__PURE__ */ React58.forwardRef(({
+  bsPrefix,
+  active,
+  disabled,
+  eventKey,
+  className,
+  variant,
+  action,
+  as,
+  ...props
+}, ref) => {
+  bsPrefix = useBootstrapPrefix(bsPrefix, "list-group-item");
+  const [navItemProps, meta] = useNavItem({
+    key: makeEventKey(eventKey, props.href),
+    active,
+    ...props
+  });
+  const handleClick = useEventCallback((event) => {
+    if (disabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    navItemProps.onClick(event);
+  });
+  if (disabled && props.tabIndex === void 0) {
+    props.tabIndex = -1;
+    props["aria-disabled"] = true;
+  }
+  const Component2 = as || (action ? props.href ? "a" : "button" : "div");
+  true ? (0, import_warning3.default)(as || !(!action && props.href), "`action=false` and `href` should not be used together.") : void 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime45.jsx)(Component2, {
+    ref,
+    ...props,
+    ...navItemProps,
+    onClick: handleClick,
+    className: (0, import_classnames32.default)(className, bsPrefix, meta.isActive && "active", disabled && "disabled", variant && `${bsPrefix}-${variant}`, action && `${bsPrefix}-action`)
+  });
+});
+ListGroupItem.displayName = "ListGroupItem";
+var ListGroupItem_default = ListGroupItem;
+
+// node_modules/react-bootstrap/esm/ListGroup.js
+var import_jsx_runtime46 = __toESM(require_jsx_runtime());
+var ListGroup = /* @__PURE__ */ React59.forwardRef((props, ref) => {
+  const {
+    className,
+    bsPrefix: initialBsPrefix,
+    variant,
+    horizontal,
+    numbered,
+    // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
+    as = "div",
+    ...controlledProps
+  } = useUncontrolled(props, {
+    activeKey: "onSelect"
+  });
+  const bsPrefix = useBootstrapPrefix(initialBsPrefix, "list-group");
+  let horizontalVariant;
+  if (horizontal) {
+    horizontalVariant = horizontal === true ? "horizontal" : `horizontal-${horizontal}`;
+  }
+  true ? (0, import_warning4.default)(!(horizontal && variant === "flush"), '`variant="flush"` and `horizontal` should not be used together.') : void 0;
+  return /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(Nav_default, {
+    ref,
+    ...controlledProps,
+    as,
+    className: (0, import_classnames33.default)(className, bsPrefix, variant && `${bsPrefix}-${variant}`, horizontalVariant && `${bsPrefix}-${horizontalVariant}`, numbered && `${bsPrefix}-numbered`)
+  });
+});
+ListGroup.displayName = "ListGroup";
+var ListGroup_default = Object.assign(ListGroup, {
+  Item: ListGroupItem_default
+});
+
 // node_modules/react-bootstrap/esm/Modal.js
-var import_classnames36 = __toESM(require_classnames());
+var import_classnames39 = __toESM(require_classnames());
 
 // node_modules/dom-helpers/esm/scrollbarSize.js
 var size;
@@ -33373,14 +32442,14 @@ function scrollbarSize(recalc) {
 }
 
 // node_modules/@restart/hooks/esm/useCallbackRef.js
-var import_react51 = __toESM(require_react());
+var import_react47 = __toESM(require_react());
 function useCallbackRef2() {
-  return (0, import_react51.useState)(null);
+  return (0, import_react47.useState)(null);
 }
 
 // node_modules/react-bootstrap/esm/Modal.js
-var React68 = __toESM(require_react());
-var import_react60 = __toESM(require_react());
+var React70 = __toESM(require_react());
+var import_react56 = __toESM(require_react());
 
 // node_modules/dom-helpers/esm/activeElement.js
 function activeElement(doc) {
@@ -33398,23 +32467,23 @@ function activeElement(doc) {
 }
 
 // node_modules/@restart/ui/esm/Modal.js
-var import_react58 = __toESM(require_react());
-var React60 = __toESM(require_react());
+var import_react54 = __toESM(require_react());
+var React62 = __toESM(require_react());
 var import_react_dom3 = __toESM(require_react_dom());
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useUpdatedRef.js
-var import_react52 = __toESM(require_react());
+var import_react48 = __toESM(require_react());
 function useUpdatedRef2(value) {
-  const valueRef = (0, import_react52.useRef)(value);
+  const valueRef = (0, import_react48.useRef)(value);
   valueRef.current = value;
   return valueRef;
 }
 
 // node_modules/@restart/ui/node_modules/@restart/hooks/esm/useWillUnmount.js
-var import_react53 = __toESM(require_react());
+var import_react49 = __toESM(require_react());
 function useWillUnmount2(fn) {
   const onUnmount = useUpdatedRef2(fn);
-  (0, import_react53.useEffect)(() => () => onUnmount.current(), []);
+  (0, import_react49.useEffect)(() => () => onUnmount.current(), []);
 }
 
 // node_modules/@restart/ui/esm/getScrollbarWidth.js
@@ -33508,7 +32577,7 @@ var ModalManager = class {
 var ModalManager_default = ModalManager;
 
 // node_modules/@restart/ui/esm/useWaitForDOMRef.js
-var import_react54 = __toESM(require_react());
+var import_react50 = __toESM(require_react());
 var resolveContainerRef = (ref, document2) => {
   if (!canUseDOM_default)
     return null;
@@ -33524,18 +32593,18 @@ var resolveContainerRef = (ref, document2) => {
 };
 function useWaitForDOMRef(ref, onResolved) {
   const window2 = useWindow();
-  const [resolvedRef, setRef] = (0, import_react54.useState)(() => resolveContainerRef(ref, window2 == null ? void 0 : window2.document));
+  const [resolvedRef, setRef] = (0, import_react50.useState)(() => resolveContainerRef(ref, window2 == null ? void 0 : window2.document));
   if (!resolvedRef) {
     const earlyRef = resolveContainerRef(ref);
     if (earlyRef)
       setRef(earlyRef);
   }
-  (0, import_react54.useEffect)(() => {
+  (0, import_react50.useEffect)(() => {
     if (onResolved && resolvedRef) {
       onResolved(resolvedRef);
     }
   }, [onResolved, resolvedRef]);
-  (0, import_react54.useEffect)(() => {
+  (0, import_react50.useEffect)(() => {
     const nextRef = resolveContainerRef(ref);
     if (nextRef !== resolvedRef) {
       setRef(nextRef);
@@ -33545,10 +32614,10 @@ function useWaitForDOMRef(ref, onResolved) {
 }
 
 // node_modules/@restart/ui/esm/ImperativeTransition.js
-var import_react57 = __toESM(require_react());
+var import_react53 = __toESM(require_react());
 
 // node_modules/@restart/ui/esm/NoopTransition.js
-var import_react55 = __toESM(require_react());
+var import_react51 = __toESM(require_react());
 function NoopTransition({
   children,
   in: inProp,
@@ -33556,10 +32625,10 @@ function NoopTransition({
   mountOnEnter,
   unmountOnExit
 }) {
-  const ref = (0, import_react55.useRef)(null);
-  const hasEnteredRef = (0, import_react55.useRef)(inProp);
+  const ref = (0, import_react51.useRef)(null);
+  const hasEnteredRef = (0, import_react51.useRef)(inProp);
   const handleExited = useEventCallback2(onExited);
-  (0, import_react55.useEffect)(() => {
+  (0, import_react51.useEffect)(() => {
     if (inProp)
       hasEnteredRef.current = true;
     else {
@@ -33567,7 +32636,7 @@ function NoopTransition({
     }
   }, [inProp, handleExited]);
   const combinedRef = useMergedRefs_default2(ref, getChildRef(children));
-  const child = /* @__PURE__ */ (0, import_react55.cloneElement)(children, {
+  const child = /* @__PURE__ */ (0, import_react51.cloneElement)(children, {
     ref: combinedRef
   });
   if (inProp)
@@ -33583,10 +32652,10 @@ function NoopTransition({
 var NoopTransition_default = NoopTransition;
 
 // node_modules/@restart/ui/esm/RTGTransition.js
-var React58 = __toESM(require_react());
+var React60 = __toESM(require_react());
 
 // node_modules/@restart/ui/esm/useRTGTransitionProps.js
-var import_react56 = __toESM(require_react());
+var import_react52 = __toESM(require_react());
 var _excluded8 = ["onEnter", "onEntering", "onEntered", "onExit", "onExiting", "onExited", "addEndListener", "children"];
 function _objectWithoutPropertiesLoose7(r, e) {
   if (null == r)
@@ -33611,20 +32680,20 @@ function useRTGTransitionProps(_ref) {
     addEndListener,
     children
   } = _ref, props = _objectWithoutPropertiesLoose7(_ref, _excluded8);
-  const nodeRef = (0, import_react56.useRef)(null);
+  const nodeRef = (0, import_react52.useRef)(null);
   const mergedRef = useMergedRefs_default2(nodeRef, getChildRef(children));
   const normalize = (callback) => (param) => {
     if (callback && nodeRef.current) {
       callback(nodeRef.current, param);
     }
   };
-  const handleEnter = (0, import_react56.useCallback)(normalize(onEnter), [onEnter]);
-  const handleEntering = (0, import_react56.useCallback)(normalize(onEntering), [onEntering]);
-  const handleEntered = (0, import_react56.useCallback)(normalize(onEntered), [onEntered]);
-  const handleExit = (0, import_react56.useCallback)(normalize(onExit), [onExit]);
-  const handleExiting = (0, import_react56.useCallback)(normalize(onExiting), [onExiting]);
-  const handleExited = (0, import_react56.useCallback)(normalize(onExited), [onExited]);
-  const handleAddEndListener = (0, import_react56.useCallback)(normalize(addEndListener), [addEndListener]);
+  const handleEnter = (0, import_react52.useCallback)(normalize(onEnter), [onEnter]);
+  const handleEntering = (0, import_react52.useCallback)(normalize(onEntering), [onEntering]);
+  const handleEntered = (0, import_react52.useCallback)(normalize(onEntered), [onEntered]);
+  const handleExit = (0, import_react52.useCallback)(normalize(onExit), [onExit]);
+  const handleExiting = (0, import_react52.useCallback)(normalize(onExiting), [onExiting]);
+  const handleExited = (0, import_react52.useCallback)(normalize(onExited), [onExited]);
+  const handleAddEndListener = (0, import_react52.useCallback)(normalize(addEndListener), [addEndListener]);
   return Object.assign({}, props, {
     nodeRef
   }, onEnter && {
@@ -33647,14 +32716,14 @@ function useRTGTransitionProps(_ref) {
       children(status, Object.assign({}, innerProps, {
         ref: mergedRef
       }))
-    ) : /* @__PURE__ */ (0, import_react56.cloneElement)(children, {
+    ) : /* @__PURE__ */ (0, import_react52.cloneElement)(children, {
       ref: mergedRef
     })
   });
 }
 
 // node_modules/@restart/ui/esm/RTGTransition.js
-var import_jsx_runtime53 = __toESM(require_jsx_runtime());
+var import_jsx_runtime47 = __toESM(require_jsx_runtime());
 var _excluded9 = ["component"];
 function _objectWithoutPropertiesLoose8(r, e) {
   if (null == r)
@@ -33668,25 +32737,25 @@ function _objectWithoutPropertiesLoose8(r, e) {
     }
   return t;
 }
-var RTGTransition = /* @__PURE__ */ React58.forwardRef((_ref, ref) => {
+var RTGTransition = /* @__PURE__ */ React60.forwardRef((_ref, ref) => {
   let {
     component: Component2
   } = _ref, props = _objectWithoutPropertiesLoose8(_ref, _excluded9);
   const transitionProps = useRTGTransitionProps(props);
-  return /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(Component2, Object.assign({
+  return /* @__PURE__ */ (0, import_jsx_runtime47.jsx)(Component2, Object.assign({
     ref
   }, transitionProps));
 });
 var RTGTransition_default = RTGTransition;
 
 // node_modules/@restart/ui/esm/ImperativeTransition.js
-var import_jsx_runtime54 = __toESM(require_jsx_runtime());
+var import_jsx_runtime48 = __toESM(require_jsx_runtime());
 function useTransition({
   in: inProp,
   onTransition
 }) {
-  const ref = (0, import_react57.useRef)(null);
-  const isInitialRef = (0, import_react57.useRef)(true);
+  const ref = (0, import_react53.useRef)(null);
+  const isInitialRef = (0, import_react53.useRef)(true);
   const handleTransition = useEventCallback2(onTransition);
   useIsomorphicEffect_default(() => {
     if (!ref.current) {
@@ -33718,7 +32787,7 @@ function ImperativeTransition({
   onEntered,
   transition
 }) {
-  const [exited, setExited] = (0, import_react57.useState)(!inProp);
+  const [exited, setExited] = (0, import_react53.useState)(!inProp);
   if (inProp && exited) {
     setExited(false);
   }
@@ -33743,26 +32812,26 @@ function ImperativeTransition({
     }
   });
   const combinedRef = useMergedRefs_default2(ref, getChildRef(children));
-  return exited && !inProp ? null : /* @__PURE__ */ (0, import_react57.cloneElement)(children, {
+  return exited && !inProp ? null : /* @__PURE__ */ (0, import_react53.cloneElement)(children, {
     ref: combinedRef
   });
 }
 function renderTransition(component, runTransition, props) {
   if (component) {
-    return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(RTGTransition_default, Object.assign({}, props, {
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(RTGTransition_default, Object.assign({}, props, {
       component
     }));
   }
   if (runTransition) {
-    return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(ImperativeTransition, Object.assign({}, props, {
+    return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(ImperativeTransition, Object.assign({}, props, {
       transition: runTransition
     }));
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(NoopTransition_default, Object.assign({}, props));
+  return /* @__PURE__ */ (0, import_jsx_runtime48.jsx)(NoopTransition_default, Object.assign({}, props));
 }
 
 // node_modules/@restart/ui/esm/Modal.js
-var import_jsx_runtime55 = __toESM(require_jsx_runtime());
+var import_jsx_runtime49 = __toESM(require_jsx_runtime());
 var _excluded10 = ["show", "role", "className", "style", "children", "backdrop", "keyboard", "onBackdropClick", "onEscapeKeyDown", "transition", "runTransition", "backdropTransition", "runBackdropTransition", "autoFocus", "enforceFocus", "restoreFocus", "restoreFocusOptions", "renderDialog", "renderBackdrop", "manager", "container", "onShow", "onHide", "onExit", "onExited", "onExiting", "onEnter", "onEntering", "onEntered"];
 function _objectWithoutPropertiesLoose9(r, e) {
   if (null == r)
@@ -33787,7 +32856,7 @@ function getManager(window2) {
 function useModalManager(provided) {
   const window2 = useWindow();
   const modalManager = provided || getManager(window2);
-  const modal = (0, import_react58.useRef)({
+  const modal = (0, import_react54.useRef)({
     dialog: null,
     backdrop: null
   });
@@ -33795,15 +32864,15 @@ function useModalManager(provided) {
     add: () => modalManager.add(modal.current),
     remove: () => modalManager.remove(modal.current),
     isTopModal: () => modalManager.isTopModal(modal.current),
-    setDialogRef: (0, import_react58.useCallback)((ref) => {
+    setDialogRef: (0, import_react54.useCallback)((ref) => {
       modal.current.dialog = ref;
     }, []),
-    setBackdropRef: (0, import_react58.useCallback)((ref) => {
+    setBackdropRef: (0, import_react54.useCallback)((ref) => {
       modal.current.backdrop = ref;
     }, [])
   });
 }
-var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
+var Modal = /* @__PURE__ */ (0, import_react54.forwardRef)((_ref, ref) => {
   let {
     show = false,
     role = "dialog",
@@ -33823,7 +32892,7 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
     restoreFocus = true,
     restoreFocusOptions,
     renderDialog,
-    renderBackdrop = (props) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", Object.assign({}, props)),
+    renderBackdrop = (props) => /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", Object.assign({}, props)),
     manager: providedManager,
     container: containerRef,
     onShow,
@@ -33841,9 +32910,9 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
   const modal = useModalManager(providedManager);
   const isMounted = useMounted();
   const prevShow = usePrevious(show);
-  const [exited, setExited] = (0, import_react58.useState)(!show);
-  const lastFocusRef = (0, import_react58.useRef)(null);
-  (0, import_react58.useImperativeHandle)(ref, () => modal, [modal]);
+  const [exited, setExited] = (0, import_react54.useState)(!show);
+  const lastFocusRef = (0, import_react54.useRef)(null);
+  (0, import_react54.useImperativeHandle)(ref, () => modal, [modal]);
   if (canUseDOM_default && !prevShow && show) {
     lastFocusRef.current = activeElement(ownerWindow2 == null ? void 0 : ownerWindow2.document);
   }
@@ -33883,7 +32952,7 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
       lastFocusRef.current = null;
     }
   });
-  (0, import_react58.useEffect)(() => {
+  (0, import_react54.useEffect)(() => {
     if (!show || !container)
       return;
     handleShow();
@@ -33893,7 +32962,7 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
     /* should never change: */
     handleShow
   ]);
-  (0, import_react58.useEffect)(() => {
+  (0, import_react54.useEffect)(() => {
     if (!exited)
       return;
     handleHide();
@@ -33927,8 +32996,8 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
       }
     }
   });
-  const removeFocusListenerRef = (0, import_react58.useRef)();
-  const removeKeydownListenerRef = (0, import_react58.useRef)();
+  const removeFocusListenerRef = (0, import_react54.useRef)();
+  const removeKeydownListenerRef = (0, import_react54.useRef)();
   const handleHidden = (...args) => {
     setExited(true);
     onExited == null ? void 0 : onExited(...args);
@@ -33946,8 +33015,8 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
     className,
     tabIndex: -1
   });
-  let dialog = renderDialog ? renderDialog(dialogProps) : /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("div", Object.assign({}, dialogProps, {
-    children: /* @__PURE__ */ React60.cloneElement(children, {
+  let dialog = renderDialog ? renderDialog(dialogProps) : /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", Object.assign({}, dialogProps, {
+    children: /* @__PURE__ */ React62.cloneElement(children, {
       role: "document"
     })
   }));
@@ -33978,8 +33047,8 @@ var Modal = /* @__PURE__ */ (0, import_react58.forwardRef)((_ref, ref) => {
       children: backdropElement
     });
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_jsx_runtime55.Fragment, {
-    children: /* @__PURE__ */ import_react_dom3.default.createPortal(/* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, {
+  return /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_jsx_runtime49.Fragment, {
+    children: /* @__PURE__ */ import_react_dom3.default.createPortal(/* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, {
       children: [backdropElement, dialog]
     }), container)
   });
@@ -34075,19 +33144,19 @@ function getSharedManager(options) {
 }
 
 // node_modules/react-bootstrap/esm/ModalBody.js
-var React61 = __toESM(require_react());
-var import_classnames31 = __toESM(require_classnames());
-var import_jsx_runtime56 = __toESM(require_jsx_runtime());
-var ModalBody = /* @__PURE__ */ React61.forwardRef(({
+var React63 = __toESM(require_react());
+var import_classnames34 = __toESM(require_classnames());
+var import_jsx_runtime50 = __toESM(require_jsx_runtime());
+var ModalBody = /* @__PURE__ */ React63.forwardRef(({
   className,
   bsPrefix,
   as: Component2 = "div",
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal-body");
-  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(Component2, {
     ref,
-    className: (0, import_classnames31.default)(className, bsPrefix),
+    className: (0, import_classnames34.default)(className, bsPrefix),
     ...props
   });
 });
@@ -34095,18 +33164,18 @@ ModalBody.displayName = "ModalBody";
 var ModalBody_default = ModalBody;
 
 // node_modules/react-bootstrap/esm/ModalContext.js
-var React62 = __toESM(require_react());
-var ModalContext = /* @__PURE__ */ React62.createContext({
+var React64 = __toESM(require_react());
+var ModalContext = /* @__PURE__ */ React64.createContext({
   onHide() {
   }
 });
 var ModalContext_default = ModalContext;
 
 // node_modules/react-bootstrap/esm/ModalDialog.js
-var import_classnames32 = __toESM(require_classnames());
-var React63 = __toESM(require_react());
-var import_jsx_runtime57 = __toESM(require_jsx_runtime());
-var ModalDialog = /* @__PURE__ */ React63.forwardRef(({
+var import_classnames35 = __toESM(require_classnames());
+var React65 = __toESM(require_react());
+var import_jsx_runtime51 = __toESM(require_jsx_runtime());
+var ModalDialog = /* @__PURE__ */ React65.forwardRef(({
   bsPrefix,
   className,
   contentClassName,
@@ -34120,12 +33189,12 @@ var ModalDialog = /* @__PURE__ */ React63.forwardRef(({
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal");
   const dialogClass = `${bsPrefix}-dialog`;
   const fullScreenClass = typeof fullscreen === "string" ? `${bsPrefix}-fullscreen-${fullscreen}` : `${bsPrefix}-fullscreen`;
-  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("div", {
     ...props,
     ref,
-    className: (0, import_classnames32.default)(dialogClass, className, size2 && `${bsPrefix}-${size2}`, centered && `${dialogClass}-centered`, scrollable && `${dialogClass}-scrollable`, fullscreen && fullScreenClass),
-    children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", {
-      className: (0, import_classnames32.default)(`${bsPrefix}-content`, contentClassName),
+    className: (0, import_classnames35.default)(dialogClass, className, size2 && `${bsPrefix}-${size2}`, centered && `${dialogClass}-centered`, scrollable && `${dialogClass}-scrollable`, fullscreen && fullScreenClass),
+    children: /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("div", {
+      className: (0, import_classnames35.default)(`${bsPrefix}-content`, contentClassName),
       children
     })
   });
@@ -34134,19 +33203,19 @@ ModalDialog.displayName = "ModalDialog";
 var ModalDialog_default = ModalDialog;
 
 // node_modules/react-bootstrap/esm/ModalFooter.js
-var React64 = __toESM(require_react());
-var import_classnames33 = __toESM(require_classnames());
-var import_jsx_runtime58 = __toESM(require_jsx_runtime());
-var ModalFooter = /* @__PURE__ */ React64.forwardRef(({
+var React66 = __toESM(require_react());
+var import_classnames36 = __toESM(require_classnames());
+var import_jsx_runtime52 = __toESM(require_jsx_runtime());
+var ModalFooter = /* @__PURE__ */ React66.forwardRef(({
   className,
   bsPrefix,
   as: Component2 = "div",
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal-footer");
-  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime52.jsx)(Component2, {
     ref,
-    className: (0, import_classnames33.default)(className, bsPrefix),
+    className: (0, import_classnames36.default)(className, bsPrefix),
     ...props
   });
 });
@@ -34154,15 +33223,15 @@ ModalFooter.displayName = "ModalFooter";
 var ModalFooter_default = ModalFooter;
 
 // node_modules/react-bootstrap/esm/ModalHeader.js
-var import_classnames34 = __toESM(require_classnames());
-var React66 = __toESM(require_react());
+var import_classnames37 = __toESM(require_classnames());
+var React68 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/AbstractModalHeader.js
-var React65 = __toESM(require_react());
-var import_react59 = __toESM(require_react());
-var import_jsx_runtime59 = __toESM(require_jsx_runtime());
-var import_jsx_runtime60 = __toESM(require_jsx_runtime());
-var AbstractModalHeader = /* @__PURE__ */ React65.forwardRef(({
+var React67 = __toESM(require_react());
+var import_react55 = __toESM(require_react());
+var import_jsx_runtime53 = __toESM(require_jsx_runtime());
+var import_jsx_runtime54 = __toESM(require_jsx_runtime());
+var AbstractModalHeader = /* @__PURE__ */ React67.forwardRef(({
   closeLabel = "Close",
   closeVariant,
   closeButton = false,
@@ -34170,15 +33239,15 @@ var AbstractModalHeader = /* @__PURE__ */ React65.forwardRef(({
   children,
   ...props
 }, ref) => {
-  const context4 = (0, import_react59.useContext)(ModalContext_default);
+  const context4 = (0, import_react55.useContext)(ModalContext_default);
   const handleClick = useEventCallback(() => {
     context4 == null || context4.onHide();
     onHide == null || onHide();
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime60.jsxs)("div", {
+  return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", {
     ref,
     ...props,
-    children: [children, closeButton && /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(CloseButton_default, {
+    children: [children, closeButton && /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(CloseButton_default, {
       "aria-label": closeLabel,
       variant: closeVariant,
       onClick: handleClick
@@ -34189,8 +33258,8 @@ AbstractModalHeader.displayName = "AbstractModalHeader";
 var AbstractModalHeader_default = AbstractModalHeader;
 
 // node_modules/react-bootstrap/esm/ModalHeader.js
-var import_jsx_runtime61 = __toESM(require_jsx_runtime());
-var ModalHeader = /* @__PURE__ */ React66.forwardRef(({
+var import_jsx_runtime55 = __toESM(require_jsx_runtime());
+var ModalHeader = /* @__PURE__ */ React68.forwardRef(({
   bsPrefix,
   className,
   closeLabel = "Close",
@@ -34198,10 +33267,10 @@ var ModalHeader = /* @__PURE__ */ React66.forwardRef(({
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal-header");
-  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(AbstractModalHeader_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(AbstractModalHeader_default, {
     ref,
     ...props,
-    className: (0, import_classnames34.default)(className, bsPrefix),
+    className: (0, import_classnames37.default)(className, bsPrefix),
     closeLabel,
     closeButton
   });
@@ -34210,20 +33279,20 @@ ModalHeader.displayName = "ModalHeader";
 var ModalHeader_default = ModalHeader;
 
 // node_modules/react-bootstrap/esm/ModalTitle.js
-var React67 = __toESM(require_react());
-var import_classnames35 = __toESM(require_classnames());
-var import_jsx_runtime62 = __toESM(require_jsx_runtime());
+var React69 = __toESM(require_react());
+var import_classnames38 = __toESM(require_classnames());
+var import_jsx_runtime56 = __toESM(require_jsx_runtime());
 var DivStyledAsH4 = divWithClassName_default("h4");
-var ModalTitle = /* @__PURE__ */ React67.forwardRef(({
+var ModalTitle = /* @__PURE__ */ React69.forwardRef(({
   className,
   bsPrefix,
   as: Component2 = DivStyledAsH4,
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal-title");
-  return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime56.jsx)(Component2, {
     ref,
-    className: (0, import_classnames35.default)(className, bsPrefix),
+    className: (0, import_classnames38.default)(className, bsPrefix),
     ...props
   });
 });
@@ -34231,20 +33300,20 @@ ModalTitle.displayName = "ModalTitle";
 var ModalTitle_default = ModalTitle;
 
 // node_modules/react-bootstrap/esm/Modal.js
-var import_jsx_runtime63 = __toESM(require_jsx_runtime());
+var import_jsx_runtime57 = __toESM(require_jsx_runtime());
 function DialogTransition(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Fade_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Fade_default, {
     ...props,
     timeout: null
   });
 }
 function BackdropTransition(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Fade_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Fade_default, {
     ...props,
     timeout: null
   });
 }
-var Modal2 = /* @__PURE__ */ React68.forwardRef(({
+var Modal2 = /* @__PURE__ */ React70.forwardRef(({
   bsPrefix,
   className,
   style: style2,
@@ -34279,17 +33348,17 @@ var Modal2 = /* @__PURE__ */ React68.forwardRef(({
   manager: propsManager,
   ...props
 }, ref) => {
-  const [modalStyle, setStyle] = (0, import_react60.useState)({});
-  const [animateStaticModal, setAnimateStaticModal] = (0, import_react60.useState)(false);
-  const waitingForMouseUpRef = (0, import_react60.useRef)(false);
-  const ignoreBackdropClickRef = (0, import_react60.useRef)(false);
-  const removeStaticModalAnimationRef = (0, import_react60.useRef)(null);
+  const [modalStyle, setStyle] = (0, import_react56.useState)({});
+  const [animateStaticModal, setAnimateStaticModal] = (0, import_react56.useState)(false);
+  const waitingForMouseUpRef = (0, import_react56.useRef)(false);
+  const ignoreBackdropClickRef = (0, import_react56.useRef)(false);
+  const removeStaticModalAnimationRef = (0, import_react56.useRef)(null);
   const [modal, setModalRef] = useCallbackRef2();
   const mergedRef = useMergedRefs_default(ref, setModalRef);
   const handleHide = useEventCallback(onHide);
   const isRTL = useIsRTL();
   bsPrefix = useBootstrapPrefix(bsPrefix, "modal");
-  const modalContext = (0, import_react60.useMemo)(() => ({
+  const modalContext = (0, import_react56.useMemo)(() => ({
     onHide: handleHide
   }), [handleHide]);
   function getModalManager() {
@@ -34380,27 +33449,27 @@ var Modal2 = /* @__PURE__ */ React68.forwardRef(({
     onExited == null || onExited(node);
     removeEventListener_default(window, "resize", handleWindowResize);
   };
-  const renderBackdrop = (0, import_react60.useCallback)((backdropProps) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", {
+  const renderBackdrop = (0, import_react56.useCallback)((backdropProps) => /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", {
     ...backdropProps,
-    className: (0, import_classnames36.default)(`${bsPrefix}-backdrop`, backdropClassName, !animation && "show")
+    className: (0, import_classnames39.default)(`${bsPrefix}-backdrop`, backdropClassName, !animation && "show")
   }), [animation, backdropClassName, bsPrefix]);
   const baseModalStyle = {
     ...style2,
     ...modalStyle
   };
   baseModalStyle.display = "block";
-  const renderDialog = (dialogProps) => /* @__PURE__ */ (0, import_jsx_runtime63.jsx)("div", {
+  const renderDialog = (dialogProps) => /* @__PURE__ */ (0, import_jsx_runtime57.jsx)("div", {
     role: "dialog",
     ...dialogProps,
     style: baseModalStyle,
-    className: (0, import_classnames36.default)(className, bsPrefix, animateStaticModal && `${bsPrefix}-static`, !animation && "show"),
+    className: (0, import_classnames39.default)(className, bsPrefix, animateStaticModal && `${bsPrefix}-static`, !animation && "show"),
     onClick: backdrop ? handleClick : void 0,
     onMouseUp: handleMouseUp,
     "data-bs-theme": dataBsTheme,
     "aria-label": ariaLabel,
     "aria-labelledby": ariaLabelledby,
     "aria-describedby": ariaDescribedby,
-    children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Dialog, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Dialog, {
       ...props,
       onMouseDown: handleDialogMouseDown,
       className: dialogClassName,
@@ -34408,9 +33477,9 @@ var Modal2 = /* @__PURE__ */ React68.forwardRef(({
       children
     })
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(ModalContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(ModalContext_default.Provider, {
     value: modalContext,
-    children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(Modal_default, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime57.jsx)(Modal_default, {
       show,
       ref: mergedRef,
       backdrop,
@@ -34449,24 +33518,24 @@ var Modal_default2 = Object.assign(Modal2, {
 });
 
 // node_modules/react-bootstrap/esm/Nav.js
-var import_classnames39 = __toESM(require_classnames());
-var React71 = __toESM(require_react());
-var import_react61 = __toESM(require_react());
+var import_classnames42 = __toESM(require_classnames());
+var React73 = __toESM(require_react());
+var import_react57 = __toESM(require_react());
 
 // node_modules/react-bootstrap/esm/NavItem.js
-var React69 = __toESM(require_react());
-var import_classnames37 = __toESM(require_classnames());
-var import_jsx_runtime64 = __toESM(require_jsx_runtime());
-var NavItem2 = /* @__PURE__ */ React69.forwardRef(({
+var React71 = __toESM(require_react());
+var import_classnames40 = __toESM(require_classnames());
+var import_jsx_runtime58 = __toESM(require_jsx_runtime());
+var NavItem2 = /* @__PURE__ */ React71.forwardRef(({
   className,
   bsPrefix,
   as: Component2 = "div",
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "nav-item");
-  return /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime58.jsx)(Component2, {
     ref,
-    className: (0, import_classnames37.default)(className, bsPrefix),
+    className: (0, import_classnames40.default)(className, bsPrefix),
     ...props
   });
 });
@@ -34474,10 +33543,10 @@ NavItem2.displayName = "NavItem";
 var NavItem_default2 = NavItem2;
 
 // node_modules/react-bootstrap/esm/NavLink.js
-var import_classnames38 = __toESM(require_classnames());
-var React70 = __toESM(require_react());
-var import_jsx_runtime65 = __toESM(require_jsx_runtime());
-var NavLink2 = /* @__PURE__ */ React70.forwardRef(({
+var import_classnames41 = __toESM(require_classnames());
+var React72 = __toESM(require_react());
+var import_jsx_runtime59 = __toESM(require_jsx_runtime());
+var NavLink2 = /* @__PURE__ */ React72.forwardRef(({
   bsPrefix,
   className,
   as: Component2 = Anchor_default,
@@ -34493,20 +33562,20 @@ var NavLink2 = /* @__PURE__ */ React70.forwardRef(({
     disabled,
     ...props
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime59.jsx)(Component2, {
     ...props,
     ...navItemProps,
     ref,
     disabled,
-    className: (0, import_classnames38.default)(className, bsPrefix, disabled && "disabled", meta.isActive && "active")
+    className: (0, import_classnames41.default)(className, bsPrefix, disabled && "disabled", meta.isActive && "active")
   });
 });
 NavLink2.displayName = "NavLink";
 var NavLink_default = NavLink2;
 
 // node_modules/react-bootstrap/esm/Nav.js
-var import_jsx_runtime66 = __toESM(require_jsx_runtime());
-var Nav2 = /* @__PURE__ */ React71.forwardRef((uncontrolledProps, ref) => {
+var import_jsx_runtime60 = __toESM(require_jsx_runtime());
+var Nav2 = /* @__PURE__ */ React73.forwardRef((uncontrolledProps, ref) => {
   const {
     as = "div",
     bsPrefix: initialBsPrefix,
@@ -34525,8 +33594,8 @@ var Nav2 = /* @__PURE__ */ React71.forwardRef((uncontrolledProps, ref) => {
   let navbarBsPrefix;
   let cardHeaderBsPrefix;
   let isNavbar = false;
-  const navbarContext = (0, import_react61.useContext)(NavbarContext_default);
-  const cardHeaderContext = (0, import_react61.useContext)(CardHeaderContext_default);
+  const navbarContext = (0, import_react57.useContext)(NavbarContext_default);
+  const cardHeaderContext = (0, import_react57.useContext)(CardHeaderContext_default);
   if (navbarContext) {
     navbarBsPrefix = navbarContext.bsPrefix;
     isNavbar = navbar == null ? true : navbar;
@@ -34535,11 +33604,11 @@ var Nav2 = /* @__PURE__ */ React71.forwardRef((uncontrolledProps, ref) => {
       cardHeaderBsPrefix
     } = cardHeaderContext);
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Nav_default, {
+  return /* @__PURE__ */ (0, import_jsx_runtime60.jsx)(Nav_default, {
     as,
     ref,
     activeKey,
-    className: (0, import_classnames39.default)(className, {
+    className: (0, import_classnames42.default)(className, {
       [bsPrefix]: !isNavbar,
       [`${navbarBsPrefix}-nav`]: isNavbar,
       [`${navbarBsPrefix}-nav-scroll`]: isNavbar && navbarScroll,
@@ -34558,10 +33627,10 @@ var Nav_default2 = Object.assign(Nav2, {
 });
 
 // node_modules/react-bootstrap/esm/Row.js
-var import_classnames40 = __toESM(require_classnames());
-var React72 = __toESM(require_react());
-var import_jsx_runtime67 = __toESM(require_jsx_runtime());
-var Row = /* @__PURE__ */ React72.forwardRef(({
+var import_classnames43 = __toESM(require_classnames());
+var React74 = __toESM(require_react());
+var import_jsx_runtime61 = __toESM(require_jsx_runtime());
+var Row = /* @__PURE__ */ React74.forwardRef(({
   bsPrefix,
   className,
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
@@ -34588,10 +33657,10 @@ var Row = /* @__PURE__ */ React72.forwardRef(({
     if (cols != null)
       classes.push(`${sizePrefix}${infix}-${cols}`);
   });
-  return /* @__PURE__ */ (0, import_jsx_runtime67.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime61.jsx)(Component2, {
     ref,
     ...props,
-    className: (0, import_classnames40.default)(className, decoratedBsPrefix, ...classes)
+    className: (0, import_classnames43.default)(className, decoratedBsPrefix, ...classes)
   });
 });
 Row.displayName = "Row";
@@ -34601,13 +33670,13 @@ var Row_default = Row;
 var import_prop_types6 = __toESM(require_prop_types());
 
 // node_modules/@restart/ui/esm/Tabs.js
-var React74 = __toESM(require_react());
-var import_react63 = __toESM(require_react());
+var React76 = __toESM(require_react());
+var import_react59 = __toESM(require_react());
 
 // node_modules/@restart/ui/esm/TabPanel.js
-var React73 = __toESM(require_react());
-var import_react62 = __toESM(require_react());
-var import_jsx_runtime68 = __toESM(require_jsx_runtime());
+var React75 = __toESM(require_react());
+var import_react58 = __toESM(require_react());
+var import_jsx_runtime62 = __toESM(require_jsx_runtime());
 var _excluded11 = ["active", "eventKey", "mountOnEnter", "transition", "unmountOnExit", "role", "onEnter", "onEntering", "onEntered", "onExit", "onExiting", "onExited"];
 var _excluded22 = ["activeKey", "getControlledId", "getControllerId"];
 var _excluded32 = ["as"];
@@ -34638,7 +33707,7 @@ function useTabPanel(_ref) {
     onExiting,
     onExited
   } = _ref, props = _objectWithoutPropertiesLoose10(_ref, _excluded11);
-  const context4 = (0, import_react62.useContext)(TabContext_default);
+  const context4 = (0, import_react58.useContext)(TabContext_default);
   if (!context4)
     return [Object.assign({}, props, {
       role
@@ -34679,7 +33748,7 @@ function useTabPanel(_ref) {
     onExited
   }];
 }
-var TabPanel = /* @__PURE__ */ React73.forwardRef(
+var TabPanel = /* @__PURE__ */ React75.forwardRef(
   // Need to define the default "as" during prop destructuring to be compatible with styled-components github.com/react-bootstrap/react-bootstrap/issues/3595
   (_ref2, ref) => {
     let {
@@ -34697,11 +33766,11 @@ var TabPanel = /* @__PURE__ */ React73.forwardRef(
       unmountOnExit,
       transition: Transition2 = NoopTransition_default
     }] = useTabPanel(props);
-    return /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(TabContext_default.Provider, {
+    return /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(TabContext_default.Provider, {
       value: null,
-      children: /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(SelectableContext_default.Provider, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(SelectableContext_default.Provider, {
         value: null,
-        children: /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(Transition2, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Transition2, {
           in: isActive,
           onEnter,
           onEntering,
@@ -34711,7 +33780,7 @@ var TabPanel = /* @__PURE__ */ React73.forwardRef(
           onExited,
           mountOnEnter,
           unmountOnExit,
-          children: /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(Component2, Object.assign({}, tabPanelProps, {
+          children: /* @__PURE__ */ (0, import_jsx_runtime62.jsx)(Component2, Object.assign({}, tabPanelProps, {
             ref,
             hidden: !isActive,
             "aria-hidden": !isActive
@@ -34725,7 +33794,7 @@ TabPanel.displayName = "TabPanel";
 var TabPanel_default = TabPanel;
 
 // node_modules/@restart/ui/esm/Tabs.js
-var import_jsx_runtime69 = __toESM(require_jsx_runtime());
+var import_jsx_runtime63 = __toESM(require_jsx_runtime());
 var Tabs = (props) => {
   const {
     id: userId,
@@ -34740,8 +33809,8 @@ var Tabs = (props) => {
   } = props;
   const [activeKey, onSelect] = useUncontrolledProp2(propsActiveKey, defaultActiveKey, propsOnSelect);
   const id = $b5e257d569688ac6$export$619500959fc48b26(userId);
-  const generateChildId = (0, import_react63.useMemo)(() => generateCustomChildId || ((key, type) => id ? `${id}-${type}-${key}` : null), [id, generateCustomChildId]);
-  const tabContext = (0, import_react63.useMemo)(() => ({
+  const generateChildId = (0, import_react59.useMemo)(() => generateCustomChildId || ((key, type) => id ? `${id}-${type}-${key}` : null), [id, generateCustomChildId]);
+  const tabContext = (0, import_react59.useMemo)(() => ({
     onSelect,
     activeKey,
     transition,
@@ -34750,9 +33819,9 @@ var Tabs = (props) => {
     getControlledId: (key) => generateChildId(key, "tabpane"),
     getControllerId: (key) => generateChildId(key, "tab")
   }), [onSelect, activeKey, transition, mountOnEnter, unmountOnExit, generateChildId]);
-  return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(TabContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(TabContext_default.Provider, {
     value: tabContext,
-    children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(SelectableContext_default.Provider, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime63.jsx)(SelectableContext_default.Provider, {
       value: onSelect || null,
       children
     })
@@ -34770,11 +33839,11 @@ function getTabTransitionComponent(transition) {
 }
 
 // node_modules/react-bootstrap/esm/TabContainer.js
-var import_jsx_runtime70 = __toESM(require_jsx_runtime());
+var import_jsx_runtime64 = __toESM(require_jsx_runtime());
 var TabContainer = ({
   transition,
   ...props
-}) => /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Tabs_default, {
+}) => /* @__PURE__ */ (0, import_jsx_runtime64.jsx)(Tabs_default, {
   ...props,
   transition: getTabTransitionComponent(transition)
 });
@@ -34782,19 +33851,19 @@ TabContainer.displayName = "TabContainer";
 var TabContainer_default = TabContainer;
 
 // node_modules/react-bootstrap/esm/TabContent.js
-var React75 = __toESM(require_react());
-var import_classnames41 = __toESM(require_classnames());
-var import_jsx_runtime71 = __toESM(require_jsx_runtime());
-var TabContent = /* @__PURE__ */ React75.forwardRef(({
+var React77 = __toESM(require_react());
+var import_classnames44 = __toESM(require_classnames());
+var import_jsx_runtime65 = __toESM(require_jsx_runtime());
+var TabContent = /* @__PURE__ */ React77.forwardRef(({
   className,
   bsPrefix,
   as: Component2 = "div",
   ...props
 }, ref) => {
   bsPrefix = useBootstrapPrefix(bsPrefix, "tab-content");
-  return /* @__PURE__ */ (0, import_jsx_runtime71.jsx)(Component2, {
+  return /* @__PURE__ */ (0, import_jsx_runtime65.jsx)(Component2, {
     ref,
-    className: (0, import_classnames41.default)(className, bsPrefix),
+    className: (0, import_classnames44.default)(className, bsPrefix),
     ...props
   });
 });
@@ -34802,10 +33871,10 @@ TabContent.displayName = "TabContent";
 var TabContent_default = TabContent;
 
 // node_modules/react-bootstrap/esm/TabPane.js
-var import_classnames42 = __toESM(require_classnames());
-var React76 = __toESM(require_react());
-var import_jsx_runtime72 = __toESM(require_jsx_runtime());
-var TabPane = /* @__PURE__ */ React76.forwardRef(({
+var import_classnames45 = __toESM(require_classnames());
+var React78 = __toESM(require_react());
+var import_jsx_runtime66 = __toESM(require_jsx_runtime());
+var TabPane = /* @__PURE__ */ React78.forwardRef(({
   bsPrefix,
   transition,
   ...props
@@ -34831,11 +33900,11 @@ var TabPane = /* @__PURE__ */ React76.forwardRef(({
     transition: getTabTransitionComponent(transition)
   });
   const prefix = useBootstrapPrefix(bsPrefix, "tab-pane");
-  return /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(TabContext_default.Provider, {
+  return /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(TabContext_default.Provider, {
     value: null,
-    children: /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(SelectableContext_default.Provider, {
+    children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(SelectableContext_default.Provider, {
       value: null,
-      children: /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(Transition2, {
+      children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Transition2, {
         in: isActive,
         onEnter,
         onEntering,
@@ -34845,10 +33914,10 @@ var TabPane = /* @__PURE__ */ React76.forwardRef(({
         onExited,
         mountOnEnter,
         unmountOnExit,
-        children: /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(Component2, {
+        children: /* @__PURE__ */ (0, import_jsx_runtime66.jsx)(Component2, {
           ...rest,
           ref,
-          className: (0, import_classnames42.default)(className, prefix, isActive && "active")
+          className: (0, import_classnames45.default)(className, prefix, isActive && "active")
         })
       })
     })
@@ -34887,282 +33956,162 @@ var Tab_default = Object.assign(Tab, {
   Pane: TabPane_default
 });
 
-// src/frontend/LeftSidebar.tsx
-var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
-function LeftSidebar({
+// src/frontend/style.ts
+var BaseColor = "#4A154B";
+
+// src/frontend/components/HorizontalNav/NavButton.tsx
+var import_jsx_runtime67 = __toESM(require_jsx_runtime(), 1);
+var NavButton = ({
+  label,
+  icon,
+  isActive,
+  onClick,
+  onMouseEnter,
+  onMouseLeave
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime67.jsxs)(
+    "button",
+    {
+      style: {
+        background: isActive ? "#611f69" : "transparent",
+        border: "none",
+        color: "white",
+        padding: "8px 16px",
+        borderRadius: "20px",
+        cursor: "pointer",
+        whiteSpace: "nowrap",
+        fontSize: "14px",
+        transition: "background-color 0.2s ease"
+      },
+      onClick,
+      onMouseEnter,
+      onMouseLeave,
+      children: [
+        icon && /* @__PURE__ */ (0, import_jsx_runtime67.jsx)("span", { children: icon }),
+        label
+      ]
+    }
+  );
+};
+
+// src/frontend/components/HorizontalNav/navButtonUtils.ts
+var createHoverHandlers = (isActive, activeColor = "#611f69") => {
+  const onMouseEnter = (e) => {
+    if (!isActive) {
+      e.currentTarget.style.backgroundColor = activeColor;
+    }
+  };
+  const onMouseLeave = (e) => {
+    if (!isActive) {
+      e.currentTarget.style.backgroundColor = "transparent";
+    }
+  };
+  return { onMouseEnter, onMouseLeave };
+};
+
+// src/frontend/UI/HorizontalNav.tsx
+var import_jsx_runtime68 = __toESM(require_jsx_runtime(), 1);
+function HorizontalNav({
   activeTab,
-  setActiveTab
+  setActiveTab,
+  onMyProfileClick
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(Nav_default2, { variant: "pills", className: "flex-column", style: { padding: "20px 0" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "popular",
-        active: activeTab === "popular",
-        onClick: () => {
-          console.log("Popular tab clicked directly");
-          setActiveTab("popular");
-        },
-        style: {
-          color: "#FFD700",
-          borderRadius: 0,
-          backgroundColor: activeTab === "popular" ? "#611f69" : "transparent",
-          fontWeight: "bold",
-          fontSize: "16px"
-          // borderBottom: "2px solid #FFD700",
-          // padding: "15px 20px"
-        },
-        children: "Indra"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "feed",
-        active: activeTab === "feed",
-        onClick: () => {
-          console.log("Feed tab clicked directly");
-          setActiveTab("feed");
-        },
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "feed" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F4F0} Feed"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "recommendations",
-        active: activeTab === "recommendations",
-        onClick: () => setActiveTab("recommendations"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "recommendations" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F4A1} Recommendations"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      "hr",
-      {
-        style: {
-          margin: "10px 20px",
-          borderColor: "#611f69",
-          opacity: 0.5
+  const handleProfileClick = () => {
+    setActiveTab("profile");
+    if (onMyProfileClick) {
+      onMyProfileClick();
+    }
+  };
+  const profileHoverHandlers = createHoverHandlers(activeTab === "profile");
+  const notificationsHoverHandlers = createHoverHandlers(
+    activeTab === "notifications"
+  );
+  const settingsHoverHandlers = createHoverHandlers(activeTab === "settings");
+  return /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(
+    "div",
+    {
+      style: {
+        backgroundColor: BaseColor,
+        padding: "10px 20px",
+        borderBottom: "1px solid #611f69"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime68.jsxs)(
+        "div",
+        {
+          style: {
+            display: "flex",
+            gap: "15px",
+            overflowX: "auto"
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(
+              NavButton,
+              {
+                label: "My Profile",
+                icon: "\u{1F464} ",
+                isActive: activeTab === "profile",
+                onClick: handleProfileClick,
+                onMouseEnter: profileHoverHandlers.onMouseEnter,
+                onMouseLeave: profileHoverHandlers.onMouseLeave
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(
+              NavButton,
+              {
+                label: "Notifications",
+                icon: "\u{1F514} ",
+                isActive: activeTab === "notifications",
+                onClick: () => setActiveTab("notifications"),
+                onMouseEnter: notificationsHoverHandlers.onMouseEnter,
+                onMouseLeave: notificationsHoverHandlers.onMouseLeave
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime68.jsx)(
+              NavButton,
+              {
+                label: "Settings",
+                icon: "\u2699\uFE0F ",
+                isActive: activeTab === "settings",
+                onClick: () => setActiveTab("settings"),
+                onMouseEnter: settingsHoverHandlers.onMouseEnter,
+                onMouseLeave: settingsHoverHandlers.onMouseLeave
+              }
+            )
+          ]
         }
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "friends",
-        active: activeTab === "friends",
-        onClick: () => setActiveTab("friends"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "friends" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F465} Friends"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "following",
-        active: activeTab === "following",
-        onClick: () => setActiveTab("following"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "following" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F440} Following"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "followers",
-        active: activeTab === "followers",
-        onClick: () => setActiveTab("followers"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "followers" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F465} Followers"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "neighbors",
-        active: activeTab === "neighbors",
-        onClick: () => setActiveTab("neighbors"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "neighbors" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F3E0} Neighbors"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "blocked",
-        active: activeTab === "blocked",
-        onClick: () => setActiveTab("blocked"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "blocked" ? "#611f69" : "transparent"
-        },
-        children: "\u{1F6AB} Blocked"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      "hr",
-      {
-        style: {
-          margin: "10px 20px",
-          borderColor: "#611f69",
-          opacity: 0.5
-        }
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "about",
-        active: activeTab === "about",
-        onClick: () => setActiveTab("about"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: activeTab === "about" ? "#611f69" : "transparent"
-        },
-        children: "\u2139\uFE0F About"
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
-      Nav_default2.Link,
-      {
-        eventKey: "login",
-        onClick: () => alert("Login/Logout functionality would go here"),
-        style: {
-          color: "white",
-          borderRadius: 0,
-          backgroundColor: "transparent",
-          cursor: "pointer"
-        },
-        children: "\u{1F510} Login/Logout"
-      }
-    ) })
-  ] });
+      )
+    }
+  );
 }
 
-// src/frontend/ChatWall.tsx
+// src/frontend/UI/MainContent.tsx
 var import_react74 = __toESM(require_react(), 1);
 
-// src/frontend/ChatInputForm.tsx
-var import_jsx_runtime74 = __toESM(require_jsx_runtime(), 1);
-function ChatInputForm({ message, setMessage, handleSubmit, position = "top", replyingTo = null }) {
-  const getPlaceholder = () => {
-    return replyingTo ? "Type your reply..." : "Type your message...";
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
-    "div",
-    {
-      style: {
-        padding: "20px 0",
-        [position === "top" ? "borderBottom" : "borderTop"]: "1px solid #ddd",
-        [position === "top" ? "marginBottom" : "marginTop"]: "20px"
-      },
-      children: /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(Form_default, { onSubmit: handleSubmit, children: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(InputGroup_default, { children: [
-        replyingTo && /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(InputGroup_default.Text, { style: { fontSize: "12px", backgroundColor: "#e9ecef" }, children: "Replying..." }),
-        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
-          Form_default.Control,
-          {
-            type: "text",
-            placeholder: getPlaceholder(),
-            value: message,
-            onChange: (e) => setMessage(e.target.value)
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(Button_default2, { variant: "primary", type: "submit", children: replyingTo ? "Reply" : "Send" })
-      ] }) })
-    }
-  );
+// src/frontend/UI/ChatWall.tsx
+var import_react71 = __toESM(require_react(), 1);
+
+// src/frontend/usePosts.ts
+var import_react60 = __toESM(require_react(), 1);
+
+// src/frontend/utils/sortPosts.ts
+function sortPosts(posts, scrollDirection) {
+  if (scrollDirection === "down") {
+    return [...posts].sort((a, b) => a.timestamp - b.timestamp);
+  } else {
+    return [...posts].sort((a, b) => b.timestamp - a.timestamp);
+  }
+}
+function sortChildren(children, scrollDirection) {
+  return sortPosts(children, scrollDirection);
 }
 
-// src/frontend/SearchForm.tsx
-var import_react64 = __toESM(require_react(), 1);
-var import_jsx_runtime75 = __toESM(require_jsx_runtime(), 1);
-function SearchForm({ onSearch, context: context4 }) {
-  const [query, setQuery] = (0, import_react64.useState)("");
-  const backend2 = (0, import_react64.useContext)(BackendContext);
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const currentUser = await backend2.getCurrentUser();
-    const [userResults, postResults, subjectResults] = await Promise.all([
-      backend2.searchUsers(query, currentUser.uid),
-      backend2.searchPosts(query),
-      backend2.searchSubjects(query)
-    ]);
-    const allResults = [
-      ...userResults.map((user) => ({ type: "user", data: user })),
-      ...postResults.map((post) => ({ type: "post", data: post })),
-      ...subjectResults.map((subject) => ({ type: "subject", data: subject }))
-    ];
-    onSearch(allResults);
-  };
-  const getPlaceholder = () => {
-    if (context4 === "friends") {
-      return "Search for friends...";
-    } else if (context4 === "search") {
-      return "Search users, posts, and subjects...";
-    } else {
-      return "Search...";
-    }
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
-    "div",
-    {
-      style: {
-        padding: "20px 0",
-        borderBottom: "1px solid #ddd",
-        marginBottom: "20px"
-      },
-      children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Form_default, { onSubmit: handleSubmit, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(InputGroup_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
-          Form_default.Control,
-          {
-            type: "text",
-            placeholder: getPlaceholder(),
-            value: query,
-            onChange: (e) => setQuery(e.target.value)
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Button_default2, { variant: "primary", type: "submit", children: "Search" })
-      ] }) })
-    }
-  );
-}
-
-// src/frontend/usePosts.js
-var import_react65 = __toESM(require_react(), 1);
+// src/frontend/usePosts.ts
 function usePosts(context4, room, profileUser = null) {
-  const backend2 = (0, import_react65.useContext)(BackendContext);
-  const [posts, setPosts] = (0, import_react65.useState)([]);
-  const [isLoading, setIsLoading] = (0, import_react65.useState)(true);
+  const backend2 = (0, import_react60.useContext)(BackendContext);
+  const [posts, setPosts] = (0, import_react60.useState)([]);
+  const [isLoading, setIsLoading] = (0, import_react60.useState)(true);
   const allPosts = useSelector(selectPosts);
-  (0, import_react65.useEffect)(() => {
+  (0, import_react60.useEffect)(() => {
     const fetchPosts = async () => {
       setIsLoading(true);
       try {
@@ -35264,24 +34213,1816 @@ function usePosts(context4, room, profileUser = null) {
       );
     }
   };
-  const sortPosts = (posts2, scrollDirection) => {
-    const sortedPosts = [...posts2];
-    if (scrollDirection === "down") {
-      sortedPosts.sort((a, b) => b.timestamp - a.timestamp);
-    } else {
-      sortedPosts.sort((a, b) => a.timestamp - b.timestamp);
-    }
-    return sortedPosts;
+  const sortPostsHook = (posts2, scrollDirection) => {
+    return sortPosts(posts2, scrollDirection);
   };
-  return { posts, setPosts, addPost: addPost2, sortPosts, searchPosts: searchPosts2, isLoading };
+  return { posts, setPosts, addPost: addPost2, sortPosts: sortPostsHook, searchPosts: searchPosts2, isLoading };
 }
 
-// src/frontend/ProfileBanner.tsx
+// src/frontend/UI/LikabilityModal.tsx
+var import_react61 = __toESM(require_react(), 1);
+
+// src/frontend/UI/LikabilitySection.tsx
+var import_jsx_runtime69 = __toESM(require_jsx_runtime(), 1);
+function LikabilitySection({
+  averageLikability: averageLikability2,
+  score,
+  onScoreChange,
+  scoreMessage,
+  color
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Col_default, { md: 6, children: /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)("h5", { children: "Likability" }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)("div", { style: {
+      fontSize: "36px",
+      fontWeight: "bold",
+      color,
+      margin: "10px 0"
+    }, children: [
+      averageLikability2,
+      "/100"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)("div", { style: {
+      height: "15px",
+      backgroundColor: "#e9ecef",
+      borderRadius: "10px",
+      overflow: "hidden",
+      margin: "10px 0"
+    }, children: /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(
+      "div",
+      {
+        style: {
+          height: "100%",
+          backgroundColor: color,
+          width: `${averageLikability2}%`,
+          transition: "width 0.3s ease"
+        }
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsx)("p", { style: { color: "#666", fontSize: "14px" }, children: scoreMessage }),
+    /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)(Form_default.Group, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(Form_default.Label, { children: "Your Likability Rating" }),
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsx)(
+        Form_default.Range,
+        {
+          min: "0",
+          max: "100",
+          value: score,
+          onChange: onScoreChange
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime69.jsxs)("div", { children: [
+        score,
+        "/100"
+      ] })
+    ] })
+  ] }) });
+}
+
+// src/frontend/UI/MetricSection.tsx
+var import_jsx_runtime70 = __toESM(require_jsx_runtime(), 1);
+function MetricSection({
+  title,
+  score,
+  userScore,
+  onUserScoreChange,
+  scoreMessage,
+  color
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Col_default, { md: 6, children: /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)("h5", { children: title }),
+    /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)("div", { style: {
+      fontSize: "24px",
+      fontWeight: "bold",
+      color,
+      margin: "10px 0"
+    }, children: [
+      score,
+      "/100"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)("div", { style: {
+      height: "15px",
+      backgroundColor: "#e9ecef",
+      borderRadius: "10px",
+      overflow: "hidden",
+      margin: "10px 0"
+    }, children: /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+      "div",
+      {
+        style: {
+          height: "100%",
+          backgroundColor: color,
+          width: `${score}%`,
+          transition: "width 0.3s ease"
+        }
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime70.jsx)("p", { style: { color: "#666", fontSize: "14px" }, children: scoreMessage }),
+    /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)(Form_default.Group, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(Form_default.Label, { children: "Your Rating" }),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsx)(
+        Form_default.Range,
+        {
+          min: "0",
+          max: "100",
+          value: userScore,
+          onChange: onUserScoreChange
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime70.jsxs)("div", { children: [
+        userScore,
+        "/100"
+      ] })
+    ] })
+  ] }) });
+}
+
+// src/frontend/UI/AllScoresList.tsx
+var import_jsx_runtime71 = __toESM(require_jsx_runtime(), 1);
+function AllScoresList({ allScores }) {
+  if (allScores.length === 0)
+    return null;
+  return /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)(import_jsx_runtime71.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime71.jsx)("hr", {}),
+    /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)("h5", { children: [
+      "All Likability Ratings (",
+      allScores.length,
+      ")"
+    ] }),
+    allScores.map((ls, index) => /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)("div", { style: {
+      display: "flex",
+      justifyContent: "space-between",
+      margin: "5px 0"
+    }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)("span", { children: [
+        "User ",
+        ls.userId
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime71.jsxs)("span", { children: [
+        ls.score,
+        "/100"
+      ] })
+    ] }, index))
+  ] });
+}
+
+// src/frontend/UI/ActionButtons.tsx
+var import_jsx_runtime72 = __toESM(require_jsx_runtime(), 1);
+function ActionButtons({
+  onSaveAllRatings,
+  onSetLikability,
+  userLikabilityScore
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime72.jsxs)("div", { style: { textAlign: "center", marginTop: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(
+      Button_default2,
+      {
+        variant: "primary",
+        onClick: onSaveAllRatings,
+        style: { marginRight: "10px" },
+        children: "Save All Ratings"
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(
+      Button_default2,
+      {
+        variant: "primary",
+        onClick: onSetLikability,
+        style: { marginRight: "10px" },
+        children: userLikabilityScore !== null ? "Update Likability" : "Set Likability"
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime72.jsx)(
+      Button_default2,
+      {
+        variant: "danger",
+        onClick: () => alert("Report submitted! Thank you for helping keep our community safe."),
+        children: "Report Post"
+      }
+    )
+  ] });
+}
+
+// src/frontend/UI/LikabilityModal.tsx
+var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
+function LikabilityModal({
+  averageLikability: averageLikability2,
+  onHide,
+  postId,
+  setAverageLikability,
+  setUserLikabilityScore,
+  show,
+  userLikabilityScore
+}) {
+  const backend2 = (0, import_react61.useContext)(BackendContext);
+  const [score, setScore] = (0, import_react61.useState)(userLikabilityScore || 0);
+  const [allScores, setAllScores] = (0, import_react61.useState)([]);
+  const [currentUser, setCurrentUser] = (0, import_react61.useState)(null);
+  const [factScore, setFactScore] = (0, import_react61.useState)(50);
+  const [humanScore, setHumanScore] = (0, import_react61.useState)(50);
+  const [truthScore, setTruthScore] = (0, import_react61.useState)(50);
+  const [adultnessScore, setAdultnessScore] = (0, import_react61.useState)(50);
+  const [userFactScore, setUserFactScore] = (0, import_react61.useState)(50);
+  const [userHumanScore, setUserHumanScore] = (0, import_react61.useState)(50);
+  const [userTruthScore, setUserTruthScore] = (0, import_react61.useState)(50);
+  const [userAdultnessScore, setUserAdultnessScore] = (0, import_react61.useState)(50);
+  (0, import_react61.useEffect)(() => {
+    if (show) {
+      setScore(userLikabilityScore || 0);
+      fetchAllScores();
+      fetchCurrentUser();
+      setFactScore(Math.floor(Math.random() * 101));
+      setHumanScore(Math.floor(Math.random() * 101));
+      setTruthScore(Math.floor(Math.random() * 101));
+      setAdultnessScore(Math.floor(Math.random() * 101));
+    }
+  }, [show, userLikabilityScore, postId]);
+  const fetchCurrentUser = async () => {
+    try {
+      const user = await backend2.getCurrentUser();
+      setCurrentUser(user);
+    } catch (error) {
+      console.error("Error fetching current user:", error);
+    }
+  };
+  const fetchAllScores = async () => {
+    try {
+      const scores = await backend2.getLikabilityScores(postId);
+      setAllScores(scores);
+      if (scores.length > 0) {
+        const avg = scores.reduce((sum, ls) => sum + ls.score, 0) / scores.length;
+        setAverageLikability(Math.round(avg));
+      } else {
+        setAverageLikability(0);
+      }
+    } catch (error) {
+      console.error("Error fetching likability scores:", error);
+    }
+  };
+  const handleSetScore = async () => {
+    try {
+      await backend2.setLikabilityScore(postId, currentUser.uid, score);
+      setUserLikabilityScore(score);
+      await fetchAllScores();
+    } catch (error) {
+      console.error("Error setting likability score:", error);
+    }
+  };
+  const handleSetAllScores = async () => {
+    alert(
+      "All ratings saved! (Fact: " + userFactScore + ", Human: " + userHumanScore + ", Truth: " + userTruthScore + ", Adultness: " + userAdultnessScore + ")"
+    );
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Modal_default2.Title, { children: "Post Assessment" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(Row_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+          LikabilitySection,
+          {
+            averageLikability: averageLikability2,
+            score,
+            onScoreChange: (e) => setScore(parseInt(e.target.value)),
+            scoreMessage: getLikabilityMessage(averageLikability2),
+            color: getMetricColor(averageLikability2)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+          MetricSection,
+          {
+            title: "Fact vs Fiction",
+            score: factScore,
+            userScore: userFactScore,
+            onUserScoreChange: (e) => setUserFactScore(parseInt(e.target.value)),
+            scoreMessage: factScore >= 50 ? "Mostly Factual" : "Mostly Fictional",
+            color: getMetricColor(factScore)
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsxs)(Row_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+          MetricSection,
+          {
+            title: "Human vs AI",
+            score: humanScore,
+            userScore: userHumanScore,
+            onUserScoreChange: (e) => setUserHumanScore(parseInt(e.target.value)),
+            scoreMessage: humanScore >= 50 ? "Likely Human" : "Likely AI",
+            color: getMetricColor(humanScore)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+          MetricSection,
+          {
+            title: "Truthful vs Deceptive",
+            score: truthScore,
+            userScore: userTruthScore,
+            onUserScoreChange: (e) => setUserTruthScore(parseInt(e.target.value)),
+            scoreMessage: truthScore >= 50 ? "Mostly Truthful" : "Mostly Deceptive",
+            color: getMetricColor(truthScore)
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+        MetricSection,
+        {
+          title: "Adultness",
+          score: adultnessScore,
+          userScore: userAdultnessScore,
+          onUserScoreChange: (e) => setUserAdultnessScore(parseInt(e.target.value)),
+          scoreMessage: adultnessScore >= 50 ? "Adult Content" : "Child-Friendly",
+          color: getMetricColor(adultnessScore)
+        }
+      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
+        ActionButtons,
+        {
+          onSaveAllRatings: handleSetAllScores,
+          onSetLikability: handleSetScore,
+          userLikabilityScore
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(AllScoresList, { allScores })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
+  ] });
+}
+function getMetricColor(score) {
+  if (score >= 80)
+    return "#28a745";
+  if (score >= 60)
+    return "#17a2b8";
+  if (score >= 40)
+    return "#ffc107";
+  if (score >= 20)
+    return "#fd7e14";
+  return "#dc3545";
+}
+function getLikabilityMessage(score) {
+  if (score >= 80)
+    return "Very well-liked!";
+  if (score >= 60)
+    return "Quite popular.";
+  if (score >= 40)
+    return "Average engagement.";
+  if (score >= 20)
+    return "Could use more attention.";
+  return "Needs more love.";
+}
+
+// src/frontend/UI/SubjectModal.tsx
+var import_react62 = __toESM(require_react(), 1);
+var import_jsx_runtime74 = __toESM(require_jsx_runtime(), 1);
+function SubjectModal({ show, onHide, subject, currentUser }) {
+  const backend2 = (0, import_react62.useContext)(BackendContext);
+  const [userLoveHate, setUserLoveHate] = (0, import_react62.useState)(null);
+  const [allLoveHates, setAllLoveHates] = (0, import_react62.useState)([]);
+  const [users, setUsers] = (0, import_react62.useState)([]);
+  const displaySubject = subject || {
+    id: "default-subject",
+    name: "General Discussion",
+    description: "Discuss various topics and subjects"
+  };
+  (0, import_react62.useEffect)(() => {
+    const fetchData = async () => {
+      if (!currentUser)
+        return;
+      try {
+        const userList = await backend2.getUsers();
+        setUsers(userList);
+        const userItems = currentUser.loveHateItems || [];
+        const userItem = userItems.find((item) => item.subjectId === displaySubject.id);
+        setUserLoveHate(userItem ? userItem.isLove ? "love" : "hate" : null);
+        const allItems = [];
+        for (const user of userList) {
+          if (user.loveHateItems) {
+            const item = user.loveHateItems.find((i) => i.subjectId === displaySubject.id);
+            if (item) {
+              allItems.push({
+                user,
+                isLove: item.isLove
+              });
+            }
+          }
+        }
+        setAllLoveHates(allItems);
+      } catch (error) {
+        console.error("Error fetching subject data:", error);
+      }
+    };
+    if (show) {
+      fetchData();
+    }
+  }, [show, displaySubject, currentUser, backend2]);
+  const handleLoveHate = async (action) => {
+    if (!currentUser)
+      return;
+    try {
+      const newLoveHate = action === "love";
+      const updatedItems = (currentUser.loveHateItems || []).filter((item) => item.subjectId !== displaySubject.id);
+      updatedItems.push({
+        subjectId: displaySubject.id,
+        isLove: newLoveHate
+      });
+      await backend2.updateUser(currentUser.uid, {
+        loveHateItems: updatedItems
+      });
+      setUserLoveHate(action);
+      const userIndex = allLoveHates.findIndex((item) => item.user.uid === currentUser.uid);
+      if (userIndex !== -1) {
+        const newAllLoveHates = [...allLoveHates];
+        newAllLoveHates[userIndex].isLove = newLoveHate;
+        setAllLoveHates(newAllLoveHates);
+      } else {
+        setAllLoveHates([...allLoveHates, {
+          user: currentUser,
+          isLove: newLoveHate
+        }]);
+      }
+    } catch (error) {
+      console.error("Error updating love/hate:", error);
+    }
+  };
+  const loves = allLoveHates.filter((item) => item.isLove);
+  const hates = allLoveHates.filter((item) => !item.isLove);
+  return /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(Modal_default2.Title, { children: [
+      "Subject: ",
+      displaySubject.name
+    ] }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("div", { style: {
+          width: "100px",
+          height: "100px",
+          borderRadius: "50%",
+          backgroundColor: BaseColor,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "white",
+          fontSize: "36px",
+          fontWeight: "bold",
+          marginBottom: "20px"
+        }, children: "\u{1F4DA}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("h4", { children: displaySubject.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("p", { style: { color: "#666" }, children: displaySubject.description })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { marginBottom: "30px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Your Reaction" }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { display: "flex", gap: "10px", justifyContent: "center" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
+            Button_default2,
+            {
+              variant: userLoveHate === "love" ? "success" : "outline-success",
+              onClick: () => handleLoveHate("love"),
+              style: { padding: "10px 20px" },
+              children: "\u2764\uFE0F Love"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
+            Button_default2,
+            {
+              variant: userLoveHate === "hate" ? "danger" : "outline-danger",
+              onClick: () => handleLoveHate("hate"),
+              style: { padding: "10px 20px" },
+              children: "\u{1F494} Hate"
+            }
+          ),
+          userLoveHate && /* @__PURE__ */ (0, import_jsx_runtime74.jsx)(
+            Button_default2,
+            {
+              variant: "outline-secondary",
+              onClick: () => handleLoveHate("remove"),
+              style: { padding: "10px 20px" },
+              children: "Remove"
+            }
+          )
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: [
+            "Loved By (",
+            loves.length,
+            ")"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { maxHeight: "200px", overflowY: "auto" }, children: [
+            loves.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: {
+              padding: "8px",
+              backgroundColor: "#f8f9fa",
+              marginBottom: "5px",
+              borderRadius: "4px",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px"
+            }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("div", { style: {
+                width: "30px",
+                height: "30px",
+                borderRadius: "50%",
+                backgroundColor: BaseColor,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+                fontSize: "12px",
+                fontWeight: "bold"
+              }, children: item.user.name.charAt(0) }),
+              item.user.name
+            ] }, index)),
+            loves.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves yet" })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: [
+            "Hated By (",
+            hates.length,
+            ")"
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: { maxHeight: "200px", overflowY: "auto" }, children: [
+            hates.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime74.jsxs)("div", { style: {
+              padding: "8px",
+              backgroundColor: "#f8f9fa",
+              marginBottom: "5px",
+              borderRadius: "4px",
+              display: "flex",
+              alignItems: "center",
+              gap: "10px"
+            }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("div", { style: {
+                width: "30px",
+                height: "30px",
+                borderRadius: "50%",
+                backgroundColor: BaseColor,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+                fontSize: "12px",
+                fontWeight: "bold"
+              }, children: item.user.name.charAt(0) }),
+              item.user.name
+            ] }, index)),
+            hates.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime74.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No hates yet" })
+          ] })
+        ] })
+      ] })
+    ] })
+  ] });
+}
+
+// src/frontend/utils/scrollDirection.ts
+function getEffectiveScrollDirection(focusedPostId, scrollDirection) {
+  return focusedPostId ? "up" : scrollDirection;
+}
+
+// src/frontend/hooks/useChatWall.ts
+var import_react63 = __toESM(require_react(), 1);
+
+// src/frontend/utils/findPost.ts
+function findPostById(posts, postId) {
+  for (const post of posts) {
+    if (post.id === postId) {
+      return post;
+    }
+    if (post.children) {
+      const found = findPostById(post.children, postId);
+      if (found)
+        return found;
+    }
+  }
+  return null;
+}
+
+// src/frontend/components/SearchResultsHandler.tsx
+async function formatSearchResults(results, backend2) {
+  const formattedResults = await Promise.all(
+    results.map(async (item) => {
+      switch (item.type) {
+        case "user":
+          return {
+            id: `search-user-${item.data.uid}`,
+            uid: item.data.uid,
+            user: item.data.name,
+            content: `User: ${item.data.name} - ${item.data.aboutMe || "No description available"}`,
+            time: "User",
+            type: "search-user",
+            timestamp: Date.now(),
+            hasLikability: false
+          };
+        case "post":
+          let postUser;
+          if (item.data.uid === "0") {
+            postUser = await backend2.getCurrentUser();
+          } else {
+            try {
+              postUser = await backend2.getUser(item.data.uid);
+            } catch (error) {
+              postUser = { name: "Unknown User" };
+            }
+          }
+          return {
+            id: `search-post-${item.data.id}`,
+            uid: item.data.uid,
+            user: postUser.name,
+            content: item.data.text,
+            time: new Date(item.data.timestamp).toLocaleDateString(),
+            type: "search-post",
+            timestamp: item.data.timestamp,
+            hasLikability: !["notification", "user", "blocked", "following"].includes(item.data.type)
+          };
+        case "subject":
+          return {
+            id: `search-subject-${item.data.id}`,
+            uid: item.data.id,
+            user: "System",
+            content: `Subject: ${item.data.name} - ${item.data.description}`,
+            time: new Date(item.data.createdAt).toLocaleDateString(),
+            type: "search-subject",
+            timestamp: item.data.createdAt,
+            hasLikability: false,
+            subject: item.data
+          };
+        default:
+          return null;
+      }
+    })
+  );
+  return formattedResults.filter(Boolean);
+}
+
+// src/frontend/hooks/useChatWall.ts
+function useChatWall({
+  initialContext,
+  initialRoom,
+  initialProfileUser,
+  initialFocusedSubject,
+  initialShowInputForm
+}) {
+  const [message, setMessage] = (0, import_react63.useState)("");
+  const [searchResults, setSearchResults] = (0, import_react63.useState)(null);
+  const [focusedPostId, setFocusedPostId] = (0, import_react63.useState)(null);
+  const [focusedPost, setFocusedPost] = (0, import_react63.useState)(null);
+  const [postHierarchy, setPostHierarchy] = (0, import_react63.useState)([]);
+  const [showLikabilityModal, setShowLikabilityModal2] = (0, import_react63.useState)(false);
+  const [showSubjectModal, setShowSubjectModal] = (0, import_react63.useState)(false);
+  const [userLikabilityScore, setUserLikabilityScore] = (0, import_react63.useState)(null);
+  const [averageLikability2, setAverageLikability] = (0, import_react63.useState)(0);
+  const [currentUser, setCurrentUser] = (0, import_react63.useState)(null);
+  const backend2 = (0, import_react63.useContext)(BackendContext);
+  const shouldAutoScrollRef = (0, import_react63.useRef)(true);
+  const handleReply = (postId, displayPosts) => {
+    const post = findPostById(displayPosts, postId);
+    if (post) {
+      setFocusedPostId(postId);
+      setFocusedPost(post);
+      const hierarchy = [post];
+      setPostHierarchy(hierarchy);
+    }
+  };
+  const handleBack = () => {
+    if (postHierarchy.length > 1) {
+      const newHierarchy = [...postHierarchy];
+      newHierarchy.pop();
+      const newFocusedPost = newHierarchy[newHierarchy.length - 1];
+      setFocusedPostId(newFocusedPost.id);
+      setFocusedPost(newFocusedPost);
+      setPostHierarchy(newHierarchy);
+    } else {
+      setFocusedPostId(null);
+      setFocusedPost(null);
+      setPostHierarchy([]);
+    }
+  };
+  const handleSearch = async (queryOrResults) => {
+    if (Array.isArray(queryOrResults)) {
+      const formattedResults = await formatSearchResults(queryOrResults, backend2);
+      setSearchResults(formattedResults);
+    } else {
+      return queryOrResults;
+    }
+  };
+  (0, import_react63.useEffect)(() => {
+    const fetchCurrentUser = async () => {
+      try {
+        const user = await backend2.getCurrentUser();
+        setCurrentUser(user);
+      } catch (error) {
+        console.error("Error fetching current user:", error);
+      }
+    };
+    fetchCurrentUser();
+  }, [backend2]);
+  return {
+    message,
+    setMessage,
+    searchResults,
+    setSearchResults,
+    focusedPostId,
+    setFocusedPostId,
+    focusedPost,
+    setFocusedPost,
+    postHierarchy,
+    setPostHierarchy,
+    showLikabilityModal,
+    setShowLikabilityModal: setShowLikabilityModal2,
+    showSubjectModal,
+    setShowSubjectModal,
+    userLikabilityScore,
+    setUserLikabilityScore,
+    averageLikability: averageLikability2,
+    setAverageLikability,
+    currentUser,
+    setCurrentUser,
+    handleReply,
+    handleBack,
+    handleSearch,
+    shouldAutoScrollRef
+  };
+}
+
+// src/frontend/UI/SearchForm.tsx
+var import_react64 = __toESM(require_react(), 1);
+var import_jsx_runtime75 = __toESM(require_jsx_runtime(), 1);
+function SearchForm({ onSearch, context: context4 }) {
+  const [query, setQuery] = (0, import_react64.useState)("");
+  const backend2 = (0, import_react64.useContext)(BackendContext);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const currentUser = await backend2.getCurrentUser();
+    const [userResults, postResults, subjectResults] = await Promise.all([
+      backend2.searchUsers(query, currentUser.uid),
+      backend2.searchPosts(query),
+      backend2.searchSubjects(query)
+    ]);
+    const allResults = [
+      ...userResults.map((user) => ({ type: "user", data: user })),
+      ...postResults.map((post) => ({ type: "post", data: post })),
+      ...subjectResults.map((subject) => ({ type: "subject", data: subject }))
+    ];
+    onSearch(allResults);
+  };
+  const getPlaceholder = () => {
+    if (context4 === "friends") {
+      return "Search for friends...";
+    } else if (context4 === "search") {
+      return "Search users, posts, and subjects...";
+    } else {
+      return "Search...";
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+    "div",
+    {
+      style: {
+        padding: "20px 0",
+        borderBottom: "1px solid #ddd",
+        marginBottom: "20px"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Form_default, { onSubmit: handleSubmit, children: /* @__PURE__ */ (0, import_jsx_runtime75.jsxs)(InputGroup_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(
+          Form_default.Control,
+          {
+            type: "text",
+            placeholder: getPlaceholder(),
+            value: query,
+            onChange: (e) => setQuery(e.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime75.jsx)(Button_default2, { variant: "primary", type: "submit", children: "Search" })
+      ] }) })
+    }
+  );
+}
+
+// src/frontend/components/ChatWallSearchHeader.tsx
+var import_jsx_runtime76 = __toESM(require_jsx_runtime(), 1);
+function ChatWallSearchHeader({ context: context4, onSearch }) {
+  const shouldShowSearch = [
+    "profile",
+    "feed",
+    "search",
+    "friends",
+    "blocked",
+    "following",
+    "subject"
+  ].includes(context4);
+  if (!shouldShowSearch) {
+    return null;
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(
+    "div",
+    {
+      style: {
+        position: "sticky",
+        top: 0,
+        zIndex: 100,
+        backgroundColor: "white",
+        borderBottom: "1px solid #ddd",
+        height: "80px"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(SearchForm, { onSearch, context: context4 })
+    }
+  );
+}
+
+// src/frontend/UI/ChatInputForm.tsx
+var import_jsx_runtime77 = __toESM(require_jsx_runtime(), 1);
+function ChatInputForm({ message, setMessage, handleSubmit, position = "top", replyingTo = null }) {
+  const getPlaceholder = () => {
+    return replyingTo ? "Type your reply..." : "Type your message...";
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+    "div",
+    {
+      style: {
+        padding: "20px 0",
+        [position === "top" ? "borderBottom" : "borderTop"]: "1px solid #ddd",
+        [position === "top" ? "marginBottom" : "marginTop"]: "20px"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Form_default, { onSubmit: handleSubmit, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(InputGroup_default, { children: [
+        replyingTo && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(InputGroup_default.Text, { style: { fontSize: "12px", backgroundColor: "#e9ecef" }, children: "Replying..." }),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+          Form_default.Control,
+          {
+            type: "text",
+            placeholder: getPlaceholder(),
+            value: message,
+            onChange: (e) => setMessage(e.target.value)
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Button_default2, { variant: "primary", type: "submit", children: replyingTo ? "Reply" : "Send" })
+      ] }) })
+    }
+  );
+}
+
+// src/frontend/components/FocusedPostBanner/BackButton.tsx
+var import_jsx_runtime78 = __toESM(require_jsx_runtime(), 1);
+var BackButton = ({ onClick }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(
+    "button",
+    {
+      onClick,
+      style: {
+        position: "absolute",
+        top: "10px",
+        left: "10px",
+        background: "rgba(255, 255, 255, 0.2)",
+        border: "none",
+        borderRadius: "50%",
+        width: "30px",
+        height: "30px",
+        color: "white",
+        cursor: "pointer"
+      },
+      children: "\u2190"
+    }
+  );
+};
+
+// src/frontend/components/FocusedPostBanner/UserAvatar.tsx
+var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
+var UserAvatar = ({ user }) => {
+  const firstChar = user?.charAt(0) || "U";
+  return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { style: {
+    width: "40px",
+    height: "40px",
+    borderRadius: "50%",
+    backgroundColor: "rgba(255, 255, 255, 0.2)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "16px",
+    fontWeight: "bold",
+    border: "2px solid rgba(255, 255, 255, 0.3)"
+  }, children: firstChar });
+};
+
+// src/frontend/components/FocusedPostBanner/PostContent.tsx
+var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
+var PostContent = ({ content }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("div", { style: { fontSize: "16px", lineHeight: "1.4", marginBottom: "10px" }, children: content });
+};
+
+// src/frontend/components/FocusedPostBanner/AssessmentButton.tsx
+var import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
+var AssessmentButton = ({
+  hasLikability,
+  likability,
+  onClick
+}) => {
+  if (!hasLikability) {
+    return null;
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(
+    "button",
+    {
+      onClick,
+      style: {
+        fontSize: "14px",
+        padding: "8px 16px",
+        backgroundColor: "rgba(255, 255, 255, 0.2)",
+        border: "1px solid rgba(255, 255, 255, 0.3)",
+        borderRadius: "20px",
+        cursor: "pointer",
+        color: "white",
+        fontWeight: "bold"
+      },
+      children: [
+        "Assess Post: ",
+        likability || 0,
+        "%"
+      ]
+    }
+  );
+};
+
+// src/frontend/components/FocusedPostBanner/styles.ts
+var getBannerStyle = () => ({
+  background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+  borderRadius: "12px",
+  padding: "20px",
+  marginBottom: "20px",
+  color: "white",
+  position: "relative"
+});
+var getUserInfoStyle = () => ({
+  display: "flex",
+  alignItems: "center",
+  gap: "15px",
+  marginBottom: "10px"
+});
+var getUserNameStyle = () => ({
+  margin: 0,
+  fontWeight: "bold"
+});
+var getTimeStyle = () => ({
+  fontSize: "14px",
+  opacity: 0.9
+});
+
+// src/frontend/UI/FocusedPostBanner.tsx
+var import_jsx_runtime82 = __toESM(require_jsx_runtime(), 1);
+function FocusedPostBanner({
+  focusedPost,
+  onBack,
+  onShowLikabilityModal
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { style: getBannerStyle(), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(BackButton, { onClick: onBack }),
+    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { style: { marginLeft: "40px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { style: getUserInfoStyle(), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(UserAvatar, { user: focusedPost.user }),
+        /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)("h4", { style: getUserNameStyle(), children: focusedPost.user }),
+          /* @__PURE__ */ (0, import_jsx_runtime82.jsx)("div", { style: getTimeStyle(), children: focusedPost.time })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(PostContent, { content: focusedPost.content }),
+      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(
+        AssessmentButton,
+        {
+          hasLikability: focusedPost.hasLikability,
+          likability: focusedPost.likability,
+          onClick: onShowLikabilityModal
+        }
+      )
+    ] })
+  ] });
+}
+
+// src/frontend/Post.tsx
+var import_react65 = __toESM(require_react(), 1);
+var import_jsx_runtime83 = __toESM(require_jsx_runtime(), 1);
+function Post({ post, context: context4, onReply, onUserClick, depth = 0 }) {
+  const backend2 = (0, import_react65.useContext)(BackendContext);
+  const [relationship, setRelationship] = (0, import_react65.useState)("none");
+  const [currentUser, setCurrentUser] = (0, import_react65.useState)(null);
+  (0, import_react65.useEffect)(() => {
+    const fetchCurrentUserAndRelationship = async () => {
+      try {
+        const user = await backend2.getCurrentUser();
+        setCurrentUser(user);
+        let targetUid = post.uid;
+        if (post.type === "user-recommendation") {
+          targetUid = post.user.uid;
+        }
+        if (targetUid && targetUid !== user.uid) {
+          const rel = await backend2.getRelationship(user.uid, targetUid);
+          setRelationship(rel);
+        }
+      } catch (error) {
+        console.error("Error fetching relationship:", error);
+      }
+    };
+    fetchCurrentUserAndRelationship();
+  }, [backend2, post.uid, post.id, post.hasLikability]);
+  const handleRelationshipAction = async (action) => {
+    try {
+      const targetUid = post.type === "user-recommendation" ? post.user.uid : post.uid;
+      await backend2.updateRelationship(currentUser.uid, targetUid, action);
+      const newRel = await backend2.getRelationship(currentUser.uid, targetUid);
+      setRelationship(newRel);
+    } catch (error) {
+      console.error("Error updating relationship:", error);
+    }
+  };
+  const renderRelationshipActions = () => {
+    if (!currentUser || post.uid === currentUser.uid || post.uid === "system" || context4 !== "friends" && context4 !== "blocked" && context4 !== "following")
+      return null;
+    switch (relationship) {
+      case "none":
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("follow"),
+              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
+              children: "Follow"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("block"),
+              style: { fontSize: "12px", padding: "5px 10px" },
+              children: "Block"
+            }
+          )
+        ] });
+      case "following":
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Following" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("unfollow"),
+              style: { fontSize: "12px", padding: "5px 10px" },
+              children: "Unfollow"
+            }
+          )
+        ] });
+      case "followed-by":
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Follows you" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("follow"),
+              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
+              children: "Follow back"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("block"),
+              style: { fontSize: "12px", padding: "5px 10px" },
+              children: "Block"
+            }
+          )
+        ] });
+      case "friends":
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Friends" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("unfollow"),
+              style: { fontSize: "12px", padding: "5px 10px" },
+              children: "Unfriend"
+            }
+          )
+        ] });
+      case "blocked":
+        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Blocked" }),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "button",
+            {
+              onClick: () => handleRelationshipAction("unblock"),
+              style: { fontSize: "12px", padding: "5px 10px" },
+              children: "Unblock"
+            }
+          )
+        ] });
+      default:
+        return null;
+    }
+  };
+  const getPostStyle = () => {
+    if (context4 === "notifications") {
+      let backgroundColor = "#f8f9fa";
+      let borderColor = "#e9ecef";
+      if (post.subtype === "like") {
+        backgroundColor = "#fff3cd";
+        borderColor = "#ffeaa7";
+      } else if (post.subtype === "follow") {
+        backgroundColor = "#d1ecf1";
+        borderColor = "#bee5eb";
+      } else if (post.subtype === "comment") {
+        backgroundColor = "#d4edda";
+        borderColor = "#c3e6cb";
+      } else if (post.subtype === "trending") {
+        backgroundColor = "#f8d7da";
+        borderColor = "#f5c6cb";
+      } else if (post.subtype === "mention") {
+        backgroundColor = "#e2e3e5";
+        borderColor = "#d6d8db";
+      } else if (post.subtype === "digest") {
+        backgroundColor = "#cce7ff";
+        borderColor = "#b3d9ff";
+      } else if (post.subtype === "event") {
+        backgroundColor = "#fff0f6";
+        borderColor = "#ffdeeb";
+      } else if (post.subtype === "friend_joined") {
+        backgroundColor = "#f0f8ff";
+        borderColor = "#e1f5fe";
+      }
+      return {
+        margin: "10px 0",
+        padding: "15px",
+        borderRadius: "8px",
+        backgroundColor,
+        maxWidth: "100%",
+        border: `1px solid ${borderColor}`
+      };
+    } else if (context4 === "friends" || context4 === "blocked" || context4 === "following") {
+      return {
+        margin: "10px 0",
+        padding: "15px",
+        borderRadius: "8px",
+        backgroundColor: "#f8f9fa",
+        maxWidth: "100%",
+        border: "1px solid #e9ecef"
+      };
+    } else if (context4 === "profile" || context4 === "search") {
+      return {
+        margin: "10px 0",
+        padding: "10px",
+        borderRadius: "8px",
+        backgroundColor: "#f5f5f5",
+        maxWidth: "100%"
+      };
+    } else if (context4 === "feed") {
+      return {
+        margin: "10px 0",
+        padding: "10px",
+        borderRadius: "8px",
+        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
+        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
+        maxWidth: "70%",
+        marginLeft: post.user === "You" ? "auto" : "0",
+        marginRight: post.user === "You" ? "0" : "auto"
+      };
+    } else if (context4 === "recommendations") {
+      return {
+        margin: "10px 0",
+        padding: "15px",
+        borderRadius: "8px",
+        backgroundColor: "#f0f8ff",
+        maxWidth: "100%",
+        border: "1px solid #d1ecf1"
+      };
+    } else {
+      return {
+        margin: "10px 0",
+        padding: "10px",
+        borderRadius: "8px",
+        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
+        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
+        maxWidth: "70%",
+        marginLeft: post.user === "You" ? "auto" : "0",
+        marginRight: post.user === "You" ? "0" : "auto"
+      };
+    }
+  };
+  const handleReply = () => {
+    if (onReply) {
+      onReply(post.id);
+    }
+  };
+  const handleUserNameClick = () => {
+    if (onUserClick && post.uid) {
+      onUserClick({ name: post.user, uid: post.uid });
+    }
+  };
+  const handleSubjectClick = () => {
+    console.log("handleSubjectClick called with post:", post);
+    if (onUserClick && post.subject) {
+      console.log("Calling onUserClick with subject:", post.subject);
+      onUserClick({
+        name: post.subject.name,
+        uid: post.subject.id,
+        type: "subject",
+        subject: post.subject
+        // Pass the full subject data
+      });
+    } else {
+      console.log("onUserClick not available or post.subject missing");
+    }
+  };
+  const handleReplyToSubject = () => {
+    console.log("handleReplyToSubject called with post:", post);
+    if (onUserClick && post.subject) {
+      console.log("Calling onUserClick with subject:", post.subject);
+      onUserClick({
+        name: post.subject.name,
+        uid: post.subject.id,
+        type: "subject",
+        subject: post.subject
+        // Pass the full subject data
+      });
+    } else {
+      console.log("onUserClick not available or post.subject missing");
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: getPostStyle(), children: [
+    context4 !== "notifications" && context4 !== "friends" && context4 !== "blocked" && context4 !== "following" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { display: "flex", justifyContent: "flex-end", marginBottom: "5px" }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+      "button",
+      {
+        onClick: handleReply,
+        style: {
+          fontSize: "12px",
+          padding: "2px 8px",
+          backgroundColor: "transparent",
+          border: "1px solid #ddd",
+          borderRadius: "4px",
+          cursor: "pointer"
+        },
+        children: "Reply"
+      }
+    ) }),
+    context4 === "notifications" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          alignItems: "flex-start"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "div",
+            {
+              style: {
+                width: "32px",
+                height: "32px",
+                borderRadius: "50%",
+                backgroundColor: BaseColor,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+                marginRight: "12px",
+                fontSize: "14px",
+                fontWeight: "bold",
+                flexShrink: 0,
+                cursor: onUserClick && post.uid ? "pointer" : "default"
+              },
+              onClick: handleUserNameClick,
+              children: post.user.charAt(0)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { flex: 1 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                "strong",
+                {
+                  style: {
+                    fontSize: "14px",
+                    cursor: onUserClick && post.uid ? "pointer" : "default",
+                    textDecoration: onUserClick && post.uid ? "underline" : "none"
+                  },
+                  onClick: handleUserNameClick,
+                  children: post.user
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
+                fontSize: "12px",
+                color: "#666"
+              }, children: post.time })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4", marginTop: "4px" }, children: post.content })
+          ] }),
+          post.hasLikability && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
+            display: "flex",
+            justifyContent: "flex-end",
+            marginTop: "10px"
+          }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+            "button",
+            {
+              onClick: () => setShowLikabilityModal(true),
+              style: {
+                fontSize: "12px",
+                padding: "5px 10px",
+                backgroundColor: "#f8f9fa",
+                border: "1px solid #dee2e6",
+                borderRadius: "4px",
+                cursor: "pointer"
+              },
+              children: [
+                "Likability: ",
+                averageLikability,
+                "%"
+              ]
+            }
+          ) })
+        ]
+      }
+    ) }) : context4 === "friends" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          alignItems: "flex-start",
+          marginBottom: "10px"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+            "div",
+            {
+              style: {
+                width: "48px",
+                height: "48px",
+                borderRadius: "50%",
+                backgroundColor: BaseColor,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "white",
+                marginRight: "15px",
+                fontSize: "18px",
+                fontWeight: "bold",
+                flexShrink: 0,
+                cursor: onUserClick && post.uid ? "pointer" : "default"
+              },
+              onClick: handleUserNameClick,
+              children: post.user.charAt(0)
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { flex: 1 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                "strong",
+                {
+                  style: {
+                    fontSize: "16px",
+                    cursor: onUserClick && post.uid ? "pointer" : "default",
+                    textDecoration: onUserClick && post.uid ? "underline" : "none"
+                  },
+                  onClick: handleUserNameClick,
+                  children: post.user
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
+                fontSize: "12px",
+                color: post.time === "Online" ? "#28a745" : "#666",
+                fontWeight: post.time === "Online" ? "bold" : "normal"
+              }, children: post.time })
+            ] }),
+            post.mutualFriends && /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "5px" }, children: [
+              post.mutualFriends,
+              " mutual friends"
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4" }, children: post.content })
+          ] })
+        ]
+      }
+    ) }) : context4 === "profile" || context4 === "search" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+        "div",
+        {
+          style: {
+            display: "flex",
+            alignItems: "center",
+            marginBottom: "5px"
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "div",
+              {
+                style: {
+                  width: "32px",
+                  height: "32px",
+                  borderRadius: "50%",
+                  backgroundColor: BaseColor,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "white",
+                  marginRight: "10px",
+                  fontSize: "14px",
+                  fontWeight: "bold",
+                  cursor: onUserClick && post.uid ? "pointer" : "default"
+                },
+                onClick: handleUserNameClick,
+                children: post.user.charAt(0)
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                "strong",
+                {
+                  style: {
+                    cursor: onUserClick && post.uid ? "pointer" : "default",
+                    textDecoration: onUserClick && post.uid ? "underline" : "none"
+                  },
+                  onClick: handleUserNameClick,
+                  children: post.user
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+            ] })
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+        post.content,
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
+          marginTop: "10px"
+        }, children: renderRelationshipActions() })
+      ] })
+    ] }) : context4 === "search" ? (
+      // Special rendering for search results
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              marginBottom: "5px"
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                "div",
+                {
+                  style: {
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    backgroundColor: BaseColor,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "white",
+                    marginRight: "10px",
+                    fontSize: "14px",
+                    fontWeight: "bold",
+                    cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default"
+                  },
+                  onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
+                  children: post.type === "search-user" ? "\u{1F464}" : post.type === "search-subject" ? "\u{1F4DA}" : "\u{1F4DD}"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                  "strong",
+                  {
+                    style: {
+                      cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default",
+                      textDecoration: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "underline" : "none"
+                    },
+                    onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
+                    children: post.user
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+              ] })
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+          post.content,
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: {
+            marginTop: "10px"
+          }, children: [
+            post.type === "search-user" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: () => {
+                  if (onUserClick) {
+                    onUserClick({ name: post.user, uid: post.uid });
+                  }
+                },
+                style: {
+                  marginRight: "5px",
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: BaseColor,
+                  color: "white",
+                  border: "none",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "View Profile"
+              }
+            ),
+            post.type === "search-subject" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: handleSubjectClick,
+                style: {
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: BaseColor,
+                  color: "white",
+                  border: "none",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "View Subject"
+              }
+            ),
+            post.type === "search-post" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: handleReply,
+                style: {
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: "transparent",
+                  border: "1px solid #ddd",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "Reply"
+              }
+            )
+          ] })
+        ] })
+      ] })
+    ) : context4 === "recommendations" ? (
+      // Special rendering for recommendations
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              marginBottom: "5px"
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                "div",
+                {
+                  style: {
+                    width: "32px",
+                    height: "32px",
+                    borderRadius: "50%",
+                    backgroundColor: BaseColor,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "white",
+                    marginRight: "10px",
+                    fontSize: "14px",
+                    fontWeight: "bold",
+                    cursor: onUserClick && post.uid ? "pointer" : "default"
+                  },
+                  onClick: handleUserNameClick,
+                  children: post.type === "user-recommendation" ? "\u{1F464}" : post.type === "room-recommendation" ? "\u{1F4AC}" : "\u{1F4DD}"
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+                  "strong",
+                  {
+                    style: {
+                      cursor: onUserClick && post.uid ? "pointer" : "default",
+                      textDecoration: onUserClick && post.uid ? "underline" : "none"
+                    },
+                    onClick: handleUserNameClick,
+                    children: post.user || "System"
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+              ] })
+            ]
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+          post.content,
+          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: {
+            marginTop: "10px"
+          }, children: [
+            post.type === "user-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: () => handleRelationshipAction("follow"),
+                style: {
+                  marginRight: "5px",
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: BaseColor,
+                  color: "white",
+                  border: "none",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "Follow"
+              }
+            ),
+            post.type === "room-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: () => {
+                  alert(`Joining ${post.room.name}`);
+                },
+                style: {
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: BaseColor,
+                  color: "white",
+                  border: "none",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "Join Chat"
+              }
+            ),
+            post.type === "post-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+              "button",
+              {
+                onClick: handleReply,
+                style: {
+                  fontSize: "12px",
+                  padding: "5px 10px",
+                  backgroundColor: "transparent",
+                  border: "1px solid #ddd",
+                  borderRadius: "4px",
+                  cursor: "pointer"
+                },
+                children: "Reply"
+              }
+            )
+          ] })
+        ] })
+      ] })
+    ) : /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+        "div",
+        {
+          style: {
+            fontWeight: "bold",
+            cursor: onUserClick && post.uid ? "pointer" : "default",
+            textDecoration: onUserClick && post.uid ? "underline" : "none"
+          },
+          onClick: handleUserNameClick,
+          children: post.user
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { children: post.content }),
+      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        marginTop: "10px"
+      }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time }) }),
+      renderRelationshipActions()
+    ] })
+  ] });
+}
+
+// src/frontend/UI/ChatWallContent.tsx
+var import_jsx_runtime84 = __toESM(require_jsx_runtime(), 1);
+function ChatWallContent({
+  isLoading,
+  focusedPostId,
+  focusedPost,
+  displayPosts,
+  sortedPosts,
+  context: context4,
+  onReply,
+  onUserClick,
+  scrollDirection = "down"
+}) {
+  if (isLoading) {
+    return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px" }, children: "Loading..." });
+  }
+  if (focusedPostId) {
+    if (focusedPost.children && focusedPost.children.length > 0) {
+      const sortedChildren = sortChildren(focusedPost.children, scrollDirection);
+      return sortedChildren.map((post) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+        Post,
+        {
+          post,
+          context: context4,
+          onReply,
+          onUserClick
+        },
+        post.id
+      ));
+    } else {
+      return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: "No replies yet. Be the first to reply!" });
+    }
+  }
+  if (sortedPosts.length > 0) {
+    return sortedPosts.map((post) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+      Post,
+      {
+        post,
+        context: context4,
+        onReply,
+        onUserClick
+      },
+      post.id
+    ));
+  } else {
+    let message = "No posts found";
+    if (context4 === "profile") {
+      message = "This user hasn't posted anything yet.";
+    }
+    return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: message });
+  }
+}
+
+// src/frontend/components/ChatWallFocusedView.tsx
+var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
+function ChatWallFocusedView({
+  isLoading,
+  focusedPostId,
+  focusedPost,
+  displayPosts,
+  sortedPosts,
+  context: context4,
+  onReply,
+  onUserClick,
+  scrollDirection,
+  message,
+  setMessage,
+  handleSubmit,
+  showInputForm,
+  onBack,
+  onShowLikabilityModal,
+  contentRef
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+      "div",
+      {
+        ref: contentRef,
+        style: {
+          flex: 1,
+          minHeight: 0,
+          overflow: "auto"
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+          ChatWallContent,
+          {
+            isLoading,
+            focusedPostId,
+            focusedPost,
+            displayPosts,
+            sortedPosts,
+            context: context4,
+            onReply,
+            onUserClick,
+            scrollDirection
+          }
+        )
+      }
+    ),
+    showInputForm && /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+      "div",
+      {
+        style: {
+          backgroundColor: "white",
+          borderTop: "1px solid #ddd",
+          boxSizing: "border-box"
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+          ChatInputForm,
+          {
+            message,
+            setMessage,
+            handleSubmit,
+            position: "bottom",
+            replyingTo: focusedPostId
+          }
+        )
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+      FocusedPostBanner,
+      {
+        focusedPost,
+        onBack,
+        onShowLikabilityModal
+      }
+    ) })
+  ] });
+}
+
+// src/frontend/UI/ProfileBanner.tsx
 var import_react70 = __toESM(require_react(), 1);
 
 // src/frontend/UserMetricsModal.tsx
 var import_react66 = __toESM(require_react(), 1);
-var import_jsx_runtime76 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
 function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
   const backend2 = (0, import_react66.useContext)(BackendContext);
   const [userRatings, setUserRatings2] = (0, import_react66.useState)({
@@ -35358,17 +36099,17 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
   };
   if (!targetUser || !currentUser)
     return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(Modal_default2.Title, { children: [
       "User Verification - ",
       targetUser.name
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("p", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "20px" }, children: "Help verify this user by answering these questions:" }),
-      /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "25px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "1. Is this person who they say they are?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("p", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "20px" }, children: "Help verify this user by answering these questions:" }),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "25px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "1. Is this person who they say they are?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isWhoTheySay", true),
@@ -35380,7 +36121,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isWhoTheySay", false),
@@ -35392,7 +36133,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isWhoTheySay", null),
@@ -35406,10 +36147,10 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           )
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "25px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "2. Is this person's birthdate accurate?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "25px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "2. Is this person's birthdate accurate?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isBirthdateAccurate", true),
@@ -35421,7 +36162,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isBirthdateAccurate", false),
@@ -35433,7 +36174,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isBirthdateAccurate", null),
@@ -35447,10 +36188,10 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           )
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "25px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "3. Is this user machine or human?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: { marginBottom: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "25px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("label", { style: { display: "block", marginBottom: "10px", fontWeight: "bold", fontSize: "16px" }, children: "3. Is this user machine or human?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginBottom: "10px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isHuman", true),
@@ -35462,7 +36203,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isHuman", false),
@@ -35474,7 +36215,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               ]
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
             "button",
             {
               style: getButtonStyle("isHuman", null),
@@ -35488,7 +36229,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           )
         ] })
       ] }),
-      hasRated && /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("div", { style: {
+      hasRated && /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("div", { style: {
         marginTop: "15px",
         padding: "10px",
         backgroundColor: "#d4edda",
@@ -35496,24 +36237,24 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
         color: "#155724",
         fontSize: "14px"
       }, children: "Thank you for your ratings!" }),
-      allRatings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)(import_jsx_runtime76.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsx)("hr", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("h5", { children: [
+      allRatings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(import_jsx_runtime86.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("hr", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("h5", { children: [
           "All Ratings (",
           allRatings.length,
           ")"
         ] }),
-        allRatings.map((rating, index) => /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("div", { style: {
+        allRatings.map((rating, index) => /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: {
           display: "flex",
           justifyContent: "space-between",
           margin: "5px 0",
           fontSize: "14px"
         }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("span", { children: [
             "User ",
             rating.raterUid
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime76.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("span", { children: [
             rating.ratings.isWhoTheySay !== null ? rating.ratings.isWhoTheySay ? "Yes" : "No" : "?",
             " /",
             rating.ratings.isBirthdateAccurate !== null ? rating.ratings.isBirthdateAccurate ? "Yes" : "No" : "?",
@@ -35523,13 +36264,13 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
         ] }, index))
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime76.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
+    /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
   ] });
 }
 
-// src/frontend/RelationshipModal.tsx
+// src/frontend/UI/RelationshipModal.tsx
 var import_react67 = __toESM(require_react(), 1);
-var import_jsx_runtime77 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
 function RelationshipModal({ show, onHide, targetUser, currentUser }) {
   const backend2 = (0, import_react67.useContext)(BackendContext);
   const [relationship, setRelationship] = (0, import_react67.useState)("none");
@@ -35579,14 +36320,14 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
         return "Not connected";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(Modal_default2, { show, onHide, centered: true, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(Modal_default2, { show, onHide, centered: true, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(Modal_default2.Title, { children: [
       "Manage Relationship with ",
       targetUser?.name
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { style: { textAlign: "center", marginBottom: "20px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("div", { style: {
+    /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { textAlign: "center", marginBottom: "20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
           width: "80px",
           height: "80px",
           borderRadius: "50%",
@@ -35599,15 +36340,15 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
           fontWeight: "bold",
           marginBottom: "15px"
         }, children: targetUser?.name?.charAt(0) || "U" }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("h5", { children: targetUser?.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("p", { style: { color: "#666", marginBottom: "20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("h5", { children: targetUser?.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("p", { style: { color: "#666", marginBottom: "20px" }, children: [
           "Current status: ",
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("strong", { children: getRelationshipStatus() })
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("strong", { children: getRelationshipStatus() })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: "10px" }, children: [
-        relationship === "none" && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: "10px" }, children: [
+        relationship === "none" && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "primary",
@@ -35616,7 +36357,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Follow"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -35626,8 +36367,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "following" && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+        relationship === "following" && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-primary",
@@ -35636,7 +36377,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Unfollow"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -35646,8 +36387,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "followed-by" && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+        relationship === "followed-by" && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "primary",
@@ -35656,7 +36397,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Follow Back"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -35666,8 +36407,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "friends" && /* @__PURE__ */ (0, import_jsx_runtime77.jsxs)(import_jsx_runtime77.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+        relationship === "friends" && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-primary",
@@ -35676,7 +36417,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Unfriend"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -35686,7 +36427,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(import_jsx_runtime77.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
+        relationship === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
           Button_default2,
           {
             variant: "outline-primary",
@@ -35695,18 +36436,18 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             children: "Unblock"
           }
         ) }),
-        relationship === "blocked-by" && /* @__PURE__ */ (0, import_jsx_runtime77.jsx)("p", { style: { textAlign: "center", color: "#666" }, children: "You cannot perform actions on this user as they have blocked you." })
+        relationship === "blocked-by" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("p", { style: { textAlign: "center", color: "#666" }, children: "You cannot perform actions on this user as they have blocked you." })
       ] })
     ] })
   ] });
 }
 
-// src/frontend/AboutModal.tsx
+// src/frontend/UI/AboutModal.tsx
 var import_react69 = __toESM(require_react(), 1);
 
-// src/frontend/GenderIdentitySquare.tsx
+// src/frontend/UI/GenderIdentitySquare.tsx
 var import_react68 = __toESM(require_react(), 1);
-var import_jsx_runtime78 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
 function GenderIdentitySquare({
   manValue = 50,
   womanValue = 50,
@@ -35764,89 +36505,122 @@ function GenderIdentitySquare({
       };
     }
   }, [isDragging]);
-  return /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", { style: { display: "flex", flexDirection: "column", alignItems: "center", gap: "10px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)(
-      "div",
-      {
-        ref: squareRef,
-        style: {
-          width: "200px",
-          height: "200px",
-          border: "2px solid #4A154B",
-          position: "relative",
-          cursor: disabled ? "default" : "pointer",
-          background: `linear-gradient(to bottom right, 
+  return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+    "div",
+    {
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "10px"
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+          "div",
+          {
+            ref: squareRef,
+            style: {
+              width: "200px",
+              height: "200px",
+              border: "2px solid #4A154B",
+              position: "relative",
+              cursor: disabled ? "default" : "pointer",
+              background: `linear-gradient(to bottom right, 
                         rgba(74, 21, 75, 0.1) 0%, 
                         rgba(74, 21, 75, 0.3) 100%)`
-        },
-        onMouseDown: handleMouseDown,
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", { style: {
-            position: "absolute",
-            top: "5px",
-            left: "5px",
-            fontSize: "12px",
-            color: BaseColor,
-            fontWeight: "bold"
-          }, children: [
-            "Man: ",
-            manValue,
-            "%"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime78.jsxs)("div", { style: {
-            position: "absolute",
-            bottom: "5px",
-            right: "5px",
-            fontSize: "12px",
-            color: BaseColor,
-            fontWeight: "bold"
-          }, children: [
-            "Woman: ",
-            womanValue,
-            "%"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)(
-            "div",
-            {
-              style: {
-                position: "absolute",
-                left: `${position.x - 8}px`,
-                top: `${position.y - 8}px`,
-                width: "16px",
-                height: "16px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                border: "2px solid white",
-                cursor: disabled ? "default" : "move",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.3)"
-              }
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", { style: {
-            position: "absolute",
-            top: "50%",
-            left: 0,
-            right: 0,
-            height: "1px",
-            backgroundColor: "rgba(74, 21, 75, 0.3)"
-          } }),
-          /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", { style: {
-            position: "absolute",
-            left: "50%",
-            top: 0,
-            bottom: 0,
-            width: "1px",
-            backgroundColor: "rgba(74, 21, 75, 0.3)"
-          } })
-        ]
-      }
-    ),
-    !disabled && /* @__PURE__ */ (0, import_jsx_runtime78.jsx)("div", { style: { fontSize: "12px", color: "#666", textAlign: "center" }, children: "Click and drag the point to adjust values" })
-  ] });
+            },
+            onMouseDown: handleMouseDown,
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+                "div",
+                {
+                  style: {
+                    position: "absolute",
+                    top: "5px",
+                    left: "5px",
+                    fontSize: "12px",
+                    color: BaseColor,
+                    fontWeight: "bold"
+                  },
+                  children: [
+                    "Man: ",
+                    manValue,
+                    "%"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+                "div",
+                {
+                  style: {
+                    position: "absolute",
+                    bottom: "5px",
+                    right: "5px",
+                    fontSize: "12px",
+                    color: BaseColor,
+                    fontWeight: "bold"
+                  },
+                  children: [
+                    "Woman: ",
+                    womanValue,
+                    "%"
+                  ]
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                "div",
+                {
+                  style: {
+                    position: "absolute",
+                    left: `${position.x - 8}px`,
+                    top: `${position.y - 8}px`,
+                    width: "16px",
+                    height: "16px",
+                    borderRadius: "50%",
+                    backgroundColor: BaseColor,
+                    border: "2px solid white",
+                    cursor: disabled ? "default" : "move",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.3)"
+                  }
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                "div",
+                {
+                  style: {
+                    position: "absolute",
+                    top: "50%",
+                    left: 0,
+                    right: 0,
+                    height: "1px",
+                    backgroundColor: "rgba(74, 21, 75, 0.3)"
+                  }
+                }
+              ),
+              /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+                "div",
+                {
+                  style: {
+                    position: "absolute",
+                    left: "50%",
+                    top: 0,
+                    bottom: 0,
+                    width: "1px",
+                    backgroundColor: "rgba(74, 21, 75, 0.3)"
+                  }
+                }
+              )
+            ]
+          }
+        ),
+        !disabled && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { fontSize: "12px", color: "#666", textAlign: "center" }, children: "Click and drag the point to adjust values" })
+      ]
+    }
+  );
 }
 
-// src/frontend/AboutModal.tsx
-var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/UI/AboutModal.tsx
+var import_jsx_runtime89 = __toESM(require_jsx_runtime(), 1);
 function AboutModal({
   show,
   onHide,
@@ -36040,13 +36814,13 @@ function AboutModal({
       }
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(Modal_default2.Header, { closeButton: true, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2.Header, { closeButton: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2.Title, { children: [
         "About ",
         user?.name
       ] }),
-      isOwnProfile && !isEditing && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      isOwnProfile && !isEditing && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
         Button_default2,
         {
           variant: "outline-primary",
@@ -36057,9 +36831,9 @@ function AboutModal({
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
           "div",
           {
             style: {
@@ -36078,10 +36852,10 @@ function AboutModal({
             children: user?.name?.charAt(0) || "U"
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h4", { children: user?.name })
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h4", { children: user?.name })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { padding: "0 20px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { padding: "0 20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
           "div",
           {
             style: {
@@ -36090,11 +36864,11 @@ function AboutModal({
               alignItems: "center",
               marginBottom: "15px"
             },
-            children: /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h5", { style: { color: BaseColor, margin: 0 }, children: "About Me" })
+            children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, margin: 0 }, children: "About Me" })
           }
         ),
-        isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+        isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
             Form_default.Control,
             {
               as: "textarea",
@@ -36110,11 +36884,11 @@ function AboutModal({
               }
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { display: "flex", gap: "10px", marginTop: "10px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Button_default2, { variant: "primary", onClick: handleSave, children: "Save" }),
-            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Button_default2, { variant: "outline-secondary", onClick: handleCancel, children: "Cancel" })
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { display: "flex", gap: "10px", marginTop: "10px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button_default2, { variant: "primary", onClick: handleSave, children: "Save" }),
+            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button_default2, { variant: "outline-secondary", onClick: handleCancel, children: "Cancel" })
           ] })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
           "p",
           {
             style: {
@@ -36128,9 +36902,9 @@ function AboutModal({
             children: user?.aboutMe || "This user hasn't written an about me yet."
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginTop: "30px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Personal Information" }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginTop: "30px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Personal Information" }),
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
             "div",
             {
               style: {
@@ -36140,9 +36914,9 @@ function AboutModal({
                 borderRadius: "8px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Username:" }),
-                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Username:" }),
+                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                     Form_default.Control,
                     {
                       type: "text",
@@ -36152,30 +36926,30 @@ function AboutModal({
                       style: { marginTop: "5px", maxWidth: "300px" }
                     }
                   ) : ` ${user?.username ? `@${user.username}` : "Not set"}`,
-                  isEditing && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(Form_default.Text, { className: "text-muted", children: "This is how other users will find and mention you." })
+                  isEditing && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Form_default.Text, { className: "text-muted", children: "This is how other users will find and mention you." })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "User Type:" }),
-                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "User Type:" }),
+                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                     Form_default.Select,
                     {
                       value: userType,
                       onChange: (e) => setUserType(e.target.value),
                       style: { marginTop: "5px", maxWidth: "300px" },
                       children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "", children: "Select..." }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Human", children: "Human" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Robot", children: "Robot" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Organization", children: "Organization" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Cyborg", children: "Cyborg" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Something else", children: "Something else" })
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "", children: "Select..." }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Human", children: "Human" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Robot", children: "Robot" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Organization", children: "Organization" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Cyborg", children: "Cyborg" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Something else", children: "Something else" })
                       ]
                     }
                   ) : ` ${user?.userType || "Not specified"}`
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Birthdate:" }),
-                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Birthdate:" }),
+                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                     Form_default.Control,
                     {
                       type: "date",
@@ -36189,9 +36963,9 @@ function AboutModal({
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginTop: "30px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Gender Identity Information" }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginTop: "30px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Gender Identity Information" }),
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
             "div",
             {
               style: {
@@ -36201,25 +36975,25 @@ function AboutModal({
                 borderRadius: "8px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Sex Assigned at Birth:" }),
-                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Sex Assigned at Birth:" }),
+                  isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                     Form_default.Select,
                     {
                       value: sexAssignedAtBirth,
                       onChange: (e) => setSexAssignedAtBirth(e.target.value),
                       style: { marginTop: "5px", maxWidth: "300px" },
                       children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "", children: "Select..." }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Male", children: "Male" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Female", children: "Female" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Intersex", children: "Intersex" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: "Prefer not to say", children: "Prefer not to say" })
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "", children: "Select..." }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Male", children: "Male" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Female", children: "Female" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Intersex", children: "Intersex" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: "Prefer not to say", children: "Prefer not to say" })
                       ]
                     }
                   ) : ` ${user?.sexAssignedAtBirth || "Not specified"}`
                 ] }),
-                isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                   "div",
                   {
                     style: {
@@ -36228,9 +37002,9 @@ function AboutModal({
                       gap: "20px"
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { textAlign: "center" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Gender Identity" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Gender Identity" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                           GenderIdentitySquare,
                           {
                             manValue: genderMetrics.genderIdentityMan,
@@ -36245,9 +37019,9 @@ function AboutModal({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { textAlign: "center" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Anatomical Sex" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Anatomical Sex" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                           GenderIdentitySquare,
                           {
                             manValue: genderMetrics.anatomicalSexMale,
@@ -36262,9 +37036,9 @@ function AboutModal({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { textAlign: "center" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Sexual Attraction" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Sexual Attraction" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                           GenderIdentitySquare,
                           {
                             manValue: genderMetrics.sexuallyAttractedToMen,
@@ -36279,9 +37053,9 @@ function AboutModal({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { textAlign: "center" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Romantic Attraction" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Romantic Attraction" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                           GenderIdentitySquare,
                           {
                             manValue: genderMetrics.romanticallyAttractedToMen,
@@ -36298,7 +37072,7 @@ function AboutModal({
                       ] })
                     ]
                   }
-                ) : /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                ) : /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                   "div",
                   {
                     style: {
@@ -36307,43 +37081,43 @@ function AboutModal({
                       gap: "15px"
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Gender Identity - Man:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Gender Identity - Man:" }),
                         " ",
                         user?.genderIdentityMan !== void 0 ? `${user.genderIdentityMan}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Gender Identity - Woman:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Gender Identity - Woman:" }),
                         " ",
                         user?.genderIdentityWoman !== void 0 ? `${user.genderIdentityWoman}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Anatomical Sex - Male:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Anatomical Sex - Male:" }),
                         " ",
                         user?.anatomicalSexMale !== void 0 ? `${user.anatomicalSexMale}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Anatomical Sex - Female:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Anatomical Sex - Female:" }),
                         " ",
                         user?.anatomicalSexFemale !== void 0 ? `${user.anatomicalSexFemale}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Sexually Attracted To - Men:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Sexually Attracted To - Men:" }),
                         " ",
                         user?.sexuallyAttractedToMen !== void 0 ? `${user.sexuallyAttractedToMen}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Sexually Attracted To - Women:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Sexually Attracted To - Women:" }),
                         " ",
                         user?.sexuallyAttractedToWomen !== void 0 ? `${user.sexuallyAttractedToWomen}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Romantically Attracted To - Men:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Romantically Attracted To - Men:" }),
                         " ",
                         user?.romanticallyAttractedToMen !== void 0 ? `${user.romanticallyAttractedToMen}%` : "Not specified"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Romantically Attracted To - Women:" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Romantically Attracted To - Women:" }),
                         " ",
                         user?.romanticallyAttractedToWomen !== void 0 ? `${user.romanticallyAttractedToWomen}%` : "Not specified"
                       ] })
@@ -36354,9 +37128,9 @@ function AboutModal({
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginTop: "30px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Loves & Hates" }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginTop: "30px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Loves & Hates" }),
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
             "div",
             {
               style: {
@@ -36364,8 +37138,8 @@ function AboutModal({
                 padding: "15px",
                 borderRadius: "8px"
               },
-              children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+              children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                   "div",
                   {
                     style: {
@@ -36374,8 +37148,8 @@ function AboutModal({
                       marginBottom: "15px"
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { flex: 1, position: "relative" }, children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { flex: 1, position: "relative" }, children: [
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                           Form_default.Control,
                           {
                             type: "text",
@@ -36392,7 +37166,7 @@ function AboutModal({
                             }
                           }
                         ),
-                        showSubjectDropdown && /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                        showSubjectDropdown && /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                           "div",
                           {
                             style: {
@@ -36408,7 +37182,7 @@ function AboutModal({
                               zIndex: 1e3
                             },
                             children: [
-                              filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                              filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                                 "div",
                                 {
                                   style: {
@@ -36427,7 +37201,7 @@ function AboutModal({
                                 },
                                 subject.id
                               )),
-                              newItemText.trim() && /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                              newItemText.trim() && /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                                 "div",
                                 {
                                   style: {
@@ -36448,22 +37222,22 @@ function AboutModal({
                           }
                         )
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                         Form_default.Select,
                         {
                           value: newItemIsLove,
                           onChange: (e) => setNewItemIsLove(e.target.value === "true"),
                           style: { width: "120px" },
                           children: [
-                            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: true, children: "Love \u2764\uFE0F" }),
-                            /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("option", { value: false, children: "Hate \u{1F494}" })
+                            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: true, children: "Love \u2764\uFE0F" }),
+                            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("option", { value: false, children: "Hate \u{1F494}" })
                           ]
                         }
                       )
                     ]
                   }
                 ),
-                loveHateItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { style: { marginTop: "10px" }, children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                loveHateItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: { marginTop: "10px" }, children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                   "div",
                   {
                     style: {
@@ -36477,12 +37251,12 @@ function AboutModal({
                       border: "1px solid #ddd"
                     },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("span", { children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("span", { children: [
                         lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}",
                         " ",
                         lhItem.subject?.name || "Unknown Subject"
                       ] }),
-                      /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+                      /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                         Button_default2,
                         {
                           variant: "outline-danger",
@@ -36499,7 +37273,7 @@ function AboutModal({
                   },
                   index
                 )) })
-              ] }) : /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { children: loveHateItems && loveHateItems.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime79.jsx)(
+              ] }) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { children: loveHateItems && loveHateItems.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
                 "div",
                 {
                   style: {
@@ -36507,7 +37281,7 @@ function AboutModal({
                     gridTemplateColumns: "1fr 1fr",
                     gap: "10px"
                   },
-                  children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+                  children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
                     "div",
                     {
                       style: {
@@ -36520,20 +37294,20 @@ function AboutModal({
                         gap: "8px"
                       },
                       children: [
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { style: { fontSize: "16px" }, children: lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}" }),
-                        /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("span", { children: lhItem.subject?.name || "Unknown Subject" })
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("span", { style: { fontSize: "16px" }, children: lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}" }),
+                        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("span", { children: lhItem.subject?.name || "Unknown Subject" })
                       ]
                     },
                     index
                   ))
                 }
-              ) : /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves or hates added yet." }) })
+              ) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves or hates added yet." }) })
             }
           )
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { style: { marginTop: "30px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Profile Information" }),
-          /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginTop: "30px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Profile Information" }),
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
             "div",
             {
               style: {
@@ -36543,20 +37317,20 @@ function AboutModal({
                 fontSize: "14px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Member since:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Member since:" }),
                   " January 2024"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Last active:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Last active:" }),
                   " Today"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Posts:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Posts:" }),
                   " 42"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime79.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("strong", { children: "Followers:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("strong", { children: "Followers:" }),
                   " 128"
                 ] })
               ]
@@ -36568,8 +37342,8 @@ function AboutModal({
   ] });
 }
 
-// src/frontend/ProfileBanner.tsx
-var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/UI/ProfileBanner.tsx
+var import_jsx_runtime90 = __toESM(require_jsx_runtime(), 1);
 function ProfileBanner({ user }) {
   const backend2 = (0, import_react70.useContext)(BackendContext);
   const [showMetricsModal, setShowMetricsModal] = (0, import_react70.useState)(false);
@@ -36585,7 +37359,10 @@ function ProfileBanner({ user }) {
         const currentUserData = await backend2.getCurrentUser();
         setCurrentUser(currentUserData);
         if (currentUserData && user && currentUserData.uid !== user.uid) {
-          const rel = await backend2.getRelationship(currentUserData.uid, user.uid);
+          const rel = await backend2.getRelationship(
+            currentUserData.uid,
+            user.uid
+          );
           setRelationship(rel);
         }
       } catch (error) {
@@ -36632,136 +37409,159 @@ function ProfileBanner({ user }) {
         return "Not connected";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", { style: {
-      background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      borderRadius: "12px",
-      padding: "30px",
-      marginBottom: "20px",
-      color: "white",
-      display: "flex",
-      alignItems: "center",
-      gap: "20px",
-      position: "relative"
-    }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
-        "div",
-        {
-          style: {
-            width: "100px",
-            height: "100px",
-            borderRadius: "50%",
-            backgroundColor: "rgba(255, 255, 255, 0.2)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "36px",
-            fontWeight: "bold",
-            border: "4px solid rgba(255, 255, 255, 0.3)",
-            cursor: "pointer"
-          },
-          onClick: handleAboutClick,
-          children: initials
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", { style: { flex: 1 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displayName }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
-          "p",
-          {
-            style: { margin: "5px 0 0 0", opacity: 0.9, cursor: "pointer" },
-            onClick: handleAboutClick,
-            children: user?.aboutMe || user?.bio || "This user hasn't written an about me yet."
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-end" }, children: [
-        currentUser && user && currentUser.uid !== user.uid && /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)(import_jsx_runtime80.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsxs)("div", { style: {
-            padding: "8px 16px",
-            color: "white",
-            fontSize: "14px",
-            textAlign: "center"
-          }, children: [
-            "Status: ",
-            /* @__PURE__ */ (0, import_jsx_runtime80.jsx)("strong", { children: getRelationshipSummary() })
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
-            "button",
+  return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(
+      "div",
+      {
+        style: {
+          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          borderRadius: "12px",
+          padding: "30px",
+          marginBottom: "20px",
+          color: "white",
+          display: "flex",
+          alignItems: "center",
+          gap: "20px",
+          position: "relative"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+            "div",
             {
-              onClick: handleRelationshipClick,
               style: {
-                padding: "10px 20px",
+                width: "100px",
+                height: "100px",
+                borderRadius: "50%",
                 backgroundColor: "rgba(255, 255, 255, 0.2)",
-                border: "1px solid rgba(255, 255, 255, 0.3)",
-                borderRadius: "20px",
-                cursor: "pointer",
-                color: "white",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: "36px",
                 fontWeight: "bold",
-                fontSize: "14px",
-                transition: "background-color 0.2s ease"
+                border: "4px solid rgba(255, 255, 255, 0.3)",
+                cursor: "pointer"
               },
-              onMouseEnter: (e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
+              onClick: handleAboutClick,
+              children: initials
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: { flex: 1 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displayName }),
+            /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+              "p",
+              {
+                style: { margin: "5px 0 0 0", opacity: 0.9, cursor: "pointer" },
+                onClick: handleAboutClick,
+                children: user?.aboutMe || user?.bio || "This user hasn't written an about me yet."
+              }
+            )
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(
+            "div",
+            {
+              style: {
+                display: "flex",
+                flexDirection: "column",
+                gap: "10px",
+                alignItems: "flex-end"
               },
-              onMouseLeave: (e) => {
-                e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
-              },
-              children: "Manage Relationship"
+              children: [
+                currentUser && user && currentUser.uid !== user.uid && /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(
+                    "div",
+                    {
+                      style: {
+                        padding: "8px 16px",
+                        color: "white",
+                        fontSize: "14px",
+                        textAlign: "center"
+                      },
+                      children: [
+                        "Status: ",
+                        /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("strong", { children: getRelationshipSummary() })
+                      ]
+                    }
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+                    "button",
+                    {
+                      onClick: handleRelationshipClick,
+                      style: {
+                        padding: "10px 20px",
+                        backgroundColor: "rgba(255, 255, 255, 0.2)",
+                        border: "1px solid rgba(255, 255, 255, 0.3)",
+                        borderRadius: "20px",
+                        cursor: "pointer",
+                        color: "white",
+                        fontWeight: "bold",
+                        fontSize: "14px",
+                        transition: "background-color 0.2s ease"
+                      },
+                      onMouseEnter: (e) => {
+                        e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
+                      },
+                      onMouseLeave: (e) => {
+                        e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                      },
+                      children: "Manage Relationship"
+                    }
+                  )
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+                  "button",
+                  {
+                    onClick: handleAboutClick,
+                    style: {
+                      padding: "10px 20px",
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "20px",
+                      cursor: "pointer",
+                      color: "white",
+                      fontWeight: "bold",
+                      fontSize: "14px",
+                      transition: "background-color 0.2s ease"
+                    },
+                    onMouseEnter: (e) => {
+                      e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
+                    },
+                    onMouseLeave: (e) => {
+                      e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                    },
+                    children: "View About"
+                  }
+                ),
+                currentUser && user && currentUser.uid !== user.uid && /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+                  "button",
+                  {
+                    onClick: handleVerifyClick,
+                    style: {
+                      padding: "10px 20px",
+                      backgroundColor: "rgba(255, 255, 255, 0.2)",
+                      border: "1px solid rgba(255, 255, 255, 0.3)",
+                      borderRadius: "20px",
+                      cursor: "pointer",
+                      color: "white",
+                      fontWeight: "bold",
+                      fontSize: "14px",
+                      transition: "background-color 0.2s ease"
+                    },
+                    onMouseEnter: (e) => {
+                      e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
+                    },
+                    onMouseLeave: (e) => {
+                      e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
+                    },
+                    children: "Verify User"
+                  }
+                )
+              ]
             }
           )
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
-          "button",
-          {
-            onClick: handleAboutClick,
-            style: {
-              padding: "10px 20px",
-              backgroundColor: "rgba(255, 255, 255, 0.2)",
-              border: "1px solid rgba(255, 255, 255, 0.3)",
-              borderRadius: "20px",
-              cursor: "pointer",
-              color: "white",
-              fontWeight: "bold",
-              fontSize: "14px",
-              transition: "background-color 0.2s ease"
-            },
-            onMouseEnter: (e) => {
-              e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
-            },
-            onMouseLeave: (e) => {
-              e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
-            },
-            children: "View About"
-          }
-        ),
-        currentUser && user && currentUser.uid !== user.uid && /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
-          "button",
-          {
-            onClick: handleVerifyClick,
-            style: {
-              padding: "10px 20px",
-              backgroundColor: "rgba(255, 255, 255, 0.2)",
-              border: "1px solid rgba(255, 255, 255, 0.3)",
-              borderRadius: "20px",
-              cursor: "pointer",
-              color: "white",
-              fontWeight: "bold",
-              fontSize: "14px",
-              transition: "background-color 0.2s ease"
-            },
-            onMouseEnter: (e) => {
-              e.target.style.backgroundColor = "rgba(255, 255, 255, 0.3)";
-            },
-            onMouseLeave: (e) => {
-              e.target.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
-            },
-            children: "Verify User"
-          }
-        )
-      ] })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+        ]
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
       UserMetricsModal,
       {
         show: showMetricsModal,
@@ -36770,7 +37570,7 @@ function ProfileBanner({ user }) {
         currentUser
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
       RelationshipModal,
       {
         show: showRelationshipModal,
@@ -36779,7 +37579,7 @@ function ProfileBanner({ user }) {
         currentUser
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime80.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
       AboutModal,
       {
         show: showAboutModal,
@@ -36790,1375 +37590,14 @@ function ProfileBanner({ user }) {
   ] });
 }
 
-// src/frontend/LikabilityModal.tsx
-var import_react71 = __toESM(require_react(), 1);
-
-// src/frontend/LikabilitySection.tsx
-var import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
-function LikabilitySection({
-  averageLikability: averageLikability2,
-  score,
-  onScoreChange,
-  scoreMessage,
-  color
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Col_default, { md: 6, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("h5", { children: "Likability" }),
-    /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { style: {
-      fontSize: "36px",
-      fontWeight: "bold",
-      color,
-      margin: "10px 0"
-    }, children: [
-      averageLikability2,
-      "/100"
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("div", { style: {
-      height: "15px",
-      backgroundColor: "#e9ecef",
-      borderRadius: "10px",
-      overflow: "hidden",
-      margin: "10px 0"
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
-      "div",
-      {
-        style: {
-          height: "100%",
-          backgroundColor: color,
-          width: `${averageLikability2}%`,
-          transition: "width 0.3s ease"
-        }
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime81.jsx)("p", { style: { color: "#666", fontSize: "14px" }, children: scoreMessage }),
-    /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)(Form_default.Group, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(Form_default.Label, { children: "Your Likability Rating" }),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsx)(
-        Form_default.Range,
-        {
-          min: "0",
-          max: "100",
-          value: score,
-          onChange: onScoreChange
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime81.jsxs)("div", { children: [
-        score,
-        "/100"
-      ] })
-    ] })
-  ] }) });
-}
-
-// src/frontend/MetricSection.tsx
-var import_jsx_runtime82 = __toESM(require_jsx_runtime(), 1);
-function MetricSection({
-  title,
-  score,
-  userScore,
-  onUserScoreChange,
-  scoreMessage,
-  color
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Col_default, { md: 6, children: /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)("h5", { children: title }),
-    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { style: {
-      fontSize: "24px",
-      fontWeight: "bold",
-      color,
-      margin: "10px 0"
-    }, children: [
-      score,
-      "/100"
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)("div", { style: {
-      height: "15px",
-      backgroundColor: "#e9ecef",
-      borderRadius: "10px",
-      overflow: "hidden",
-      margin: "10px 0"
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(
-      "div",
-      {
-        style: {
-          height: "100%",
-          backgroundColor: color,
-          width: `${score}%`,
-          transition: "width 0.3s ease"
-        }
-      }
-    ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime82.jsx)("p", { style: { color: "#666", fontSize: "14px" }, children: scoreMessage }),
-    /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)(Form_default.Group, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(Form_default.Label, { children: "Your Rating" }),
-      /* @__PURE__ */ (0, import_jsx_runtime82.jsx)(
-        Form_default.Range,
-        {
-          min: "0",
-          max: "100",
-          value: userScore,
-          onChange: onUserScoreChange
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime82.jsxs)("div", { children: [
-        userScore,
-        "/100"
-      ] })
-    ] })
-  ] }) });
-}
-
-// src/frontend/AllScoresList.tsx
-var import_jsx_runtime83 = __toESM(require_jsx_runtime(), 1);
-function AllScoresList({ allScores }) {
-  if (allScores.length === 0)
-    return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("hr", {}),
-    /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("h5", { children: [
-      "All Likability Ratings (",
-      allScores.length,
-      ")"
-    ] }),
-    allScores.map((ls, index) => /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: {
-      display: "flex",
-      justifyContent: "space-between",
-      margin: "5px 0"
-    }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { children: [
-        "User ",
-        ls.userId
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("span", { children: [
-        ls.score,
-        "/100"
-      ] })
-    ] }, index))
-  ] });
-}
-
-// src/frontend/ActionButtons.tsx
-var import_jsx_runtime84 = __toESM(require_jsx_runtime(), 1);
-function ActionButtons({
-  onSaveAllRatings,
-  onSetLikability,
-  userLikabilityScore
-}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime84.jsxs)("div", { style: { textAlign: "center", marginTop: "20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
-      Button_default2,
-      {
-        variant: "primary",
-        onClick: onSaveAllRatings,
-        style: { marginRight: "10px" },
-        children: "Save All Ratings"
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
-      Button_default2,
-      {
-        variant: "primary",
-        onClick: onSetLikability,
-        style: { marginRight: "10px" },
-        children: userLikabilityScore !== null ? "Update Likability" : "Set Likability"
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
-      Button_default2,
-      {
-        variant: "danger",
-        onClick: () => alert("Report submitted! Thank you for helping keep our community safe."),
-        children: "Report Post"
-      }
-    )
-  ] });
-}
-
-// src/frontend/LikabilityModal.tsx
-var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
-function LikabilityModal({ show, onHide, postId, userLikabilityScore, setUserLikabilityScore, averageLikability: averageLikability2, setAverageLikability }) {
-  const backend2 = (0, import_react71.useContext)(BackendContext);
-  const [score, setScore] = (0, import_react71.useState)(userLikabilityScore || 0);
-  const [allScores, setAllScores] = (0, import_react71.useState)([]);
-  const [currentUser, setCurrentUser] = (0, import_react71.useState)(null);
-  const [factScore, setFactScore] = (0, import_react71.useState)(50);
-  const [humanScore, setHumanScore] = (0, import_react71.useState)(50);
-  const [truthScore, setTruthScore] = (0, import_react71.useState)(50);
-  const [adultnessScore, setAdultnessScore] = (0, import_react71.useState)(50);
-  const [userFactScore, setUserFactScore] = (0, import_react71.useState)(50);
-  const [userHumanScore, setUserHumanScore] = (0, import_react71.useState)(50);
-  const [userTruthScore, setUserTruthScore] = (0, import_react71.useState)(50);
-  const [userAdultnessScore, setUserAdultnessScore] = (0, import_react71.useState)(50);
-  (0, import_react71.useEffect)(() => {
-    if (show) {
-      setScore(userLikabilityScore || 0);
-      fetchAllScores();
-      fetchCurrentUser();
-      setFactScore(Math.floor(Math.random() * 101));
-      setHumanScore(Math.floor(Math.random() * 101));
-      setTruthScore(Math.floor(Math.random() * 101));
-      setAdultnessScore(Math.floor(Math.random() * 101));
-    }
-  }, [show, userLikabilityScore, postId]);
-  const fetchCurrentUser = async () => {
-    try {
-      const user = await backend2.getCurrentUser();
-      setCurrentUser(user);
-    } catch (error) {
-      console.error("Error fetching current user:", error);
-    }
-  };
-  const fetchAllScores = async () => {
-    try {
-      const scores = await backend2.getLikabilityScores(postId);
-      setAllScores(scores);
-      if (scores.length > 0) {
-        const avg = scores.reduce((sum, ls) => sum + ls.score, 0) / scores.length;
-        setAverageLikability(Math.round(avg));
-      } else {
-        setAverageLikability(0);
-      }
-    } catch (error) {
-      console.error("Error fetching likability scores:", error);
-    }
-  };
-  const handleSetScore = async () => {
-    try {
-      await backend2.setLikabilityScore(postId, currentUser.uid, score);
-      setUserLikabilityScore(score);
-      await fetchAllScores();
-    } catch (error) {
-      console.error("Error setting likability score:", error);
-    }
-  };
-  const handleSetAllScores = async () => {
-    alert("All ratings saved! (Fact: " + userFactScore + ", Human: " + userHumanScore + ", Truth: " + userTruthScore + ", Adultness: " + userAdultnessScore + ")");
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Modal_default2.Title, { children: "Post Assessment" }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Row_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-          LikabilitySection,
-          {
-            averageLikability: averageLikability2,
-            score,
-            onScoreChange: (e) => setScore(parseInt(e.target.value)),
-            scoreMessage: getLikabilityMessage(averageLikability2),
-            color: getMetricColor(averageLikability2)
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-          MetricSection,
-          {
-            title: "Fact vs Fiction",
-            score: factScore,
-            userScore: userFactScore,
-            onUserScoreChange: (e) => setUserFactScore(parseInt(e.target.value)),
-            scoreMessage: factScore >= 50 ? "Mostly Factual" : "Mostly Fictional",
-            color: getMetricColor(factScore)
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(Row_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-          MetricSection,
-          {
-            title: "Human vs AI",
-            score: humanScore,
-            userScore: userHumanScore,
-            onUserScoreChange: (e) => setUserHumanScore(parseInt(e.target.value)),
-            scoreMessage: humanScore >= 50 ? "Likely Human" : "Likely AI",
-            color: getMetricColor(humanScore)
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-          MetricSection,
-          {
-            title: "Truthful vs Deceptive",
-            score: truthScore,
-            userScore: userTruthScore,
-            onUserScoreChange: (e) => setUserTruthScore(parseInt(e.target.value)),
-            scoreMessage: truthScore >= 50 ? "Mostly Truthful" : "Mostly Deceptive",
-            color: getMetricColor(truthScore)
-          }
-        )
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-        MetricSection,
-        {
-          title: "Adultness",
-          score: adultnessScore,
-          userScore: userAdultnessScore,
-          onUserScoreChange: (e) => setUserAdultnessScore(parseInt(e.target.value)),
-          scoreMessage: adultnessScore >= 50 ? "Adult Content" : "Child-Friendly",
-          color: getMetricColor(adultnessScore)
-        }
-      ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
-        ActionButtons,
-        {
-          onSaveAllRatings: handleSetAllScores,
-          onSetLikability: handleSetScore,
-          userLikabilityScore
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(AllScoresList, { allScores })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
-  ] });
-}
-function getMetricColor(score) {
-  if (score >= 80)
-    return "#28a745";
-  if (score >= 60)
-    return "#17a2b8";
-  if (score >= 40)
-    return "#ffc107";
-  if (score >= 20)
-    return "#fd7e14";
-  return "#dc3545";
-}
-function getLikabilityMessage(score) {
-  if (score >= 80)
-    return "Very well-liked!";
-  if (score >= 60)
-    return "Quite popular.";
-  if (score >= 40)
-    return "Average engagement.";
-  if (score >= 20)
-    return "Could use more attention.";
-  return "Needs more love.";
-}
-
-// src/frontend/FocusedPostBanner.tsx
-var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
-function FocusedPostBanner({ focusedPost, onBack, onShowLikabilityModal }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: {
-    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    borderRadius: "12px",
-    padding: "20px",
-    marginBottom: "20px",
-    color: "white",
-    position: "relative"
-  }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(
-      "button",
-      {
-        onClick: onBack,
-        style: {
-          position: "absolute",
-          top: "10px",
-          left: "10px",
-          background: "rgba(255, 255, 255, 0.2)",
-          border: "none",
-          borderRadius: "50%",
-          width: "30px",
-          height: "30px",
-          color: "white",
-          cursor: "pointer"
-        },
-        children: "\u2190"
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { marginLeft: "40px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: "15px", marginBottom: "10px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("div", { style: {
-          width: "40px",
-          height: "40px",
-          borderRadius: "50%",
-          backgroundColor: "rgba(255, 255, 255, 0.2)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          fontSize: "16px",
-          fontWeight: "bold",
-          border: "2px solid rgba(255, 255, 255, 0.3)"
-        }, children: focusedPost.user?.charAt(0) || "U" }),
-        /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("h4", { style: { margin: 0, fontWeight: "bold" }, children: focusedPost.user }),
-          /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("div", { style: { fontSize: "14px", opacity: 0.9 }, children: focusedPost.time })
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("div", { style: { fontSize: "16px", lineHeight: "1.4", marginBottom: "10px" }, children: focusedPost.content }),
-      focusedPost.hasLikability && /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
-        "button",
-        {
-          onClick: onShowLikabilityModal,
-          style: {
-            fontSize: "14px",
-            padding: "8px 16px",
-            backgroundColor: "rgba(255, 255, 255, 0.2)",
-            border: "1px solid rgba(255, 255, 255, 0.3)",
-            borderRadius: "20px",
-            cursor: "pointer",
-            color: "white",
-            fontWeight: "bold"
-          },
-          children: [
-            "Assess Post: ",
-            focusedPost.likability || 0,
-            "%"
-          ]
-        }
-      )
-    ] })
-  ] });
-}
-
-// src/frontend/Post.tsx
-var import_react72 = __toESM(require_react(), 1);
-var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
-function Post({ post, context: context4, onReply, onUserClick, depth = 0 }) {
-  const backend2 = (0, import_react72.useContext)(BackendContext);
-  const [relationship, setRelationship] = (0, import_react72.useState)("none");
-  const [currentUser, setCurrentUser] = (0, import_react72.useState)(null);
-  (0, import_react72.useEffect)(() => {
-    const fetchCurrentUserAndRelationship = async () => {
-      try {
-        const user = await backend2.getCurrentUser();
-        setCurrentUser(user);
-        let targetUid = post.uid;
-        if (post.type === "user-recommendation") {
-          targetUid = post.user.uid;
-        }
-        if (targetUid && targetUid !== user.uid) {
-          const rel = await backend2.getRelationship(user.uid, targetUid);
-          setRelationship(rel);
-        }
-      } catch (error) {
-        console.error("Error fetching relationship:", error);
-      }
-    };
-    fetchCurrentUserAndRelationship();
-  }, [backend2, post.uid, post.id, post.hasLikability]);
-  const handleRelationshipAction = async (action) => {
-    try {
-      const targetUid = post.type === "user-recommendation" ? post.user.uid : post.uid;
-      await backend2.updateRelationship(currentUser.uid, targetUid, action);
-      const newRel = await backend2.getRelationship(currentUser.uid, targetUid);
-      setRelationship(newRel);
-    } catch (error) {
-      console.error("Error updating relationship:", error);
-    }
-  };
-  const renderRelationshipActions = () => {
-    if (!currentUser || post.uid === currentUser.uid || post.uid === "system" || context4 !== "friends" && context4 !== "blocked" && context4 !== "following")
-      return null;
-    switch (relationship) {
-      case "none":
-        return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("follow"),
-              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
-              children: "Follow"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("block"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Block"
-            }
-          )
-        ] });
-      case "following":
-        return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Following" }),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unfollow"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unfollow"
-            }
-          )
-        ] });
-      case "followed-by":
-        return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Follows you" }),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("follow"),
-              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
-              children: "Follow back"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("block"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Block"
-            }
-          )
-        ] });
-      case "friends":
-        return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Friends" }),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unfollow"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unfriend"
-            }
-          )
-        ] });
-      case "blocked":
-        return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Blocked" }),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unblock"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unblock"
-            }
-          )
-        ] });
-      default:
-        return null;
-    }
-  };
-  const getPostStyle = () => {
-    if (context4 === "notifications") {
-      let backgroundColor = "#f8f9fa";
-      let borderColor = "#e9ecef";
-      if (post.subtype === "like") {
-        backgroundColor = "#fff3cd";
-        borderColor = "#ffeaa7";
-      } else if (post.subtype === "follow") {
-        backgroundColor = "#d1ecf1";
-        borderColor = "#bee5eb";
-      } else if (post.subtype === "comment") {
-        backgroundColor = "#d4edda";
-        borderColor = "#c3e6cb";
-      } else if (post.subtype === "trending") {
-        backgroundColor = "#f8d7da";
-        borderColor = "#f5c6cb";
-      } else if (post.subtype === "mention") {
-        backgroundColor = "#e2e3e5";
-        borderColor = "#d6d8db";
-      } else if (post.subtype === "digest") {
-        backgroundColor = "#cce7ff";
-        borderColor = "#b3d9ff";
-      } else if (post.subtype === "event") {
-        backgroundColor = "#fff0f6";
-        borderColor = "#ffdeeb";
-      } else if (post.subtype === "friend_joined") {
-        backgroundColor = "#f0f8ff";
-        borderColor = "#e1f5fe";
-      }
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor,
-        maxWidth: "100%",
-        border: `1px solid ${borderColor}`
-      };
-    } else if (context4 === "friends" || context4 === "blocked" || context4 === "following") {
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor: "#f8f9fa",
-        maxWidth: "100%",
-        border: "1px solid #e9ecef"
-      };
-    } else if (context4 === "profile" || context4 === "search") {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: "#f5f5f5",
-        maxWidth: "100%"
-      };
-    } else if (context4 === "feed") {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
-        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
-        maxWidth: "70%",
-        marginLeft: post.user === "You" ? "auto" : "0",
-        marginRight: post.user === "You" ? "0" : "auto"
-      };
-    } else if (context4 === "recommendations") {
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor: "#f0f8ff",
-        maxWidth: "100%",
-        border: "1px solid #d1ecf1"
-      };
-    } else {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
-        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
-        maxWidth: "70%",
-        marginLeft: post.user === "You" ? "auto" : "0",
-        marginRight: post.user === "You" ? "0" : "auto"
-      };
-    }
-  };
-  const handleReply = () => {
-    if (onReply) {
-      onReply(post.id);
-    }
-  };
-  const handleUserNameClick = () => {
-    if (onUserClick && post.uid) {
-      onUserClick({ name: post.user, uid: post.uid });
-    }
-  };
-  const handleSubjectClick = () => {
-    console.log("handleSubjectClick called with post:", post);
-    if (onUserClick && post.subject) {
-      console.log("Calling onUserClick with subject:", post.subject);
-      onUserClick({
-        name: post.subject.name,
-        uid: post.subject.id,
-        type: "subject",
-        subject: post.subject
-        // Pass the full subject data
-      });
-    } else {
-      console.log("onUserClick not available or post.subject missing");
-    }
-  };
-  const handleReplyToSubject = () => {
-    console.log("handleReplyToSubject called with post:", post);
-    if (onUserClick && post.subject) {
-      console.log("Calling onUserClick with subject:", post.subject);
-      onUserClick({
-        name: post.subject.name,
-        uid: post.subject.id,
-        type: "subject",
-        subject: post.subject
-        // Pass the full subject data
-      });
-    } else {
-      console.log("onUserClick not available or post.subject missing");
-    }
-  };
-  return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: getPostStyle(), children: [
-    context4 !== "notifications" && context4 !== "friends" && context4 !== "blocked" && context4 !== "following" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { display: "flex", justifyContent: "flex-end", marginBottom: "5px" }, children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-      "button",
-      {
-        onClick: handleReply,
-        style: {
-          fontSize: "12px",
-          padding: "2px 8px",
-          backgroundColor: "transparent",
-          border: "1px solid #ddd",
-          borderRadius: "4px",
-          cursor: "pointer"
-        },
-        children: "Reply"
-      }
-    ) }),
-    context4 === "notifications" ? /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "flex-start"
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "div",
-            {
-              style: {
-                width: "32px",
-                height: "32px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                marginRight: "12px",
-                fontSize: "14px",
-                fontWeight: "bold",
-                flexShrink: 0,
-                cursor: onUserClick && post.uid ? "pointer" : "default"
-              },
-              onClick: handleUserNameClick,
-              children: post.user.charAt(0)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { flex: 1 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                "strong",
-                {
-                  style: {
-                    fontSize: "14px",
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
-                fontSize: "12px",
-                color: "#666"
-              }, children: post.time })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4", marginTop: "4px" }, children: post.content })
-          ] }),
-          post.hasLikability && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
-            display: "flex",
-            justifyContent: "flex-end",
-            marginTop: "10px"
-          }, children: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-            "button",
-            {
-              onClick: () => setShowLikabilityModal(true),
-              style: {
-                fontSize: "12px",
-                padding: "5px 10px",
-                backgroundColor: "#f8f9fa",
-                border: "1px solid #dee2e6",
-                borderRadius: "4px",
-                cursor: "pointer"
-              },
-              children: [
-                "Likability: ",
-                averageLikability,
-                "%"
-              ]
-            }
-          ) })
-        ]
-      }
-    ) }) : context4 === "friends" ? /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(import_jsx_runtime87.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "flex-start",
-          marginBottom: "10px"
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-            "div",
-            {
-              style: {
-                width: "48px",
-                height: "48px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                marginRight: "15px",
-                fontSize: "18px",
-                fontWeight: "bold",
-                flexShrink: 0,
-                cursor: onUserClick && post.uid ? "pointer" : "default"
-              },
-              onClick: handleUserNameClick,
-              children: post.user.charAt(0)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { flex: 1 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                "strong",
-                {
-                  style: {
-                    fontSize: "16px",
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
-                fontSize: "12px",
-                color: post.time === "Online" ? "#28a745" : "#666",
-                fontWeight: post.time === "Online" ? "bold" : "normal"
-              }, children: post.time })
-            ] }),
-            post.mutualFriends && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "5px" }, children: [
-              post.mutualFriends,
-              " mutual friends"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4" }, children: post.content })
-          ] })
-        ]
-      }
-    ) }) : context4 === "profile" || context4 === "search" ? /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-        "div",
-        {
-          style: {
-            display: "flex",
-            alignItems: "center",
-            marginBottom: "5px"
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "div",
-              {
-                style: {
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "50%",
-                  backgroundColor: BaseColor,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "white",
-                  marginRight: "10px",
-                  fontSize: "14px",
-                  fontWeight: "bold",
-                  cursor: onUserClick && post.uid ? "pointer" : "default"
-                },
-                onClick: handleUserNameClick,
-                children: post.user.charAt(0)
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                "strong",
-                {
-                  style: {
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-            ] })
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-        post.content,
-        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
-          marginTop: "10px"
-        }, children: renderRelationshipActions() })
-      ] })
-    ] }) : context4 === "search" ? (
-      // Special rendering for search results
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              marginBottom: "5px"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                "div",
-                {
-                  style: {
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: BaseColor,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "white",
-                    marginRight: "10px",
-                    fontSize: "14px",
-                    fontWeight: "bold",
-                    cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default"
-                  },
-                  onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
-                  children: post.type === "search-user" ? "\u{1F464}" : post.type === "search-subject" ? "\u{1F4DA}" : "\u{1F4DD}"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                  "strong",
-                  {
-                    style: {
-                      cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default",
-                      textDecoration: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "underline" : "none"
-                    },
-                    onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
-                    children: post.user
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-          post.content,
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: {
-            marginTop: "10px"
-          }, children: [
-            post.type === "search-user" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: () => {
-                  if (onUserClick) {
-                    onUserClick({ name: post.user, uid: post.uid });
-                  }
-                },
-                style: {
-                  marginRight: "5px",
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "View Profile"
-              }
-            ),
-            post.type === "search-subject" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: handleSubjectClick,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "View Subject"
-              }
-            ),
-            post.type === "search-post" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: handleReply,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: "transparent",
-                  border: "1px solid #ddd",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Reply"
-              }
-            )
-          ] })
-        ] })
-      ] })
-    ) : context4 === "recommendations" ? (
-      // Special rendering for recommendations
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              marginBottom: "5px"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                "div",
-                {
-                  style: {
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: BaseColor,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "white",
-                    marginRight: "10px",
-                    fontSize: "14px",
-                    fontWeight: "bold",
-                    cursor: onUserClick && post.uid ? "pointer" : "default"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.type === "user-recommendation" ? "\u{1F464}" : post.type === "room-recommendation" ? "\u{1F4AC}" : "\u{1F4DD}"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-                  "strong",
-                  {
-                    style: {
-                      cursor: onUserClick && post.uid ? "pointer" : "default",
-                      textDecoration: onUserClick && post.uid ? "underline" : "none"
-                    },
-                    onClick: handleUserNameClick,
-                    children: post.user || "System"
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-          post.content,
-          /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: {
-            marginTop: "10px"
-          }, children: [
-            post.type === "user-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: () => handleRelationshipAction("follow"),
-                style: {
-                  marginRight: "5px",
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Follow"
-              }
-            ),
-            post.type === "room-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: () => {
-                  alert(`Joining ${post.room.name}`);
-                },
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Join Chat"
-              }
-            ),
-            post.type === "post-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-              "button",
-              {
-                onClick: handleReply,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: "transparent",
-                  border: "1px solid #ddd",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Reply"
-              }
-            )
-          ] })
-        ] })
-      ] })
-    ) : /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(import_jsx_runtime87.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
-        "div",
-        {
-          style: {
-            fontWeight: "bold",
-            cursor: onUserClick && post.uid ? "pointer" : "default",
-            textDecoration: onUserClick && post.uid ? "underline" : "none"
-          },
-          onClick: handleUserNameClick,
-          children: post.user
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { children: post.content }),
-      /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginTop: "10px"
-      }, children: /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time }) }),
-      renderRelationshipActions()
-    ] })
-  ] });
-}
-
-// src/frontend/ChatWallContent.tsx
-var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
-function ChatWallContent({
-  isLoading,
-  focusedPostId,
-  focusedPost,
-  displayPosts,
-  sortedPosts,
-  context: context4,
-  onReply,
-  onUserClick
-}) {
-  if (isLoading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { textAlign: "center", padding: "20px" }, children: "Loading..." });
-  }
-  if (focusedPostId) {
-    return focusedPost.children && focusedPost.children.length > 0 ? focusedPost.children.map((post) => /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-      Post,
-      {
-        post,
-        context: context4,
-        onReply,
-        onUserClick
-      },
-      post.id
-    )) : /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: "No replies yet. Be the first to reply!" });
-  }
-  if (sortedPosts.length > 0) {
-    return sortedPosts.map((post) => /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
-      Post,
-      {
-        post,
-        context: context4,
-        onReply,
-        onUserClick
-      },
-      post.id
-    ));
-  } else {
-    let message = "No posts found";
-    if (context4 === "profile") {
-      message = "This user hasn't posted anything yet.";
-    }
-    return /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: message });
-  }
-}
-
-// src/frontend/SubjectModal.tsx
-var import_react73 = __toESM(require_react(), 1);
-var import_jsx_runtime89 = __toESM(require_jsx_runtime(), 1);
-function SubjectModal({ show, onHide, subject, currentUser }) {
-  const backend2 = (0, import_react73.useContext)(BackendContext);
-  const [userLoveHate, setUserLoveHate] = (0, import_react73.useState)(null);
-  const [allLoveHates, setAllLoveHates] = (0, import_react73.useState)([]);
-  const [users, setUsers] = (0, import_react73.useState)([]);
-  const displaySubject = subject || {
-    id: "default-subject",
-    name: "General Discussion",
-    description: "Discuss various topics and subjects"
-  };
-  (0, import_react73.useEffect)(() => {
-    const fetchData = async () => {
-      if (!currentUser)
-        return;
-      try {
-        const userList = await backend2.getUsers();
-        setUsers(userList);
-        const userItems = currentUser.loveHateItems || [];
-        const userItem = userItems.find((item) => item.subjectId === displaySubject.id);
-        setUserLoveHate(userItem ? userItem.isLove ? "love" : "hate" : null);
-        const allItems = [];
-        for (const user of userList) {
-          if (user.loveHateItems) {
-            const item = user.loveHateItems.find((i) => i.subjectId === displaySubject.id);
-            if (item) {
-              allItems.push({
-                user,
-                isLove: item.isLove
-              });
-            }
-          }
-        }
-        setAllLoveHates(allItems);
-      } catch (error) {
-        console.error("Error fetching subject data:", error);
-      }
-    };
-    if (show) {
-      fetchData();
-    }
-  }, [show, displaySubject, currentUser, backend2]);
-  const handleLoveHate = async (action) => {
-    if (!currentUser)
-      return;
-    try {
-      const newLoveHate = action === "love";
-      const updatedItems = (currentUser.loveHateItems || []).filter((item) => item.subjectId !== displaySubject.id);
-      updatedItems.push({
-        subjectId: displaySubject.id,
-        isLove: newLoveHate
-      });
-      await backend2.updateUser(currentUser.uid, {
-        loveHateItems: updatedItems
-      });
-      setUserLoveHate(action);
-      const userIndex = allLoveHates.findIndex((item) => item.user.uid === currentUser.uid);
-      if (userIndex !== -1) {
-        const newAllLoveHates = [...allLoveHates];
-        newAllLoveHates[userIndex].isLove = newLoveHate;
-        setAllLoveHates(newAllLoveHates);
-      } else {
-        setAllLoveHates([...allLoveHates, {
-          user: currentUser,
-          isLove: newLoveHate
-        }]);
-      }
-    } catch (error) {
-      console.error("Error updating love/hate:", error);
-    }
-  };
-  const loves = allLoveHates.filter((item) => item.isLove);
-  const hates = allLoveHates.filter((item) => !item.isLove);
-  return /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2.Title, { children: [
-      "Subject: ",
-      displaySubject.name
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: {
-          width: "100px",
-          height: "100px",
-          borderRadius: "50%",
-          backgroundColor: BaseColor,
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          color: "white",
-          fontSize: "36px",
-          fontWeight: "bold",
-          marginBottom: "20px"
-        }, children: "\u{1F4DA}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h4", { children: displaySubject.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("p", { style: { color: "#666" }, children: displaySubject.description })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginBottom: "30px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Your Reaction" }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { display: "flex", gap: "10px", justifyContent: "center" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
-            Button_default2,
-            {
-              variant: userLoveHate === "love" ? "success" : "outline-success",
-              onClick: () => handleLoveHate("love"),
-              style: { padding: "10px 20px" },
-              children: "\u2764\uFE0F Love"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
-            Button_default2,
-            {
-              variant: userLoveHate === "hate" ? "danger" : "outline-danger",
-              onClick: () => handleLoveHate("hate"),
-              style: { padding: "10px 20px" },
-              children: "\u{1F494} Hate"
-            }
-          ),
-          userLoveHate && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
-            Button_default2,
-            {
-              variant: "outline-secondary",
-              onClick: () => handleLoveHate("remove"),
-              style: { padding: "10px 20px" },
-              children: "Remove"
-            }
-          )
-        ] })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: [
-            "Loved By (",
-            loves.length,
-            ")"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { maxHeight: "200px", overflowY: "auto" }, children: [
-            loves.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: {
-              padding: "8px",
-              backgroundColor: "#f8f9fa",
-              marginBottom: "5px",
-              borderRadius: "4px",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px"
-            }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: {
-                width: "30px",
-                height: "30px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                fontSize: "12px",
-                fontWeight: "bold"
-              }, children: item.user.name.charAt(0) }),
-              item.user.name
-            ] }, index)),
-            loves.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves yet" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: [
-            "Hated By (",
-            hates.length,
-            ")"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { maxHeight: "200px", overflowY: "auto" }, children: [
-            hates.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: {
-              padding: "8px",
-              backgroundColor: "#f8f9fa",
-              marginBottom: "5px",
-              borderRadius: "4px",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px"
-            }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: {
-                width: "30px",
-                height: "30px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                fontSize: "12px",
-                fontWeight: "bold"
-              }, children: item.user.name.charAt(0) }),
-              item.user.name
-            ] }, index)),
-            hates.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No hates yet" })
-          ] })
-        ] })
-      ] })
-    ] })
-  ] });
-}
-
-// src/frontend/SubjectBanner.tsx
-var import_jsx_runtime90 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/UI/SubjectBanner.tsx
+var import_jsx_runtime91 = __toESM(require_jsx_runtime(), 1);
 function SubjectBanner({ subject, onShowSubjectModal }) {
-  console.log("SubjectBanner rendering with subject:", subject);
-  console.log("onShowSubjectModal function:", onShowSubjectModal);
   const displaySubject = subject || {
     name: "General Discussion",
     description: "Discuss various topics and subjects"
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: {
+  return /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)("div", { style: {
     background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     borderRadius: "12px",
     padding: "30px",
@@ -38169,7 +37608,7 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
     gap: "20px",
     position: "relative"
   }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
       "div",
       {
         style: {
@@ -38189,11 +37628,11 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
         children: "\u{1F4DA}"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: { flex: 1 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displaySubject.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("p", { style: { margin: "5px 0 0 0", opacity: 0.9 }, children: displaySubject.description })
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)("div", { style: { flex: 1 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displaySubject.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("p", { style: { margin: "5px 0 0 0", opacity: 0.9 }, children: displaySubject.description })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-end" }, children: /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-end" }, children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
       "button",
       {
         onClick: onShowSubjectModal,
@@ -38220,8 +37659,89 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
   ] });
 }
 
-// src/frontend/ChatWall.tsx
-var import_jsx_runtime91 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/components/ChatWallRegularView.tsx
+var import_jsx_runtime92 = __toESM(require_jsx_runtime(), 1);
+function ChatWallRegularView({
+  isLoading,
+  focusedPostId,
+  focusedPost,
+  displayPosts,
+  sortedPosts,
+  context: context4,
+  onReply,
+  onUserClick,
+  scrollDirection,
+  message,
+  setMessage,
+  handleSubmit,
+  showInputForm,
+  profileUser,
+  currentUser,
+  focusedSubject,
+  onShowSubjectModal,
+  contentRef
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+      "div",
+      {
+        ref: contentRef,
+        style: {
+          flex: 1,
+          minHeight: 0,
+          overflow: "auto"
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+          ChatWallContent,
+          {
+            isLoading,
+            focusedPostId,
+            focusedPost,
+            displayPosts,
+            sortedPosts,
+            context: context4,
+            onReply,
+            onUserClick,
+            scrollDirection
+          }
+        )
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { flexShrink: 0 }, children: [
+      context4 === "profile" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(ProfileBanner, { user: profileUser }) }),
+      context4 === "subject" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+        SubjectBanner,
+        {
+          subject: focusedSubject,
+          onShowSubjectModal
+        }
+      ) }),
+      showInputForm && (context4 !== "profile" || profileUser && currentUser && profileUser.uid === currentUser.uid) && /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+        "div",
+        {
+          style: {
+            backgroundColor: "white",
+            borderTop: "1px solid #ddd",
+            boxSizing: "border-box"
+          },
+          children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+            ChatInputForm,
+            {
+              message,
+              setMessage,
+              handleSubmit,
+              position: "bottom",
+              replyingTo: focusedPostId
+            }
+          )
+        }
+      )
+    ] })
+  ] });
+}
+
+// src/frontend/UI/ChatWall.tsx
+var import_jsx_runtime93 = __toESM(require_jsx_runtime(), 1);
 function ChatWall({
   showInputForm = false,
   context: context4 = "profile",
@@ -38231,23 +37751,34 @@ function ChatWall({
   focusedSubject = null,
   onUserClick = null
 }) {
-  const [message, setMessage] = (0, import_react74.useState)("");
-  const { posts, addPost: addPost2, sortPosts, searchPosts: searchPosts2, isLoading } = usePosts(
-    context4,
-    room,
-    profileUser
-  );
-  const [searchResults, setSearchResults] = (0, import_react74.useState)(null);
-  const [focusedPostId, setFocusedPostId] = (0, import_react74.useState)(null);
-  const [focusedPost, setFocusedPost] = (0, import_react74.useState)(null);
-  const [postHierarchy, setPostHierarchy] = (0, import_react74.useState)([]);
-  const [showLikabilityModal, setShowLikabilityModal2] = (0, import_react74.useState)(false);
-  const [showSubjectModal, setShowSubjectModal] = (0, import_react74.useState)(false);
-  const [userLikabilityScore, setUserLikabilityScore] = (0, import_react74.useState)(null);
-  const [averageLikability2, setAverageLikability] = (0, import_react74.useState)(0);
-  const backend2 = (0, import_react74.useContext)(BackendContext);
-  const [currentUser, setCurrentUser] = (0, import_react74.useState)(null);
-  const contentRef = (0, import_react74.useRef)(null);
+  const { posts, addPost: addPost2, isLoading } = usePosts(context4, room, profileUser);
+  const {
+    message,
+    setMessage,
+    searchResults,
+    focusedPostId,
+    focusedPost,
+    showLikabilityModal,
+    setShowLikabilityModal: setShowLikabilityModal2,
+    showSubjectModal,
+    setShowSubjectModal,
+    userLikabilityScore,
+    setUserLikabilityScore,
+    averageLikability: averageLikability2,
+    setAverageLikability,
+    currentUser,
+    handleReply,
+    handleBack,
+    handleSearch,
+    shouldAutoScrollRef
+  } = useChatWall({
+    initialContext: context4,
+    initialRoom: room,
+    initialProfileUser: profileUser,
+    initialFocusedSubject: focusedSubject,
+    initialShowInputForm: showInputForm
+  });
+  const contentRef = (0, import_react71.useRef)(null);
   const handleSubmit = (e) => {
     e.preventDefault();
     if (message.trim()) {
@@ -38255,140 +37786,20 @@ function ChatWall({
       setMessage("");
     }
   };
-  const findPostById = (posts2, postId) => {
-    for (const post of posts2) {
-      if (post.id === postId) {
-        return post;
-      }
-      if (post.children) {
-        const found = findPostById(post.children, postId);
-        if (found)
-          return found;
-      }
-    }
-    return null;
-  };
-  const handleReply = (postId) => {
-    const post = findPostById(displayPosts, postId);
-    if (post) {
-      setFocusedPostId(postId);
-      setFocusedPost(post);
-      const hierarchy = [post];
-      setPostHierarchy(hierarchy);
-    }
-  };
-  const handleBack = () => {
-    if (postHierarchy.length > 1) {
-      const newHierarchy = [...postHierarchy];
-      newHierarchy.pop();
-      const newFocusedPost = newHierarchy[newHierarchy.length - 1];
-      setFocusedPostId(newFocusedPost.id);
-      setFocusedPost(newFocusedPost);
-      setPostHierarchy(newHierarchy);
-    } else {
-      setFocusedPostId(null);
-      setFocusedPost(null);
-      setPostHierarchy([]);
-    }
-  };
-  const handleSearch = async (queryOrResults) => {
-    console.log("handleSearch called with:", queryOrResults);
-    if (Array.isArray(queryOrResults)) {
-      const formattedResults = await Promise.all(queryOrResults.map(async (item) => {
-        console.log("Processing search result item:", item);
-        switch (item.type) {
-          case "user":
-            return {
-              id: `search-user-${item.data.uid}`,
-              uid: item.data.uid,
-              user: item.data.name,
-              content: `User: ${item.data.name} - ${item.data.aboutMe || "No description available"}`,
-              time: "User",
-              type: "search-user",
-              timestamp: Date.now(),
-              hasLikability: false
-            };
-          case "post":
-            let postUser;
-            if (item.data.uid === "0") {
-              postUser = await backend2.getCurrentUser();
-            } else {
-              try {
-                postUser = await backend2.getUser(item.data.uid);
-              } catch (error) {
-                postUser = { name: "Unknown User" };
-              }
-            }
-            return {
-              id: `search-post-${item.data.id}`,
-              uid: item.data.uid,
-              user: postUser.name,
-              content: item.data.text,
-              time: new Date(item.data.timestamp).toLocaleDateString(),
-              type: "search-post",
-              timestamp: item.data.timestamp,
-              hasLikability: !["notification", "user", "blocked", "following"].includes(item.data.type)
-            };
-          case "subject":
-            console.log("Processing subject search result:", item.data);
-            return {
-              id: `search-subject-${item.data.id}`,
-              uid: item.data.id,
-              // Use subject ID as uid
-              user: "System",
-              content: `Subject: ${item.data.name} - ${item.data.description}`,
-              time: new Date(item.data.createdAt).toLocaleDateString(),
-              type: "search-subject",
-              timestamp: item.data.createdAt,
-              hasLikability: false,
-              subject: item.data
-              // Make sure subject data is included
-            };
-          default:
-            return null;
-        }
-      }));
-      setSearchResults(formattedResults.filter(Boolean));
-    } else {
-      const results = await searchPosts2(queryOrResults);
-      setSearchResults(results);
-    }
-  };
   const displayPosts = searchResults || posts;
-  const sortedPosts = sortPosts(displayPosts, scrollDirection);
-  import_react74.default.useEffect(() => {
-    const fetchCurrentUser = async () => {
-      try {
-        const user = await backend2.getCurrentUser();
-        setCurrentUser(user);
-      } catch (error) {
-        console.error("Error fetching current user:", error);
-      }
-    };
-    fetchCurrentUser();
-  }, [backend2]);
-  import_react74.default.useEffect(() => {
-    const performInitialSearch = async () => {
-      if (context4 === "search" && !searchResults && currentUser) {
-        const [userResults, postResults, subjectResults] = await Promise.all([
-          backend2.searchUsers("", currentUser.uid),
-          backend2.searchPosts(""),
-          backend2.searchSubjects("")
-        ]);
-        const allResults = [
-          ...userResults.map((user) => ({ type: "user", data: user })),
-          ...postResults.map((post) => ({ type: "post", data: post })),
-          ...subjectResults.map((subject) => ({ type: "subject", data: subject }))
-        ];
-        console.log("Initial search results:", allResults);
-        handleSearch(allResults);
-      }
-    };
-    performInitialSearch();
-  }, [context4, searchResults, currentUser, backend2]);
-  (0, import_react74.useEffect)(() => {
+  const effectiveScrollDirection = getEffectiveScrollDirection(
+    focusedPostId,
+    scrollDirection
+  );
+  const sortedPosts = sortPosts(displayPosts, effectiveScrollDirection);
+  const handleReplyWithPosts = (postId) => {
+    handleReply(postId, displayPosts);
+  };
+  (0, import_react71.useEffect)(() => {
     const timer = setTimeout(() => {
-      const scrollingElement = document.getElementById("scrolling-main-content-container");
+      const scrollingElement = document.getElementById(
+        "scrolling-main-content-container"
+      );
       if (scrollingElement) {
         if (focusedPostId) {
           scrollingElement.scrollTop = 0;
@@ -38399,11 +37810,12 @@ function ChatWall({
     }, 100);
     return () => clearTimeout(timer);
   }, [focusedPostId]);
-  const shouldAutoScrollRef = (0, import_react74.useRef)(true);
-  (0, import_react74.useEffect)(() => {
+  (0, import_react71.useEffect)(() => {
     if (!isLoading) {
       const timer = setTimeout(() => {
-        const scrollingElement = document.getElementById("scrolling-main-content-container");
+        const scrollingElement = document.getElementById(
+          "scrolling-main-content-container"
+        );
         if (scrollingElement && shouldAutoScrollRef.current) {
           if (focusedPostId) {
             scrollingElement.scrollTop = 0;
@@ -38415,8 +37827,10 @@ function ChatWall({
       return () => clearTimeout(timer);
     }
   }, [posts, isLoading, focusedPostId, searchResults]);
-  (0, import_react74.useEffect)(() => {
-    const scrollingElement = document.getElementById("scrolling-main-content-container");
+  (0, import_react71.useEffect)(() => {
+    const scrollingElement = document.getElementById(
+      "scrolling-main-content-container"
+    );
     if (!scrollingElement)
       return;
     const handleScroll = () => {
@@ -38427,184 +37841,251 @@ function ChatWall({
     scrollingElement.addEventListener("scroll", handleScroll);
     return () => scrollingElement.removeEventListener("scroll", handleScroll);
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)("div", { style: { display: "flex", flexDirection: "column", height: "100%", position: "relative" }, children: [
-    (context4 === "profile" || context4 === "feed" || context4 === "search" || context4 === "friends" || context4 === "blocked" || context4 === "following" || context4 === "subject") && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(
+    "div",
+    {
+      style: {
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        position: "relative"
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWallSearchHeader, { context: context4, onSearch: handleSearch }),
+        focusedPostId ? /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+          ChatWallFocusedView,
+          {
+            isLoading,
+            focusedPostId,
+            focusedPost,
+            displayPosts,
+            sortedPosts,
+            context: context4,
+            onReply: handleReplyWithPosts,
+            onUserClick,
+            scrollDirection: effectiveScrollDirection,
+            message,
+            setMessage,
+            handleSubmit,
+            showInputForm,
+            onBack: handleBack,
+            onShowLikabilityModal: () => setShowLikabilityModal2(true),
+            contentRef
+          }
+        ) : /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+          ChatWallRegularView,
+          {
+            isLoading,
+            focusedPostId,
+            focusedPost,
+            displayPosts,
+            sortedPosts,
+            context: context4,
+            onReply: handleReplyWithPosts,
+            onUserClick,
+            scrollDirection,
+            message,
+            setMessage,
+            handleSubmit,
+            showInputForm,
+            profileUser,
+            currentUser,
+            focusedSubject,
+            onShowSubjectModal: () => setShowSubjectModal(true),
+            contentRef
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+          LikabilityModal,
+          {
+            show: showLikabilityModal,
+            onHide: () => setShowLikabilityModal2(false),
+            postId: focusedPostId,
+            userLikabilityScore,
+            setUserLikabilityScore,
+            averageLikability: averageLikability2,
+            setAverageLikability
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+          SubjectModal,
+          {
+            show: showSubjectModal,
+            onHide: () => {
+              setShowSubjectModal(false);
+            },
+            subject: focusedSubject,
+            currentUser
+          }
+        )
+      ]
+    }
+  );
+}
+
+// src/frontend/components/MainContent/ChatWallTab.tsx
+var import_jsx_runtime94 = __toESM(require_jsx_runtime(), 1);
+var ChatWallTab = ({
+  showInputForm,
+  context: context4,
+  room,
+  profileUser,
+  focusedSubject,
+  onUserClick,
+  postRefreshKey = 0,
+  keySuffix
+}) => {
+  const key = room ? `chat-${room}-${postRefreshKey}` : keySuffix ? `${context4}-${keySuffix}-${postRefreshKey}` : `${context4}-${postRefreshKey}`;
+  return /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+    ChatWall,
+    {
+      showInputForm,
+      context: context4,
+      scrollDirection: "down",
+      room,
+      profileUser,
+      focusedSubject,
+      onUserClick
+    },
+    key
+  );
+};
+
+// src/frontend/components/MainContent/NeighborsTab.tsx
+var import_jsx_runtime95 = __toESM(require_jsx_runtime(), 1);
+var NeighborsTab = () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { style: { textAlign: "center", padding: "50px 20px", color: "#666" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("h3", { children: "Neighbors" }),
+    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("p", { children: "This feature is coming soon!" }),
+    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("p", { children: "Find users near your location" })
+  ] });
+};
+
+// src/frontend/components/MainContent/SearchResults.tsx
+var import_jsx_runtime96 = __toESM(require_jsx_runtime(), 1);
+var SearchResults = ({
+  results,
+  onItemClick
+}) => {
+  if (results.length === 0) {
+    return null;
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("h4", { children: [
+      "Search Results (",
+      results.length,
+      ")"
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(ListGroup_default, { children: results.map((result, index) => /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(
+      ListGroup_default.Item,
+      {
+        action: true,
+        onClick: () => onItemClick(result),
+        style: {
+          cursor: "pointer",
+          padding: "15px 20px",
+          borderLeft: "4px solid #611f69"
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(
+          "div",
+          {
+            style: {
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center"
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("h5", { style: { margin: 0, color: "#333" }, children: [
+                  result.type === "user" ? "\u{1F464} " : result.type === "subject" ? "\u{1F4DA} " : "\u{1F4DD} ",
+                  result.data.name || result.data.text?.substring(0, 50)
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(
+                  "p",
+                  {
+                    style: {
+                      margin: "5px 0 0 0",
+                      color: "#666",
+                      fontSize: "14px"
+                    },
+                    children: [
+                      "Type: ",
+                      result.type
+                    ]
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: result.type })
+            ]
+          }
+        )
+      },
+      index
+    )) })
+  ] });
+};
+
+// src/frontend/components/MainContent/SearchTab.tsx
+var import_jsx_runtime97 = __toESM(require_jsx_runtime(), 1);
+var SearchTab = ({
+  onSearch,
+  searchResults,
+  onItemClick
+}) => {
+  const handleItemClick = (result) => {
+    if (result.type === "user") {
+      onItemClick({
+        type: "user",
+        uid: result.data.uid,
+        name: result.data.name
+      });
+    } else if (result.type === "subject") {
+      onItemClick({
+        type: "subject",
+        uid: result.data.id,
+        name: result.data.name
+      });
+    } else {
+      alert(`Post: ${result.data.text}`);
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F50D} Search Everything" }),
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("p", { style: { marginBottom: "30px", color: "#666" }, children: "Use the search bar below to find users, posts, and subjects across the platform." }),
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(SearchForm, { onSearch, context: "search" }),
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(SearchResults, { results: searchResults, onItemClick: handleItemClick }),
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(
       "div",
       {
         style: {
-          position: "sticky",
-          top: 0,
-          zIndex: 100,
-          backgroundColor: "white",
-          borderBottom: "1px solid #ddd",
-          height: "80px"
-          // Fixed height to ensure consistent spacing
+          marginTop: "40px",
+          padding: "20px",
+          backgroundColor: "#f8f9fa",
+          borderRadius: "5px"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(SearchForm, { onSearch: handleSearch, context: context4 })
-      }
-    ),
-    focusedPostId ? /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-        "div",
-        {
-          ref: contentRef,
-          style: {
-            flex: 1,
-            minHeight: 0,
-            overflow: "auto",
-            display: "flex",
-            flexDirection: "column-reverse"
-            // This makes it up-scrollable (newest at bottom)
-          },
-          children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-            ChatWallContent,
-            {
-              isLoading,
-              focusedPostId,
-              focusedPost,
-              displayPosts,
-              sortedPosts,
-              context: context4,
-              onReply: handleReply,
-              onUserClick
-            }
-          )
-        }
-      ),
-      showInputForm && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-        "div",
-        {
-          style: {
-            backgroundColor: "white",
-            borderTop: "1px solid #ddd",
-            boxSizing: "border-box"
-          },
-          children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-            ChatInputForm,
-            {
-              message,
-              setMessage,
-              handleSubmit,
-              position: "bottom",
-              replyingTo: focusedPostId
-            }
-          )
-        }
-      ) }),
-      /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-        FocusedPostBanner,
-        {
-          focusedPost,
-          onBack: handleBack,
-          onShowLikabilityModal: () => setShowLikabilityModal2(true)
-        }
-      ) })
-    ] }) : (
-      // Original layout when not focused on a post
-      /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-          "div",
-          {
-            ref: contentRef,
-            style: {
-              flex: 1,
-              minHeight: 0,
-              overflow: "auto"
-            },
-            children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-              ChatWallContent,
-              {
-                isLoading,
-                focusedPostId,
-                focusedPost,
-                displayPosts,
-                sortedPosts,
-                context: context4,
-                onReply: handleReply,
-                onUserClick
-              }
-            )
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)("div", { style: { flexShrink: 0 }, children: [
-          context4 === "profile" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(ProfileBanner, { user: profileUser }) }),
-          context4 === "subject" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)("div", { children: [
-            console.log("Rendering SubjectBanner in ChatWall with focusedSubject:", focusedSubject),
-            /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-              SubjectBanner,
-              {
-                subject: focusedSubject,
-                onShowSubjectModal: () => {
-                  console.log("Opening subject modal for subject:", focusedSubject);
-                  setShowSubjectModal(true);
-                }
-              }
-            )
-          ] }),
-          showInputForm && // Only show input form if we're on our own profile or in a chat
-          (context4 !== "profile" || profileUser && currentUser && profileUser.uid === currentUser.uid) && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-            "div",
-            {
-              style: {
-                backgroundColor: "white",
-                borderTop: "1px solid #ddd",
-                boxSizing: "border-box"
-              },
-              children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-                ChatInputForm,
-                {
-                  message,
-                  setMessage,
-                  handleSubmit,
-                  position: "bottom",
-                  replyingTo: focusedPostId
-                }
-              )
-            }
-          )
-        ] })
-      ] })
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-      LikabilityModal,
-      {
-        show: showLikabilityModal,
-        onHide: () => setShowLikabilityModal2(false),
-        postId: focusedPostId,
-        userLikabilityScore,
-        setUserLikabilityScore,
-        averageLikability: averageLikability2,
-        setAverageLikability
-      }
-    ),
-    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
-      SubjectModal,
-      {
-        show: showSubjectModal,
-        onHide: () => {
-          setShowSubjectModal(false);
-        },
-        subject: focusedSubject,
-        currentUser
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("h5", { children: "About Search" }),
+          /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Search across all users, posts, and subjects in the platform. You can find people to connect with, interesting discussions, and topics to explore." })
+        ]
       }
     )
   ] });
-}
+};
 
-// src/frontend/Settings.tsx
-var import_react75 = __toESM(require_react(), 1);
-var import_jsx_runtime92 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/UI/Settings.tsx
+var import_react72 = __toESM(require_react(), 1);
+var import_jsx_runtime98 = __toESM(require_jsx_runtime(), 1);
 function Settings() {
-  const backend2 = (0, import_react75.useContext)(BackendContext);
-  const [notifications, setNotifications] = (0, import_react75.useState)(true);
-  const [emailUpdates, setEmailUpdates] = (0, import_react75.useState)(false);
-  const [theme, setTheme] = (0, import_react75.useState)("light");
-  const [language, setLanguage] = (0, import_react75.useState)("english");
-  const [privacy, setPrivacy] = (0, import_react75.useState)("public");
-  const [legalName, setLegalName] = (0, import_react75.useState)("");
-  const [email, setEmail] = (0, import_react75.useState)("");
-  const [isLoading, setIsLoading] = (0, import_react75.useState)(false);
-  (0, import_react75.useEffect)(() => {
+  const backend2 = (0, import_react72.useContext)(BackendContext);
+  const [notifications, setNotifications] = (0, import_react72.useState)(true);
+  const [emailUpdates, setEmailUpdates] = (0, import_react72.useState)(false);
+  const [theme, setTheme] = (0, import_react72.useState)("light");
+  const [language, setLanguage] = (0, import_react72.useState)("english");
+  const [privacy, setPrivacy] = (0, import_react72.useState)("public");
+  const [legalName, setLegalName] = (0, import_react72.useState)("");
+  const [email, setEmail] = (0, import_react72.useState)("");
+  const [isLoading, setIsLoading] = (0, import_react72.useState)(false);
+  (0, import_react72.useEffect)(() => {
     const fetchCurrentUser = async () => {
       try {
         const currentUser = await backend2.getCurrentUser();
@@ -38638,12 +38119,12 @@ function Settings() {
       setIsLoading(false);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { padding: "20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h2", { children: "Settings" }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Notification Preferences" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h2", { children: "Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Notification Preferences" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
           Form_default.Check,
           {
             type: "switch",
@@ -38653,7 +38134,7 @@ function Settings() {
             onChange: (e) => setNotifications(e.target.checked)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
           Form_default.Check,
           {
             type: "switch",
@@ -38665,68 +38146,68 @@ function Settings() {
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Appearance" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Label, { children: "Theme" }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Appearance" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Label, { children: "Theme" }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(
           Form_default.Select,
           {
             value: theme,
             onChange: (e) => setTheme(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "light", children: "Light" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "dark", children: "Dark" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "auto", children: "Auto" })
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "light", children: "Light" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "dark", children: "Dark" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "auto", children: "Auto" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Language & Region" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Label, { children: "Language" }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Language & Region" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Label, { children: "Language" }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(
           Form_default.Select,
           {
             value: language,
             onChange: (e) => setLanguage(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "english", children: "English" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "spanish", children: "Spanish" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "french", children: "French" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "german", children: "German" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "chinese", children: "Chinese" })
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "english", children: "English" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "spanish", children: "Spanish" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "french", children: "French" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "german", children: "German" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "chinese", children: "Chinese" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Privacy" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Label, { children: "Default Post Privacy" }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Privacy" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Label, { children: "Default Post Privacy" }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(
           Form_default.Select,
           {
             value: privacy,
             onChange: (e) => setPrivacy(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "public", children: "Public" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "friends", children: "Friends Only" }),
-              /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "private", children: "Private" })
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "public", children: "Public" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "friends", children: "Friends Only" }),
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("option", { value: "private", children: "Private" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Profile Information" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default.Body, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Label, { children: "Legal Name" }),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Profile Information" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default.Body, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Label, { children: "Legal Name" }),
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
             Form_default.Control,
             {
               type: "text",
@@ -38735,11 +38216,11 @@ function Settings() {
               placeholder: "Enter your legal name"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Text, { className: "text-muted", children: "Your legal name for verification purposes." })
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Text, { className: "text-muted", children: "Your legal name for verification purposes." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Label, { children: "Email Address" }),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Label, { children: "Email Address" }),
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
             Form_default.Control,
             {
               type: "email",
@@ -38748,19 +38229,19 @@ function Settings() {
               placeholder: "Enter your email address"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Form_default.Text, { className: "text-muted", children: "We'll never share your email with anyone else." })
+          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Form_default.Text, { className: "text-muted", children: "We'll never share your email with anyone else." })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { children: "Account" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(Col_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Button_default2, { variant: "outline-primary", style: { marginRight: "10px" }, children: "Change Password" }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Button_default2, { variant: "outline-secondary", style: { marginRight: "10px" }, children: "Export Data" }),
-        /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(Button_default2, { variant: "outline-danger", children: "Delete Account" })
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: "Account" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Col_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Button_default2, { variant: "outline-primary", style: { marginRight: "10px" }, children: "Change Password" }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Button_default2, { variant: "outline-secondary", style: { marginRight: "10px" }, children: "Export Data" }),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Button_default2, { variant: "outline-danger", children: "Delete Account" })
       ] }) }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("div", { style: { textAlign: "center", marginTop: "30px" }, children: /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("div", { style: { textAlign: "center", marginTop: "30px" }, children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
       Button_default2,
       {
         variant: "primary",
@@ -38773,70 +38254,563 @@ function Settings() {
   ] });
 }
 
-// src/frontend/MainContent.tsx
-var import_jsx_runtime93 = __toESM(require_jsx_runtime(), 1);
+// src/frontend/UI/SubjectsList.tsx
+var import_react73 = __toESM(require_react(), 1);
+
+// src/frontend/components/SubjectItem.tsx
+var import_jsx_runtime99 = __toESM(require_jsx_runtime(), 1);
+var SubjectItem = ({ subject, onClick }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(
+    ListGroup_default.Item,
+    {
+      action: true,
+      onClick,
+      style: {
+        cursor: "pointer",
+        padding: "15px 20px",
+        borderLeft: "4px solid #611f69"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("h5", { style: { margin: 0, color: "#333" }, children: subject.name }),
+          subject.description && /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("p", { style: { margin: "5px 0 0 0", color: "#666", fontSize: "14px" }, children: subject.description })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: [
+          "ID: ",
+          subject.id
+        ] })
+      ] })
+    }
+  );
+};
+
+// src/frontend/components/SearchBar.tsx
+var import_jsx_runtime100 = __toESM(require_jsx_runtime(), 1);
+var SearchBar = ({ searchTerm, onSearchChange }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime100.jsx)("div", { style: { marginBottom: "20px" }, children: /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(
+    "input",
+    {
+      type: "text",
+      placeholder: "Search subjects...",
+      value: searchTerm,
+      onChange: (e) => onSearchChange(e.target.value),
+      style: {
+        width: "100%",
+        padding: "10px",
+        borderRadius: "5px",
+        border: "1px solid #ddd",
+        fontSize: "16px"
+      }
+    }
+  ) });
+};
+
+// src/frontend/components/SubjectsHeader.tsx
+var import_jsx_runtime101 = __toESM(require_jsx_runtime(), 1);
+var SubjectsHeader = () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F4DA} All Subjects" });
+};
+
+// src/frontend/components/SubjectsInfo.tsx
+var import_jsx_runtime102 = __toESM(require_jsx_runtime(), 1);
+var SubjectsInfo = () => {
+  return /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { marginTop: "30px", padding: "20px", backgroundColor: "#f8f9fa", borderRadius: "5px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h5", { children: "About Subjects" }),
+    /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Subjects are topics that users can post about, follow, and discuss. Each subject has its own dedicated page where related posts are collected." })
+  ] });
+};
+
+// src/frontend/utils/subjectFilters.ts
+var filterSubjects = (subjects, searchTerm) => {
+  if (!searchTerm.trim()) {
+    return subjects;
+  }
+  const lowercasedTerm = searchTerm.toLowerCase();
+  return subjects.filter(
+    (subject) => subject.name.toLowerCase().includes(lowercasedTerm) || subject.description && subject.description.toLowerCase().includes(lowercasedTerm)
+  );
+};
+
+// src/frontend/UI/SubjectsList.tsx
+var import_jsx_runtime103 = __toESM(require_jsx_runtime(), 1);
+var SubjectsList = ({ onSubjectClick }) => {
+  const { subjects } = useDB();
+  const [searchTerm, setSearchTerm] = (0, import_react73.useState)("");
+  const filteredSubjects = filterSubjects(subjects, searchTerm);
+  const handleSubjectClick = (subject) => {
+    if (onSubjectClick) {
+      onSubjectClick(subject);
+    } else {
+      alert(`Subject clicked: ${subject.id}. In a real implementation, this would open the subject's page.`);
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(SubjectsHeader, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+      SearchBar,
+      {
+        searchTerm,
+        onSearchChange: setSearchTerm
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(Card_default, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(Card_default.Body, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(Card_default.Title, { children: [
+          "Subjects (",
+          filteredSubjects.length,
+          ")"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(Card_default.Text, { className: "text-muted", children: "Browse all available subjects. Click on a subject to view related posts." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(ListGroup_default, { variant: "flush", children: filteredSubjects.length > 0 ? filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+        SubjectItem,
+        {
+          subject,
+          onClick: () => handleSubjectClick(subject)
+        },
+        subject.id
+      )) : /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(ListGroup_default.Item, { style: { padding: "20px", textAlign: "center", color: "#666" }, children: searchTerm ? "No subjects match your search." : "No subjects available." }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(SubjectsInfo, {})
+  ] });
+};
+
+// src/frontend/UI/MainContent.tsx
+var import_jsx_runtime104 = __toESM(require_jsx_runtime(), 1);
 var MainContent = ({
   activeTab,
   profileUser,
   focusedSubject,
-  handleUserClick
+  handleUserClick,
+  postRefreshKey = 0
 }) => {
   const { currentUser, chatRooms } = useDB();
-  return /* @__PURE__ */ (0, import_jsx_runtime93.jsx)("div", { style: { padding: "20px", minHeight: "100%" }, children: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(Tab_default.Content, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "about", children: "landing page was here" }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "profile", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
-      ChatWall,
+  const [searchResults, setSearchResults] = (0, import_react74.useState)([]);
+  const handleSearch = (results) => {
+    setSearchResults(results);
+  };
+  const handleSearchItemClick = (result) => {
+    if (result.type === "user") {
+      handleUserClick({
+        type: "user",
+        uid: result.data.uid,
+        name: result.data.name
+      });
+    } else if (result.type === "subject") {
+      handleUserClick({
+        type: "subject",
+        uid: result.data.id,
+        name: result.data.name
+      });
+    } else {
+      alert(`Post: ${result.data.text}`);
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("div", { style: { padding: "20px", minHeight: "100%" }, children: /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(Tab_default.Content, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "about", children: "landing page was here" }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "profile", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
       {
         showInputForm: true,
         context: "profile",
-        scrollDirection: "down",
         profileUser: profileUser || currentUser,
-        onUserClick: handleUserClick
+        onUserClick: handleUserClick,
+        postRefreshKey
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "subject", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
-      ChatWall,
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "subject", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
       {
         showInputForm: true,
         context: "subject",
-        scrollDirection: "down",
+        focusedSubject,
         onUserClick: handleUserClick,
-        focusedSubject
+        postRefreshKey,
+        keySuffix: "subject"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "feed", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: true, context: "feed", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "recommendations", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "recommendations", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    chatRooms.map((room) => /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: true, context: "chat", scrollDirection: "down", room: room.id, onUserClick: handleUserClick }) }, room.id)),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "popular", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "popular", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "search", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "search", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "friends", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "friends", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "notifications", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "notifications", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "blocked", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "blocked", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "following", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "following", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "followers", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(ChatWall, { showInputForm: false, context: "followers", scrollDirection: "down", onUserClick: handleUserClick }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "neighbors", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)("div", { style: { textAlign: "center", padding: "50px 20px", color: "#666" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime93.jsx)("h3", { children: "Neighbors" }),
-      /* @__PURE__ */ (0, import_jsx_runtime93.jsx)("p", { children: "This feature is coming soon!" }),
-      /* @__PURE__ */ (0, import_jsx_runtime93.jsx)("p", { children: "Find users near your location" })
-    ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Tab_default.Pane, { active: activeTab === "settings", children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(Settings, {}) })
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "feed", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: true,
+        context: "feed",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "feed"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "recommendations", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "recommendations",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "recommendations"
+      }
+    ) }),
+    chatRooms.map((room) => /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: true,
+        context: "chat",
+        room: room.id,
+        onUserClick: handleUserClick,
+        postRefreshKey
+      }
+    ) }, room.id)),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "popular", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      SearchTab,
+      {
+        onSearch: handleSearch,
+        searchResults,
+        onItemClick: handleSearchItemClick
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "friends", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "friends",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "friends"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "notifications", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "notifications",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "notifications"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "blocked", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "blocked",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "blocked"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "following", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "following",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "following"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "followers", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      ChatWallTab,
+      {
+        showInputForm: false,
+        context: "followers",
+        onUserClick: handleUserClick,
+        postRefreshKey,
+        keySuffix: "followers"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "neighbors", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(NeighborsTab, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "subjects", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+      SubjectsList,
+      {
+        onSubjectClick: (subject) => {
+          handleUserClick({
+            type: "subject",
+            uid: subject.id,
+            name: subject.name
+          });
+        }
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Tab_default.Pane, { active: activeTab === "settings", children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(Settings, {}) })
   ] }) });
 };
 
-// src/frontend/RightSidebar.tsx
+// src/frontend/UI/CenterColumn.tsx
+var import_jsx_runtime105 = __toESM(require_jsx_runtime(), 1);
+var CenterColumn = ({
+  activeTab,
+  focusedSubject,
+  handleMyProfileClick,
+  handleUserClick,
+  profileUser,
+  setActiveTab
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(
+    Col_default,
+    {
+      xs: 7,
+      style: {
+        padding: 0,
+        backgroundColor: "white",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%"
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+          HorizontalNav,
+          {
+            activeTab,
+            setActiveTab,
+            onMyProfileClick: handleMyProfileClick
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+          "div",
+          {
+            id: "scrolling-main-content-container",
+            style: { flex: 1, overflow: "auto" },
+            children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+              MainContent,
+              {
+                activeTab,
+                profileUser,
+                focusedSubject,
+                handleUserClick,
+                setActiveTab
+              }
+            )
+          }
+        )
+      ]
+    }
+  );
+};
+
+// src/frontend/UI/LeftSidebar.tsx
+var import_jsx_runtime106 = __toESM(require_jsx_runtime(), 1);
+function LeftSidebar({
+  activeTab,
+  setActiveTab
+}) {
+  return /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(Nav_default2, { variant: "pills", className: "flex-column", style: { padding: "20px 0" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "popular",
+        active: activeTab === "popular",
+        onClick: () => {
+          console.log("Popular tab clicked directly");
+          setActiveTab("popular");
+        },
+        style: {
+          color: "#FFD700",
+          borderRadius: 0,
+          backgroundColor: activeTab === "popular" ? "#611f69" : "transparent",
+          fontWeight: "bold",
+          fontSize: "16px"
+          // borderBottom: "2px solid #FFD700",
+          // padding: "15px 20px"
+        },
+        children: "Indra"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "feed",
+        active: activeTab === "feed",
+        onClick: () => {
+          console.log("Feed tab clicked directly");
+          setActiveTab("feed");
+        },
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "feed" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F4F0} Feed"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "recommendations",
+        active: activeTab === "recommendations",
+        onClick: () => setActiveTab("recommendations"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "recommendations" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F4A1} Recommendations"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      "hr",
+      {
+        style: {
+          margin: "10px 20px",
+          borderColor: "#611f69",
+          opacity: 0.5
+        }
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "subjects",
+        active: activeTab === "subjects",
+        onClick: () => setActiveTab("subjects"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "subjects" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F4DA} Subjects"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      "hr",
+      {
+        style: {
+          margin: "10px 20px",
+          borderColor: "#611f69",
+          opacity: 0.5
+        }
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "friends",
+        active: activeTab === "friends",
+        onClick: () => setActiveTab("friends"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "friends" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F465} Friends"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "following",
+        active: activeTab === "following",
+        onClick: () => setActiveTab("following"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "following" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F440} Following"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "followers",
+        active: activeTab === "followers",
+        onClick: () => setActiveTab("followers"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "followers" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F465} Followers"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "neighbors",
+        active: activeTab === "neighbors",
+        onClick: () => setActiveTab("neighbors"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "neighbors" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F3E0} Neighbors"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "blocked",
+        active: activeTab === "blocked",
+        onClick: () => setActiveTab("blocked"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: activeTab === "blocked" ? "#611f69" : "transparent"
+        },
+        children: "\u{1F6AB} Blocked"
+      }
+    ) }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      "hr",
+      {
+        style: {
+          margin: "10px 20px",
+          borderColor: "#611f69",
+          opacity: 0.5
+        }
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+      Nav_default2.Link,
+      {
+        eventKey: "login",
+        onClick: () => alert("Login/Logout functionality would go here"),
+        style: {
+          color: "white",
+          borderRadius: 0,
+          backgroundColor: "transparent",
+          cursor: "pointer"
+        },
+        children: "\u{1F510} Login/Logout"
+      }
+    ) })
+  ] });
+}
+
+// src/frontend/UI/LeftColumn.tsx
+var import_jsx_runtime107 = __toESM(require_jsx_runtime(), 1);
+var LeftColumn = ({
+  activeTab,
+  setActiveTab
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+    Col_default,
+    {
+      xs: 2,
+      style: {
+        backgroundColor: BaseColor,
+        padding: 0,
+        display: "flex",
+        flexDirection: "column"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(LeftSidebar, { activeTab, setActiveTab })
+    }
+  );
+};
+
+// src/frontend/UI/RightSidebar.tsx
 var import_react76 = __toESM(require_react(), 1);
-var import_jsx_runtime94 = __toESM(require_jsx_runtime(), 1);
-var RightSidebar = ({ activeTab, setActiveTab }) => {
-  const [isActiveChatsOpen, setIsActiveChatsOpen] = (0, import_react76.useState)(true);
-  const [isOnlineFriendsOpen, setIsOnlineFriendsOpen] = (0, import_react76.useState)(true);
-  const [isOfflineFriendsOpen, setIsOfflineFriendsOpen] = (0, import_react76.useState)(true);
-  const [filteredUsers, setFilteredUsers] = (0, import_react76.useState)([]);
-  const backend2 = (0, import_react76.useContext)(BackendContext);
-  const { currentUser, chatRooms, users } = useDB();
-  (0, import_react76.useEffect)(() => {
+
+// src/frontend/hooks/useFilteredUsers.ts
+var import_react75 = __toESM(require_react(), 1);
+var useFilteredUsers = (users, currentUser) => {
+  const [filteredUsers, setFilteredUsers] = (0, import_react75.useState)([]);
+  const backend2 = (0, import_react75.useContext)(BackendContext);
+  (0, import_react75.useEffect)(() => {
     const filterUsers = async () => {
-      if (!currentUser)
+      if (!currentUser) {
+        setFilteredUsers(users);
         return;
+      }
       try {
         const filtered = await Promise.all(
           users.map(async (userItem) => {
@@ -38855,7 +38829,12 @@ var RightSidebar = ({ activeTab, setActiveTab }) => {
     };
     filterUsers();
   }, [backend2, users, currentUser]);
-  const filteredChatRooms = chatRooms.filter((room) => {
+  return filteredUsers;
+};
+
+// src/frontend/hooks/useFilteredChatRooms.ts
+var useFilteredChatRooms = (chatRooms, filteredUsers, currentUser) => {
+  return chatRooms.filter((room) => {
     if (room.type === "private-1-1") {
       const otherParticipant = room.participants.find((uid) => uid !== (currentUser?.uid || "0"));
       const isBlocked = !filteredUsers.some((user) => user.uid === otherParticipant);
@@ -38863,6 +38842,262 @@ var RightSidebar = ({ activeTab, setActiveTab }) => {
     }
     return true;
   });
+};
+
+// src/frontend/components/RightSidebar/ChatRoomItem.tsx
+var import_jsx_runtime108 = __toESM(require_jsx_runtime(), 1);
+var ChatRoomItem = ({
+  room,
+  isActive,
+  onClick,
+  onMouseEnter,
+  onMouseLeave
+}) => {
+  const getRoomIcon = (type) => {
+    switch (type) {
+      case "private-1-1":
+        return "\u{1F4AC}";
+      case "private-group":
+        return "\u{1F465}";
+      default:
+        return "\u{1F310}";
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(
+    "div",
+    {
+      style: {
+        padding: "10px 20px",
+        marginBottom: "5px",
+        backgroundColor: isActive ? "#611f69" : "transparent",
+        cursor: "pointer",
+        borderLeft: isActive ? "3px solid #ffffff" : "3px solid transparent"
+      },
+      onClick,
+      onMouseEnter,
+      onMouseLeave,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)("div", { style: { fontWeight: "bold", fontSize: "14px", color: "white" }, children: [
+          getRoomIcon(room.type),
+          " ",
+          room.name
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("div", { style: { fontSize: "12px", color: "rgba(255, 255, 255, 0.6)" }, children: "Last message: Just now" })
+      ]
+    }
+  );
+};
+
+// src/frontend/components/RightSidebar/ActiveChats.tsx
+var import_jsx_runtime109 = __toESM(require_jsx_runtime(), 1);
+var ActiveChats = ({
+  isOpen,
+  onToggle,
+  chatRooms,
+  activeTab,
+  onTabChange,
+  onMouseEnter,
+  onMouseLeave
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { style: { marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
+      "div",
+      {
+        style: {
+          padding: "0 20px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          cursor: "pointer"
+        },
+        onClick: onToggle,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Active Chats" }),
+          /* @__PURE__ */ (0, import_jsx_runtime109.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+        ]
+      }
+    ),
+    isOpen && chatRooms.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
+      ChatRoomItem,
+      {
+        room,
+        isActive: activeTab === room.id,
+        onClick: () => onTabChange(room.id),
+        onMouseEnter: (e) => onMouseEnter(e, room.id),
+        onMouseLeave: (e) => onMouseLeave(e, room.id)
+      },
+      room.id
+    ))
+  ] });
+};
+
+// src/frontend/components/RightSidebar/FriendItem.tsx
+var import_jsx_runtime110 = __toESM(require_jsx_runtime(), 1);
+var FriendItem = ({
+  user,
+  isActive,
+  isOnline,
+  onClick,
+  onMouseEnter,
+  onMouseLeave
+}) => {
+  const statusColor = isOnline ? "#28a745" : "#6c757d";
+  const nameColor = isOnline ? "white" : "rgba(255, 255, 255, 0.6)";
+  return /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(
+    "div",
+    {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        padding: "8px 20px",
+        marginBottom: "5px",
+        backgroundColor: isActive ? "#611f69" : "transparent",
+        cursor: "pointer",
+        borderLeft: isActive ? "3px solid #ffffff" : "3px solid transparent"
+      },
+      onClick,
+      onMouseEnter,
+      onMouseLeave,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("div", { style: {
+          width: "12px",
+          height: "12px",
+          borderRadius: "50%",
+          backgroundColor: statusColor,
+          marginRight: "10px"
+        } }),
+        /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("div", { style: { fontSize: "14px", color: nameColor }, children: user.name })
+      ]
+    }
+  );
+};
+
+// src/frontend/components/RightSidebar/OnlineFriends.tsx
+var import_jsx_runtime111 = __toESM(require_jsx_runtime(), 1);
+var OnlineFriends = ({
+  isOpen,
+  onToggle,
+  users,
+  chatRooms,
+  activeTab,
+  onTabChange,
+  onMouseEnter,
+  onMouseLeave,
+  currentUserId
+}) => {
+  const getPrivateChatRoomId = (user) => {
+    const privateChatRoom = chatRooms.find(
+      (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
+    );
+    return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("div", { style: { marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(
+      "div",
+      {
+        style: {
+          padding: "0 20px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          cursor: "pointer"
+        },
+        onClick: onToggle,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Online Friends" }),
+          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+        ]
+      }
+    ),
+    isOpen && users.slice(0, 4).map((user) => {
+      const roomId = getPrivateChatRoomId(user);
+      return /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+        FriendItem,
+        {
+          user,
+          isActive: activeTab === roomId,
+          isOnline: true,
+          onClick: () => onTabChange(roomId),
+          onMouseEnter: (e) => onMouseEnter(e, roomId),
+          onMouseLeave: (e) => onMouseLeave(e, roomId)
+        },
+        user.uid
+      );
+    })
+  ] });
+};
+
+// src/frontend/components/RightSidebar/OfflineFriends.tsx
+var import_jsx_runtime112 = __toESM(require_jsx_runtime(), 1);
+var OfflineFriends = ({
+  isOpen,
+  onToggle,
+  users,
+  chatRooms,
+  activeTab,
+  onTabChange,
+  onMouseEnter,
+  onMouseLeave,
+  currentUserId
+}) => {
+  const getPrivateChatRoomId = (user) => {
+    const privateChatRoom = chatRooms.find(
+      (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
+    );
+    return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(
+      "div",
+      {
+        style: {
+          padding: "0 20px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          cursor: "pointer"
+        },
+        onClick: onToggle,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Offline Friends" }),
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+        ]
+      }
+    ),
+    isOpen && users.slice(4, 8).map((user) => {
+      const roomId = getPrivateChatRoomId(user);
+      return /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(
+        FriendItem,
+        {
+          user,
+          isActive: activeTab === roomId,
+          isOnline: false,
+          onClick: () => onTabChange(roomId),
+          onMouseEnter: (e) => onMouseEnter(e, roomId),
+          onMouseLeave: (e) => onMouseLeave(e, roomId)
+        },
+        user.uid
+      );
+    })
+  ] });
+};
+
+// src/frontend/UI/RightSidebar.tsx
+var import_jsx_runtime113 = __toESM(require_jsx_runtime(), 1);
+var RightSidebar = ({
+  activeTab,
+  setActiveTab
+}) => {
+  const [isActiveChatsOpen, setIsActiveChatsOpen] = (0, import_react76.useState)(true);
+  const [isOnlineFriendsOpen, setIsOnlineFriendsOpen] = (0, import_react76.useState)(true);
+  const [isOfflineFriendsOpen, setIsOfflineFriendsOpen] = (0, import_react76.useState)(true);
+  const { currentUser, chatRooms, users } = useDB();
+  const filteredUsers = useFilteredUsers(users, currentUser);
+  const filteredChatRooms = useFilteredChatRooms(
+    chatRooms,
+    filteredUsers,
+    currentUser
+  );
   const handleMouseEnter = (e, roomId) => {
     if (activeTab !== roomId) {
       const target = e.currentTarget;
@@ -38877,208 +39112,107 @@ var RightSidebar = ({ activeTab, setActiveTab }) => {
       target.style.borderLeftColor = "transparent";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: {
-    backgroundColor: BaseColor,
-    padding: "20px 0",
-    borderLeft: "1px solid #611f69",
-    overflowY: "auto",
-    height: "100%",
-    display: "flex",
-    flexDirection: "column"
-  }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: { marginBottom: "30px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-        "div",
-        {
-          style: {
-            padding: "0 20px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            cursor: "pointer"
-          },
-          onClick: () => setIsActiveChatsOpen(!isActiveChatsOpen),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Active Chats" }),
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isActiveChatsOpen ? "\u25BC" : "\u25B6" })
-          ]
-        }
-      ),
-      isActiveChatsOpen && filteredChatRooms.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-        "div",
-        {
-          style: {
-            padding: "10px 20px",
-            marginBottom: "5px",
-            backgroundColor: activeTab === room.id ? "#611f69" : "transparent",
-            cursor: "pointer",
-            borderLeft: activeTab === room.id ? "3px solid #ffffff" : "3px solid transparent"
-          },
-          onClick: () => setActiveTab(room.id),
-          onMouseEnter: (e) => handleMouseEnter(e, room.id),
-          onMouseLeave: (e) => handleMouseLeave(e, room.id),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: { fontWeight: "bold", fontSize: "14px", color: "white" }, children: [
-              room.type === "private-1-1" ? "\u{1F4AC}" : room.type === "private-group" ? "\u{1F465}" : "\u{1F310}",
-              " ",
-              room.name
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { fontSize: "12px", color: "rgba(255, 255, 255, 0.6)" }, children: "Last message: Just now" })
-          ]
-        },
-        room.id
-      ))
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: { marginBottom: "30px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-        "div",
-        {
-          style: {
-            padding: "0 20px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            cursor: "pointer"
-          },
-          onClick: () => setIsOnlineFriendsOpen(!isOnlineFriendsOpen),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Online Friends" }),
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOnlineFriendsOpen ? "\u25BC" : "\u25B6" })
-          ]
-        }
-      ),
-      isOnlineFriendsOpen && filteredUsers.slice(0, 4).map((user) => {
-        const privateChatRoom = chatRooms.find(
-          (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
-        );
-        const roomId = privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
-        return /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-          "div",
+  return /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(
+    "div",
+    {
+      style: {
+        backgroundColor: BaseColor,
+        padding: "20px 0",
+        borderLeft: "1px solid #611f69",
+        overflowY: "auto",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column"
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
+          ActiveChats,
           {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              padding: "8px 20px",
-              marginBottom: "5px",
-              backgroundColor: activeTab === roomId ? "#611f69" : "transparent",
-              cursor: "pointer",
-              borderLeft: activeTab === roomId ? "3px solid #ffffff" : "3px solid transparent"
-            },
-            onClick: () => setActiveTab(roomId),
-            onMouseEnter: (e) => handleMouseEnter(e, roomId),
-            onMouseLeave: (e) => handleMouseLeave(e, roomId),
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: {
-                width: "12px",
-                height: "12px",
-                borderRadius: "50%",
-                backgroundColor: "#28a745",
-                marginRight: "10px"
-              } }),
-              /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { fontSize: "14px", color: "white" }, children: user.name })
-            ]
-          },
-          user.uid
-        );
-      })
-    ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-        "div",
-        {
-          style: {
-            padding: "0 20px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            cursor: "pointer"
-          },
-          onClick: () => setIsOfflineFriendsOpen(!isOfflineFriendsOpen),
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Offline Friends" }),
-            /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOfflineFriendsOpen ? "\u25BC" : "\u25B6" })
-          ]
-        }
-      ),
-      isOfflineFriendsOpen && filteredUsers.slice(4, 8).map((user) => {
-        const privateChatRoom = chatRooms.find(
-          (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
-        );
-        const roomId = privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
-        return /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
-          "div",
+            isOpen: isActiveChatsOpen,
+            onToggle: () => setIsActiveChatsOpen(!isActiveChatsOpen),
+            chatRooms: filteredChatRooms,
+            activeTab,
+            onTabChange: setActiveTab,
+            onMouseEnter: handleMouseEnter,
+            onMouseLeave: handleMouseLeave
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
+          OnlineFriends,
           {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              padding: "8px 20px",
-              marginBottom: "5px",
-              backgroundColor: activeTab === roomId ? "#611f69" : "transparent",
-              cursor: "pointer",
-              borderLeft: activeTab === roomId ? "3px solid #ffffff" : "3px solid transparent"
-            },
-            onClick: () => setActiveTab(roomId),
-            onMouseEnter: (e) => handleMouseEnter(e, roomId),
-            onMouseLeave: (e) => handleMouseLeave(e, roomId),
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: {
-                width: "12px",
-                height: "12px",
-                borderRadius: "50%",
-                backgroundColor: "#6c757d",
-                marginRight: "10px"
-              } }),
-              /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { fontSize: "14px", color: "rgba(255, 255, 255, 0.6)" }, children: user.name })
-            ]
-          },
-          user.uid
-        );
-      })
-    ] })
-  ] });
+            isOpen: isOnlineFriendsOpen,
+            onToggle: () => setIsOnlineFriendsOpen(!isOnlineFriendsOpen),
+            users: filteredUsers,
+            chatRooms,
+            activeTab,
+            onTabChange: setActiveTab,
+            onMouseEnter: handleMouseEnter,
+            onMouseLeave: handleMouseLeave,
+            currentUserId: currentUser?.uid
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
+          OfflineFriends,
+          {
+            isOpen: isOfflineFriendsOpen,
+            onToggle: () => setIsOfflineFriendsOpen(!isOfflineFriendsOpen),
+            users: filteredUsers,
+            chatRooms,
+            activeTab,
+            onTabChange: setActiveTab,
+            onMouseEnter: handleMouseEnter,
+            onMouseLeave: handleMouseLeave,
+            currentUserId: currentUser?.uid
+          }
+        )
+      ]
+    }
+  );
+};
+
+// src/frontend/UI/RightColunm.tsx
+var import_jsx_runtime114 = __toESM(require_jsx_runtime(), 1);
+var RightColumn = ({
+  activeTab,
+  setActiveTab
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(
+    Col_default,
+    {
+      xs: 3,
+      style: { padding: 0, display: "flex", flexDirection: "column" },
+      children: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(RightSidebar, { activeTab, setActiveTab })
+    }
+  );
 };
 
 // src/frontend/IndraApp.tsx
-var import_jsx_runtime95 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime115 = __toESM(require_jsx_runtime(), 1);
 function IndraApp() {
   const [activeTab, setActiveTab] = (0, import_react77.useState)("profile");
   const [profileUser, setProfileUser] = (0, import_react77.useState)(null);
   const backend2 = (0, import_react77.useContext)(BackendContext);
-  const { currentUser, chatRooms } = useDB();
-  const scrollTimeoutRef = (0, import_react77.useRef)(null);
   const [focusedSubject, setFocusedSubject] = (0, import_react77.useState)(null);
   const handleUserClick = async (item) => {
-    console.log("handleUserClick called with:", item);
-    console.log("Current focusedSubject before update:", focusedSubject);
-    console.log("Current activeTab before update:", activeTab);
     if (item.type === "subject") {
-      console.log("Processing subject click");
       if (item.subject) {
-        console.log("Using provided subject data:", item.subject);
         setFocusedSubject(item.subject);
         setActiveTab("subject");
-        console.log("Set focusedSubject to:", item.subject, "and activeTab to: subject");
       } else {
         try {
-          console.log("Fetching subject data for uid:", item.uid);
           const subject = await backend2.getSubject(item.uid);
-          console.log("Fetched subject:", subject);
           setFocusedSubject(subject);
           setActiveTab("subject");
-          console.log("Set focusedSubject to:", subject, "and activeTab to: subject");
         } catch (error) {
           console.error("Error fetching subject:", error);
           const fallbackSubject = { id: item.uid, name: item.name };
           setFocusedSubject(fallbackSubject);
           setActiveTab("subject");
-          console.log("Set focusedSubject to fallback:", fallbackSubject, "and activeTab to: subject");
         }
       }
     } else {
-      console.log("Processing user profile click");
       setProfileUser(item);
       setActiveTab("profile");
-      console.log("Set profileUser to:", item, "and activeTab to: profile");
     }
   };
   const handleMyProfileClick = () => {
@@ -39087,14 +39221,16 @@ function IndraApp() {
   };
   (0, import_react77.useEffect)(() => {
     const timer = setTimeout(() => {
-      const scrollingElement = document.getElementById("scrolling-main-content-container");
+      const scrollingElement = document.getElementById(
+        "scrolling-main-content-container"
+      );
       if (scrollingElement) {
         scrollingElement.scrollTop = scrollingElement.scrollHeight;
       }
     }, 100);
     return () => clearTimeout(timer);
   }, [activeTab]);
-  return /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
     Container_default,
     {
       fluid: true,
@@ -39104,115 +39240,950 @@ function IndraApp() {
         display: "flex",
         flexDirection: "column"
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(Row_default, { style: { flex: 1, margin: 0, overflow: "hidden" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
-          Col_default,
+      children: /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(Row_default, { style: { flex: 1, margin: 0, overflow: "hidden" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(LeftColumn, { activeTab, setActiveTab }),
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
+          CenterColumn,
           {
-            xs: 2,
-            style: {
-              backgroundColor: BaseColor,
-              padding: 0,
-              display: "flex",
-              flexDirection: "column"
-            },
-            children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(LeftSidebar, { activeTab, setActiveTab })
+            activeTab,
+            setActiveTab,
+            handleMyProfileClick,
+            profileUser,
+            focusedSubject,
+            handleUserClick
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(
-          Col_default,
-          {
-            xs: 7,
-            style: {
-              padding: 0,
-              backgroundColor: "white",
-              display: "flex",
-              flexDirection: "column",
-              height: "100%"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
-                HorizontalNav,
-                {
-                  activeTab,
-                  setActiveTab,
-                  onMyProfileClick: handleMyProfileClick
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("div", { id: "scrolling-main-content-container", style: { flex: 1, overflow: "auto" }, children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
-                MainContent,
-                {
-                  activeTab,
-                  profileUser,
-                  focusedSubject,
-                  handleUserClick
-                }
-              ) })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
-          Col_default,
-          {
-            xs: 3,
-            style: { padding: 0, display: "flex", flexDirection: "column" },
-            children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
-              RightSidebar,
-              {
-                activeTab,
-                setActiveTab
-              }
-            )
-          }
-        )
+        /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(RightColumn, { activeTab, setActiveTab })
       ] })
     }
   );
 }
 
-// src/frontend/App.tsx
-var import_jsx_runtime96 = __toESM(require_jsx_runtime(), 1);
-var App = () => {
-  const { auth } = useAuth();
+// src/frontend/UI/LandingPage.tsx
+var import_jsx_runtime116 = __toESM(require_jsx_runtime(), 1);
+function LandingPage() {
   const baseRoute = useBaseRoute();
-  return /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(Provider_default, { store, children: [
-    " ",
-    /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(BackendContext.Provider, { value: backend, children: [
-      " ",
-      /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(DBProvider, { children: [
-        " ",
-        /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(Routes, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(
-            Route,
-            {
-              path: `${baseRoute}/`,
-              element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(LandingPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(
-            Route,
-            {
-              path: `${baseRoute}/auth`,
-              element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(AuthPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(
-            Route,
-            {
-              path: `${baseRoute}/dashboard`,
-              element: auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(IndraApp, {}) : /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Navigate, { to: `${baseRoute}/auth`, replace: true })
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Route, { path: "*", element: /* @__PURE__ */ (0, import_jsx_runtime96.jsx)(Navigate, { to: `${baseRoute}/`, replace: true }) })
-        ] }) })
+  const navigate = useNavigate();
+  return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+    minHeight: "100vh",
+    background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+    color: "white",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: "40px 20px",
+    textAlign: "center"
+  }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: { marginBottom: "60px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h1", { style: {
+        fontSize: "4rem",
+        fontWeight: "bold",
+        marginBottom: "20px",
+        textShadow: "2px 2px 4px rgba(0,0,0,0.3)"
+      }, children: "Indra" }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+        fontSize: "1.5rem",
+        opacity: 0.9,
+        maxWidth: "600px",
+        margin: "0 auto"
+      }, children: "Scrolling down got you down? Try a healthier, happier social network." })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+      gap: "30px",
+      maxWidth: "1200px",
+      width: "100%",
+      marginBottom: "60px"
+    }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F4AC}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Free of Dark Patterns" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6"
+        }, children: "Indra is designed to help, not hurt. We'll never use deceptive design or UX patterns that harm the user." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F31F}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Pay as you go" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6"
+        }, children: "Indra is metered, which means you pay for only what you use, and you'll never see an advertisement. The average user spends about 5$ a month." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F512}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Privacy for everyone" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6"
+        }, children: "Control your data and who sees your content with comprehensive privacy settings. We'll will never sell your data." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F9E0}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Self-Moderation" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6"
+        }, children: "Indra is the first entirely self-moderated social network. Users validate one another and everyone one polices the content. We provide easy tools for reporting illegal content to the police." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F310}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Indra is free (as in free speech)" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6"
+        }, children: "Indra will never be an arbiter of truth or morality. Our user's can decide for themselves whats real and whats right, but we provide the means of rating content based on it's likability, age appropriateness, fact or fiction, truth or deceptive and even machine generated or human made." })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: {
+        background: "rgba(255, 255, 255, 0.1)",
+        padding: "30px",
+        borderRadius: "15px",
+        backdropFilter: "blur(10px)",
+        border: "1px solid rgba(255, 255, 255, 0.2)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "center"
+      }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          fontSize: "3rem",
+          marginBottom: "20px"
+        }, children: "\u{1F680}" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("h3", { style: {
+          fontSize: "1.5rem",
+          marginBottom: "15px"
+        }, children: "Ready to Get Started?" }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+          opacity: 0.8,
+          lineHeight: "1.6",
+          marginBottom: "20px"
+        }, children: "Join thousands of users already connecting on Indra." }),
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+          display: "flex",
+          flexDirection: "column",
+          gap: "10px"
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+          "button",
+          {
+            style: {
+              padding: "12px 24px",
+              fontSize: "1rem",
+              fontWeight: "bold",
+              backgroundColor: "white",
+              color: "#667eea",
+              border: "none",
+              borderRadius: "25px",
+              cursor: "pointer",
+              transition: "transform 0.2s ease",
+              width: "100%"
+            },
+            onMouseEnter: (e) => e.target.style.transform = "scale(1.05)",
+            onMouseLeave: (e) => e.target.style.transform = "scale(1)",
+            onClick: () => navigate(`${baseRoute}/auth`),
+            children: "Sign Up Free"
+          }
+        ) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("div", { style: {
+      marginTop: "60px",
+      paddingTop: "30px",
+      borderTop: "1px solid rgba(255, 255, 255, 0.2)",
+      width: "100%",
+      maxWidth: "1200px"
+    }, children: /* @__PURE__ */ (0, import_jsx_runtime116.jsx)("p", { style: {
+      opacity: 0.7,
+      fontSize: "0.9rem"
+    }, children: "\xA9 2024 Indra. All rights reserved." }) })
+  ] });
+}
+
+// src/frontend/pages/AuthPage.tsx
+var import_react81 = __toESM(require_react(), 1);
+
+// src/frontend/components/Auth/AuthTabs.tsx
+var import_jsx_runtime117 = __toESM(require_jsx_runtime(), 1);
+console.log("HelloAuthTabs");
+var AuthTabs = ({ showLogin, onTabChange }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { className: "auth-tabs", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+      "button",
+      {
+        className: `tab ${showLogin ? "active" : ""}`,
+        onClick: () => onTabChange(true),
+        children: "Login"
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+      "button",
+      {
+        className: `tab ${!showLogin ? "active" : ""}`,
+        onClick: () => onTabChange(false),
+        children: "Sign Up"
+      }
+    )
+  ] });
+};
+
+// src/frontend/components/Auth/AuthFooter.tsx
+var import_jsx_runtime118 = __toESM(require_jsx_runtime(), 1);
+var AuthFooter = ({ showLogin, onSwitchMode }) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)("p", { children: [
+    showLogin ? "Don't have an account?" : "Already have an account?",
+    /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+      "button",
+      {
+        type: "button",
+        onClick: onSwitchMode,
+        className: "auth-switch-btn",
+        children: showLogin ? "Sign Up" : "Sign In"
+      }
+    )
+  ] }) });
+};
+
+// src/frontend/components/Auth/ApiUrlInput.tsx
+var import_jsx_runtime119 = __toESM(require_jsx_runtime(), 1);
+var ApiUrlInput = ({
+  apiUrl,
+  onTestConnection,
+  testingConnection
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("div", { className: "form-group", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)("label", { children: "API Status:" }),
+    /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+        "button",
+        {
+          type: "button",
+          onClick: onTestConnection,
+          disabled: testingConnection || !apiUrl,
+          className: "test-api-btn",
+          children: testingConnection ? "Testing..." : "Test API Connection"
+        }
+      ),
+      apiUrl && /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("small", { style: { color: "#666", fontSize: "12px" }, children: [
+        "API URL: ",
+        apiUrl
       ] })
     ] })
   ] });
 };
 
+// src/frontend/components/Auth/LoginForm.tsx
+var import_jsx_runtime120 = __toESM(require_jsx_runtime(), 1);
+var LoginForm = ({
+  email,
+  password,
+  onEmailChange,
+  onPasswordChange,
+  onSubmit,
+  loading
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)("form", { onSubmit, className: "auth-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("label", { children: "Email Address" }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(
+        "input",
+        {
+          type: "email",
+          value: email,
+          onChange: (e) => onEmailChange(e.target.value),
+          placeholder: "Enter your email",
+          required: true
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("label", { children: "Password" }),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(
+        "input",
+        {
+          type: "password",
+          value: password,
+          onChange: (e) => onPasswordChange(e.target.value),
+          placeholder: "Enter your password",
+          required: true,
+          minLength: 6
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(
+      "button",
+      {
+        type: "submit",
+        disabled: loading,
+        className: "auth-submit-btn",
+        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)("span", { className: "loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("span", { className: "spinner" }),
+          "Signing in..."
+        ] }) : "Sign In"
+      }
+    )
+  ] });
+};
+
+// src/frontend/components/Auth/SignupForm.tsx
+var import_jsx_runtime121 = __toESM(require_jsx_runtime(), 1);
+var SignupForm = ({
+  name,
+  email,
+  password,
+  onNameChange,
+  onEmailChange,
+  onPasswordChange,
+  onSubmit,
+  loading
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("form", { onSubmit, className: "auth-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("label", { children: "Full Name" }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
+        "input",
+        {
+          type: "text",
+          value: name,
+          onChange: (e) => onNameChange(e.target.value),
+          placeholder: "Enter your full name",
+          required: true
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("label", { children: "Email Address" }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
+        "input",
+        {
+          type: "email",
+          value: email,
+          onChange: (e) => onEmailChange(e.target.value),
+          placeholder: "Enter your email",
+          required: true
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("label", { children: "Password" }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
+        "input",
+        {
+          type: "password",
+          value: password,
+          onChange: (e) => onPasswordChange(e.target.value),
+          placeholder: "Enter your password",
+          required: true,
+          minLength: 6
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
+      "button",
+      {
+        type: "submit",
+        disabled: loading,
+        className: "auth-submit-btn",
+        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("span", { className: "loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("span", { className: "spinner" }),
+          "Creating account..."
+        ] }) : "Create Account"
+      }
+    )
+  ] });
+};
+
+// src/frontend/components/Auth/ConfirmationForm.tsx
+var import_jsx_runtime122 = __toESM(require_jsx_runtime(), 1);
+var ConfirmationForm = ({
+  email,
+  confirmationCode,
+  onConfirmationCodeChange,
+  onSubmit,
+  onResendCode,
+  onBackToLogin,
+  loading
+}) => {
+  return /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { className: "auth-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("h1", { children: "Confirm Your Account" }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("p", { children: "Enter the confirmation code sent to your email" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("form", { onSubmit, className: "auth-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { className: "form-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("label", { children: "Email" }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+          "input",
+          {
+            type: "email",
+            value: email,
+            disabled: true,
+            className: "api-url-input"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { className: "form-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("label", { children: "Confirmation Code" }),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+          "input",
+          {
+            type: "text",
+            value: confirmationCode,
+            onChange: (e) => onConfirmationCodeChange(e.target.value),
+            placeholder: "Enter 6-digit code",
+            required: true,
+            maxLength: 6
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+          "button",
+          {
+            type: "button",
+            onClick: onResendCode,
+            disabled: loading,
+            className: "auth-switch-btn resend-code-btn",
+            children: "Resend Code"
+          }
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+        "button",
+        {
+          type: "submit",
+          disabled: loading,
+          className: "auth-submit-btn",
+          children: loading ? /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("span", { className: "loading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("span", { className: "spinner" }),
+            "Confirming..."
+          ] }) : "Confirm Account"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+      "button",
+      {
+        type: "button",
+        onClick: onBackToLogin,
+        className: "auth-switch-btn",
+        children: "Back to Sign In"
+      }
+    ) })
+  ] }) });
+};
+
+// src/frontend/hooks/useApi.ts
+var import_react78 = __toESM(require_react(), 1);
+
+// src/frontend/config.ts
+var getApiUrl = () => {
+  if (typeof window !== "undefined" && window.INDRA_CONFIG?.API_URL) {
+    return window.INDRA_CONFIG.API_URL;
+  }
+  if (true) {
+    return "http://localhost:3000";
+  }
+  return "";
+};
+
+// src/frontend/hooks/useApi.ts
+var useApi = () => {
+  const [apiUrl] = (0, import_react78.useState)(() => {
+    const injectedUrl = getApiUrl();
+    if (injectedUrl)
+      return injectedUrl;
+    if (true) {
+      return "http://localhost:3000";
+    }
+    return "";
+  });
+  const [testingConnection, setTestingConnection] = (0, import_react78.useState)(false);
+  const testApiConnection = async () => {
+    if (!apiUrl) {
+      throw new Error("API URL is not configured");
+    }
+    setTestingConnection(true);
+    try {
+      const testUrl = `${apiUrl.replace(/\/$/, "")}/auth/login`;
+      console.log("Testing API connection to:", testUrl);
+      const response = await fetch(testUrl, {
+        method: "OPTIONS",
+        headers: {
+          "Content-Type": "application/json",
+          "Access-Control-Request-Method": "POST",
+          "Access-Control-Request-Headers": "Content-Type"
+        }
+      });
+      console.log("API test response status:", response.status);
+      if (response.status === 200) {
+        return "\u2705 API is reachable! CORS is configured correctly.";
+      } else {
+        return `\u26A0\uFE0F API responded with status: ${response.status}. The API might be reachable but CORS configuration may be incorrect.`;
+      }
+    } catch (error) {
+      console.error("API test error:", error);
+      throw new Error("\u274C API is not reachable. Please check the deployment status.");
+    } finally {
+      setTestingConnection(false);
+    }
+  };
+  return {
+    apiUrl,
+    testingConnection,
+    testApiConnection
+  };
+};
+
+// src/frontend/hooks/useAuthOperations.ts
+var import_react79 = __toESM(require_react(), 1);
+var useAuthOperations = () => {
+  const [formData, setFormData] = (0, import_react79.useState)({
+    email: "",
+    password: "",
+    name: ""
+  });
+  const [loading, setLoading] = (0, import_react79.useState)(false);
+  const [message, setMessage] = (0, import_react79.useState)("");
+  const handleAuth = async (apiUrl, showLogin, onLoginSuccess, onSignupSuccess) => {
+    console.log("handleAuth called with:", { apiUrl, showLogin, formData });
+    if (!apiUrl) {
+      setMessage("Please enter your API URL");
+      return;
+    }
+    if (!formData.email || !formData.password) {
+      setMessage("Please fill in all required fields");
+      return;
+    }
+    if (!showLogin && !formData.name) {
+      setMessage("Please enter your name");
+      return;
+    }
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setMessage("Please enter a valid email address");
+      return;
+    }
+    if (formData.password.length < 6) {
+      setMessage("Password must be at least 6 characters long");
+      return;
+    }
+    setLoading(true);
+    setMessage("");
+    try {
+      const endpoint = showLogin ? "login" : "signup";
+      const url = `${apiUrl.replace(/\/$/, "")}/auth/${endpoint}`;
+      console.log("Making request to:", url);
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(formData)
+      });
+      console.log("Response status:", response.status);
+      if (response.ok) {
+        const data = await response.json();
+        console.log("Response data:", data);
+        if (showLogin) {
+          onLoginSuccess(data);
+          setFormData({ email: "", password: "", name: "" });
+        } else {
+          onSignupSuccess(data);
+        }
+      } else {
+        const data = await response.json();
+        console.log("Error response:", data);
+        setMessage(`Error: ${data.error || "Authentication failed"}`);
+      }
+    } catch (error) {
+      console.error("Network error:", error);
+      setMessage("Network error: Unable to connect to the server");
+    } finally {
+      setLoading(false);
+    }
+  };
+  return {
+    formData,
+    setFormData,
+    loading,
+    setLoading,
+    message,
+    setMessage,
+    handleAuth
+  };
+};
+
+// src/frontend/hooks/useUsageOperations.ts
+var import_react80 = __toESM(require_react(), 1);
+var useUsageOperations = () => {
+  const [userId, setUserId] = (0, import_react80.useState)("");
+  const [userUsage, setUserUsage] = (0, import_react80.useState)(null);
+  const [userCosts, setUserCosts] = (0, import_react80.useState)(null);
+  const [loading, setLoading] = (0, import_react80.useState)(false);
+  const [message, setMessage] = (0, import_react80.useState)("");
+  const getUserUsage = async (apiUrl) => {
+    if (!apiUrl || !userId) {
+      setMessage("Please enter both API URL and User ID");
+      return;
+    }
+    setLoading(true);
+    setMessage("");
+    try {
+      const [usageResponse, costsResponse] = await Promise.all([
+        fetch(`${apiUrl.replace(/\/$/, "")}/usage/${userId}`),
+        fetch(`${apiUrl.replace(/\/$/, "")}/costs/${userId}`)
+      ]);
+      if (usageResponse.ok) {
+        const data = await usageResponse.json();
+        setUserUsage(data);
+        setMessage("Usage data loaded successfully!");
+      } else {
+        const error = await usageResponse.json();
+        setMessage(`Error: ${error.error}`);
+        setUserUsage(null);
+      }
+      if (costsResponse.ok) {
+        const costsData = await costsResponse.json();
+        setUserCosts(costsData);
+      } else {
+        setUserCosts(null);
+      }
+    } catch (error) {
+      setMessage("Failed to fetch usage data");
+      setUserUsage(null);
+      setUserCosts(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+  return {
+    userId,
+    setUserId,
+    userUsage,
+    setUserUsage,
+    userCosts,
+    setUserCosts,
+    loading,
+    setLoading,
+    message,
+    setMessage,
+    getUserUsage
+  };
+};
+
+// src/frontend/pages/AuthPage.tsx
+var import_jsx_runtime123 = __toESM(require_jsx_runtime(), 1);
+var AuthPage = () => {
+  const { auth, login } = useAuth();
+  const { apiUrl, testingConnection, testApiConnection } = useApi();
+  const {
+    formData,
+    setFormData,
+    loading,
+    setLoading,
+    message,
+    setMessage,
+    handleAuth
+  } = useAuthOperations();
+  const {
+    message: usageMessage
+  } = useUsageOperations();
+  const navigate = useNavigate();
+  const [showLogin, setShowLogin] = (0, import_react81.useState)(true);
+  const [showConfirmation, setShowConfirmation] = (0, import_react81.useState)(false);
+  const [pendingEmail, setPendingEmail] = (0, import_react81.useState)("");
+  const [confirmationCode, setConfirmationCode] = (0, import_react81.useState)("");
+  const handleLoginSuccess = (data) => {
+    login(
+      { userId: data.userId, email: data.email, name: data.name },
+      data.token,
+      data.refreshToken,
+      data.idToken
+    );
+    setMessage("Login successful!");
+    navigate("/dashboard");
+  };
+  const handleSignupSuccess = (data) => {
+    if (data.needsConfirmation) {
+      setPendingEmail(formData.email);
+      setShowConfirmation(true);
+      setMessage(data.message || "Please check your email for the confirmation code");
+      setFormData({ ...formData, password: "" });
+    } else {
+      setMessage("Account created successfully! Please sign in.");
+      setShowLogin(true);
+      setFormData({ email: "", password: "", name: "" });
+    }
+  };
+  const handleTestConnection = async () => {
+    try {
+      const result = await testApiConnection();
+      setMessage(result);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "An error occurred");
+    }
+  };
+  const handleAuthSubmit = async (e) => {
+    e.preventDefault();
+    console.log("handleAuthSubmit called");
+    await handleAuth(apiUrl, showLogin, handleLoginSuccess, handleSignupSuccess);
+  };
+  if (showConfirmation) {
+    const handleConfirmation = async (e) => {
+      e.preventDefault();
+      if (!confirmationCode) {
+        setMessage("Please enter the confirmation code");
+        return;
+      }
+      setLoading(true);
+      setMessage("");
+      try {
+        const url = `${apiUrl.replace(/\/$/, "")}/auth/confirm`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: pendingEmail,
+            confirmationCode
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setMessage("Account confirmed successfully! You can now sign in.");
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setFormData({ email: pendingEmail, password: "", name: "" });
+        } else {
+          setMessage(`Error: ${data.error || "Confirmation failed"}`);
+        }
+      } catch (error) {
+        setMessage("Network error: Unable to confirm account");
+      } finally {
+        setLoading(false);
+      }
+    };
+    const resendConfirmationCode = async () => {
+      setLoading(true);
+      setMessage("");
+      try {
+        const url = `${apiUrl.replace(/\/$/, "")}/auth/resend-confirmation`;
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: pendingEmail
+          })
+        });
+        const data = await response.json();
+        if (response.ok) {
+          setMessage("Confirmation code sent successfully! Check your email.");
+        } else {
+          setMessage(`Error: ${data.error || "Failed to resend code"}`);
+        }
+      } catch (error) {
+        setMessage("Network error: Unable to resend confirmation code");
+      } finally {
+        setLoading(false);
+      }
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      ConfirmationForm,
+      {
+        email: pendingEmail,
+        confirmationCode,
+        onConfirmationCodeChange: setConfirmationCode,
+        onSubmit: handleConfirmation,
+        onResendCode: resendConfirmationCode,
+        onBackToLogin: () => {
+          setShowConfirmation(false);
+          setShowLogin(true);
+          setConfirmationCode("");
+          setPendingEmail("");
+          setMessage("");
+        },
+        loading
+      }
+    );
+  }
+  return /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime123.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime123.jsxs)("div", { className: "auth-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("h1", { children: "Indra" }),
+      /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+        "button",
+        {
+          onClick: () => navigate("/"),
+          style: {
+            background: "none",
+            border: "none",
+            color: "#667eea",
+            cursor: "pointer",
+            textDecoration: "underline",
+            marginTop: "10px"
+          },
+          children: "\u2190 Back to Home"
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      ApiUrlInput,
+      {
+        apiUrl,
+        onTestConnection: handleTestConnection,
+        testingConnection
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(AuthTabs, { showLogin, onTabChange: setShowLogin }),
+    showLogin ? /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      LoginForm,
+      {
+        email: formData.email,
+        password: formData.password,
+        onEmailChange: (email) => setFormData({ ...formData, email }),
+        onPasswordChange: (password) => setFormData({ ...formData, password }),
+        onSubmit: handleAuthSubmit,
+        loading
+      }
+    ) : /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      SignupForm,
+      {
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        onNameChange: (name) => setFormData({ ...formData, name }),
+        onEmailChange: (email) => setFormData({ ...formData, email }),
+        onPasswordChange: (password) => setFormData({ ...formData, password }),
+        onSubmit: handleAuthSubmit,
+        loading
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      AuthFooter,
+      {
+        showLogin,
+        onSwitchMode: () => {
+          setShowLogin(!showLogin);
+          setMessage("");
+        }
+      }
+    ),
+    (message || usageMessage) && /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
+      "div",
+      {
+        className: `auth-message ${(message || usageMessage).includes("Error") ? "error" : "success"}`,
+        children: message || usageMessage
+      }
+    )
+  ] }) });
+};
+
+// src/frontend/App.tsx
+var import_jsx_runtime124 = __toESM(require_jsx_runtime(), 1);
+var App = () => {
+  const { auth } = useAuth();
+  const baseRoute = useBaseRoute();
+  return /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(Provider_default, { store, children: /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(BackendContext.Provider, { value: backend, children: /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(DBProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime124.jsxs)(Routes, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(
+      Route,
+      {
+        path: `${baseRoute}/`,
+        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(LandingPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(
+      Route,
+      {
+        path: `${baseRoute}/auth`,
+        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(AuthPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(
+      Route,
+      {
+        path: `${baseRoute}/dashboard`,
+        element: auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(IndraApp, {}) : /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(Navigate, { to: `${baseRoute}/auth`, replace: true })
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(
+      Route,
+      {
+        path: "*",
+        element: /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(Navigate, { to: `${baseRoute}/`, replace: true })
+      }
+    )
+  ] }) }) }) }) });
+};
+
 // src/frontend/index.dev.tsx
-var import_jsx_runtime97 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime125 = __toESM(require_jsx_runtime(), 1);
 import_client.default.createRoot(document.getElementById("root")).render(
-  /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(BaseRouteProvider, { baseRoute: "/src/frontend/index.dev.html", children: /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(App, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime125.jsx)(BaseRouteProvider, { baseRoute: "/src/frontend/index.dev.html", children: /* @__PURE__ */ (0, import_jsx_runtime125.jsx)(App, {}) })
 );
 /*! Bundled license information:
 
@@ -39262,23 +40233,23 @@ react-dom/cjs/react-dom.development.js:
    * @license Modernizr 3.0.0pre (Custom Build) | MIT
    *)
 
-react/cjs/react-jsx-runtime.development.js:
-  (**
-   * @license React
-   * react-jsx-runtime.development.js
-   *
-   * Copyright (c) Facebook, Inc. and its affiliates.
-   *
-   * This source code is licensed under the MIT license found in the
-   * LICENSE file in the root directory of this source tree.
-   *)
-
 use-sync-external-store/cjs/use-sync-external-store-with-selector.development.js:
   (**
    * @license React
    * use-sync-external-store-with-selector.development.js
    *
    * Copyright (c) Meta Platforms, Inc. and affiliates.
+   *
+   * This source code is licensed under the MIT license found in the
+   * LICENSE file in the root directory of this source tree.
+   *)
+
+react/cjs/react-jsx-runtime.development.js:
+  (**
+   * @license React
+   * react-jsx-runtime.development.js
+   *
+   * Copyright (c) Facebook, Inc. and its affiliates.
    *
    * This source code is licensed under the MIT license found in the
    * LICENSE file in the root directory of this source tree.

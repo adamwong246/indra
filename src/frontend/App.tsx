@@ -1,14 +1,14 @@
 import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Provider } from "react-redux";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BackendContext, backend } from "./Backend";
 import { useBaseRoute } from "./contexts/BaseRouteContext";
+import { DBProvider } from "./DBContext";
 import { useAuth } from "./hooks/useAuth";
-import { LandingPage } from "./LandingPage";
-import { AuthPage } from "./pages/AuthPage";
 import { IndraApp } from "./IndraApp";
-import { BackendContext, backend } from "./Backend"; // Add this import
-import { Provider } from "react-redux"; // Add this import
-import { store } from "./store"; // Add this import
-import { DBProvider } from "./DBContext"; // Add this import
+import { LandingPage } from "./UI/LandingPage";
+import { AuthPage } from "./pages/AuthPage";
+import { store } from "./data/store";
 
 import "./index.css";
 
@@ -17,9 +17,9 @@ export const App: React.FC = () => {
   const baseRoute = useBaseRoute();
 
   return (
-    <Provider store={store}> {/* Add Redux Provider */}
-      <BackendContext.Provider value={backend}> {/* Add BackendContext Provider */}
-        <DBProvider> {/* Add DBProvider */}
+    <Provider store={store}>
+      <BackendContext.Provider value={backend}>
+        <DBProvider>
           <BrowserRouter>
             <Routes>
               <Route
@@ -53,7 +53,10 @@ export const App: React.FC = () => {
                 }
               />
 
-              <Route path="*" element={<Navigate to={`${baseRoute}/`} replace />} />
+              <Route
+                path="*"
+                element={<Navigate to={`${baseRoute}/`} replace />}
+              />
             </Routes>
           </BrowserRouter>
         </DBProvider>
