@@ -1,8 +1,6 @@
-export default {
-    stories: [
-        'example/stories/Button.stories.tsx',
-        'example/stories/Header.stories.tsx',
-        'example/stories/IndraV0.stories.tsx',
-        'dev/stories/IndraV1.stories.tsx',
-    ]
-};
+// export default {
+//     stories: [
+//         'dev/IndraV0.stories.tsx',
+//         // 'dev/IndraV1.stories.tsx',
+//     ]
+// };

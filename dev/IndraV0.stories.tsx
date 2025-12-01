@@ -1,12 +1,10 @@
-import { IndraV0 } from './IndraV0';
-import { BackendContext, backend } from './IndraV0/Backend.js';
+import { IndraV0 } from "./IndraV0";
+import { BackendContext, backend } from "./IndraV0/Backend.js";
 
-import Story from "rakonto/story";
-
-Story(
+export default (
   <BackendContext.Provider value={backend}>
-            <div>
-                <IndraV0 />
-            </div>
-        </BackendContext.Provider>
+    <div>
+      <IndraV0 />
+    </div>
+  </BackendContext.Provider>
 );

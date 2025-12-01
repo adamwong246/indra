@@ -1,5 +1,5 @@
-import App from "../components/IndraV1/App.js";
+import App from "./IndraV1/App";
 
-import Story from "../../story.js";
+// import Story from "../../story.js";
 
-Story(<App />);
+export default(<App />);
