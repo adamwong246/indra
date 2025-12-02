@@ -28164,7 +28164,7 @@ var Posts_default = [
   }
 ];
 
-// src/frontend/data/Users.js
+// src/frontend/data/Users.ts
 var users = [
   {
     uid: "1",
@@ -28351,7 +28351,7 @@ var users = [
 ];
 var Users_default = users;
 
-// src/frontend/data/Relationships.js
+// src/frontend/data/Relationships.ts
 var relationships = [
   // Add some initial relationships for testing
   { fromUid: "0", toUid: "1", type: "follow" },
@@ -28394,7 +28394,7 @@ var relationships = [
 ];
 var Relationships_default = relationships;
 
-// src/frontend/data/ChatRooms.js
+// src/frontend/data/ChatRooms.ts
 var chatRooms = [
   {
     id: "private-1-0",
@@ -28455,7 +28455,7 @@ var chatRooms = [
 ];
 var ChatRooms_default = chatRooms;
 
-// src/frontend/data/Subjects.js
+// src/frontend/data/Subjects.ts
 var subjects = [
   {
     id: "subject-1",
