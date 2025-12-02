@@ -1,5 +1,5 @@
 import React from "react";
-import { ChatWall } from "../../UI/ChatWall";
+import { ChatWall } from "../ChatWall";
 
 interface ChatWallTabProps {
   showInputForm: boolean;

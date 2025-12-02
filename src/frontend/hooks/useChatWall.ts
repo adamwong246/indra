@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect, useContext } from "react";
 import { BackendContext } from "../Backend.js";
 import { findPostById } from "../utils/findPost";
-import { formatSearchResults } from "../components/SearchResultsHandler";
+import { formatSearchResults } from "../UI/SearchResultsHandler.jsx";
 
 export function useChatWall({
   initialContext,

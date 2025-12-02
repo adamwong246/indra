@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { useDB } from "../data/DBContext";
 import { Card, ListGroup } from "react-bootstrap";
-import { SubjectItem } from "../components/SubjectItem";
-import { SearchBar } from "../components/SearchBar";
-import { SubjectsHeader } from "../components/SubjectsHeader";
-import { SubjectsInfo } from "../components/SubjectsInfo";
+import { SubjectItem } from "./Subjects/SubjectItem";
+import { SearchBar } from "./SearchBar";
+import { SubjectsHeader } from "./Subjects/SubjectsHeader";
+import { SubjectsInfo } from "./Subjects/SubjectsInfo";
 import { filterSubjects } from "../utils/subjectFilters";
 
 interface SubjectsListProps {

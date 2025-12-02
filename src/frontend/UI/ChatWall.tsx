@@ -1,13 +1,13 @@
 import React, { useRef, useEffect } from "react";
 import { usePosts } from "../usePosts.js";
-import { LikabilityModal } from "./LikabilityModal.jsx";
-import { SubjectModal } from "./SubjectModal.jsx";
+import { LikabilityModal } from "./Post/LikabilityModal.jsx";
+import { SubjectModal } from "./Subjects/SubjectModal.jsx";
 import { sortPosts as sortPostsUtil } from "../utils/sortPosts.js";
 import { getEffectiveScrollDirection } from "../utils/scrollDirection.js";
 import { useChatWall } from "../hooks/useChatWall.js";
-import { ChatWallSearchHeader } from "../components/ChatWallSearchHeader.jsx";
-import { ChatWallFocusedView } from "../components/ChatWallFocusedView.jsx";
-import { ChatWallRegularView } from "../components/ChatWallRegularView.jsx";
+import { ChatWallSearchHeader } from "./ChatWallSearchHeader.jsx";
+import { ChatWallFocusedView } from "./ChatWallFocusedView.jsx";
+import { ChatWallRegularView } from "./ChatWallRegularView.jsx";
 
 export function ChatWall({
   showInputForm = false,

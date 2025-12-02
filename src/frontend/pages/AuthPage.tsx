@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AuthTabs } from '../components/Auth/AuthTabs';
-import { AuthFooter } from '../components/Auth/AuthFooter';
-import { ApiUrlInput } from '../components/Auth/ApiUrlInput';
-import { LoginForm } from '../components/Auth/LoginForm';
-import { SignupForm } from '../components/Auth/SignupForm';
-import { ConfirmationForm } from '../components/Auth/ConfirmationForm';
+import { AuthTabs } from '../UI/Auth/AuthTabs';
+import { AuthFooter } from '../UI/Auth/AuthFooter';
+import { ApiUrlInput } from '../UI/Auth/ApiUrlInput';
+import { LoginForm } from '../UI/Auth/LoginForm';
+import { SignupForm } from '../UI/Auth/SignupForm';
+import { ConfirmationForm } from '../UI/Auth/ConfirmationForm';
 import { useAuth } from '../hooks/useAuth';
 import { useApi } from '../hooks/useApi';
 import { useAuthOperations } from '../hooks/useAuthOperations';

@@ -1,5 +1,5 @@
 import React from "react";
-import { SearchForm } from "./../../UI/SearchForm";
+import { SearchForm } from "../SearchForm";
 import { SearchResults } from "./SearchResults";
 
 interface SearchTabProps {

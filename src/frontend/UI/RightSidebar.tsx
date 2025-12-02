@@ -3,9 +3,9 @@ import { useDB } from "../data/DBContext";
 import { BaseColor } from "../style/style";
 import { useFilteredUsers } from "../hooks/useFilteredUsers";
 import { useFilteredChatRooms } from "../hooks/useFilteredChatRooms";
-import { ActiveChats } from "../components/RightSidebar/ActiveChats";
-import { OnlineFriends } from "../components/RightSidebar/OnlineFriends";
-import { OfflineFriends } from "../components/RightSidebar/OfflineFriends";
+import { ActiveChats } from "./RightSidebar/ActiveChats";
+import { OnlineFriends } from "./RightSidebar/OnlineFriends";
+import { OfflineFriends } from "./RightSidebar/OfflineFriends";
 
 interface RightSidebarProps {
   activeTab: string;

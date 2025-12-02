@@ -3,7 +3,7 @@ import { BackendContext } from "../../Backend.js";
 import { User } from "../../data/store.js";
 import { UserMetricsModal } from "../UserMetrics/UserMetricsModal.jsx";
 import { AboutModal } from "../AboutModal/AboutModal.jsx";
-import { RelationshipModal } from "../RelationshipModal.jsx";
+import { RelationshipModal } from "../AboutModal/RelationshipModal.jsx";
 import { ProfileAvatar } from "./ProfileAvatar.jsx";
 import { ProfileButtons } from "./ProfileButtons.jsx";
 import { ProfileInfo } from "./ProfileInfo.jsx";

@@ -1,7 +1,7 @@
 import React from "react";
-import { ChatInputForm } from "../UI/ChatInputForm.jsx";
-import { FocusedPostBanner } from "../UI/FocusedPostBanner.jsx";
-import { ChatWallContent } from "../UI/ChatWallContent.jsx";
+import { ChatInputForm } from "./ChatInputForm.jsx";
+import { FocusedPostBanner } from "./Post/FocusedPostBanner.jsx";
+import { ChatWallContent } from "./ChatWallContent.jsx";
 
 interface ChatWallFocusedViewProps {
   isLoading: boolean;

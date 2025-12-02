@@ -31883,7 +31883,7 @@ var BackendContext = import_react57.default.createContext(backend);
 // src/frontend/style/style.ts
 var BaseColor = "#4A154B";
 
-// src/frontend/components/HorizontalNav/NavButton.tsx
+// src/frontend/UI/HorizontalNav/NavButton.tsx
 var import_jsx_runtime66 = __toESM(require_jsx_runtime(), 1);
 var NavButton = ({
   label,
@@ -31918,7 +31918,7 @@ var NavButton = ({
   );
 };
 
-// src/frontend/components/HorizontalNav/navButtonUtils.ts
+// src/frontend/UI/HorizontalNav/navButtonUtils.ts
 var createHoverHandlers = (isActive, activeColor = "#611f69") => {
   const onMouseEnter = (e) => {
     if (!isActive) {
@@ -32175,10 +32175,10 @@ function usePosts(context4, room, profileUser = null) {
   };
 }
 
-// src/frontend/UI/LikabilityModal.tsx
+// src/frontend/UI/Post/LikabilityModal.tsx
 var import_react59 = __toESM(require_react(), 1);
 
-// src/frontend/UI/LikabilitySection.tsx
+// src/frontend/UI/Post/LikabilitySection.tsx
 var import_jsx_runtime68 = __toESM(require_jsx_runtime(), 1);
 function LikabilitySection({
   averageLikability,
@@ -32359,7 +32359,7 @@ function ActionButtons({
   ] });
 }
 
-// src/frontend/UI/LikabilityModal.tsx
+// src/frontend/UI/Post/LikabilityModal.tsx
 var import_jsx_runtime72 = __toESM(require_jsx_runtime(), 1);
 function LikabilityModal({
   averageLikability,
@@ -32526,7 +32526,7 @@ function getLikabilityMessage(score) {
   return "Needs more love.";
 }
 
-// src/frontend/UI/SubjectModal.tsx
+// src/frontend/UI/Subjects/SubjectModal.tsx
 var import_react60 = __toESM(require_react(), 1);
 var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
 function SubjectModal({ show, onHide, subject, currentUser }) {
@@ -32751,7 +32751,7 @@ function findPostById(posts, postId) {
   return null;
 }
 
-// src/frontend/components/SearchResultsHandler.tsx
+// src/frontend/UI/SearchResultsHandler.tsx
 async function formatSearchResults(results, backend2) {
   const formattedResults = await Promise.all(
     results.map(async (item) => {
@@ -32952,7 +32952,7 @@ function SearchForm({ onSearch, context: context4 }) {
   );
 }
 
-// src/frontend/components/ChatWallSearchHeader.tsx
+// src/frontend/UI/ChatWallSearchHeader.tsx
 var import_jsx_runtime75 = __toESM(require_jsx_runtime(), 1);
 function ChatWallSearchHeader({ context: context4, onSearch }) {
   const shouldShowSearch = [
@@ -33014,7 +33014,7 @@ function ChatInputForm({ message, setMessage, handleSubmit, position = "top", re
   );
 }
 
-// src/frontend/components/FocusedPostBanner/BackButton.tsx
+// src/frontend/UI/FocusedPostBanner/BackButton.tsx
 var import_jsx_runtime77 = __toESM(require_jsx_runtime(), 1);
 var BackButton = ({ onClick }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime77.jsx)(
@@ -33038,7 +33038,7 @@ var BackButton = ({ onClick }) => {
   );
 };
 
-// src/frontend/components/FocusedPostBanner/UserAvatar.tsx
+// src/frontend/UI/FocusedPostBanner/UserAvatar.tsx
 var import_jsx_runtime78 = __toESM(require_jsx_runtime(), 1);
 var UserAvatar = ({ user }) => {
   const firstChar = user?.charAt(0) || "U";
@@ -33056,13 +33056,13 @@ var UserAvatar = ({ user }) => {
   }, children: firstChar });
 };
 
-// src/frontend/components/FocusedPostBanner/PostContent.tsx
+// src/frontend/UI/FocusedPostBanner/PostContent.tsx
 var import_jsx_runtime79 = __toESM(require_jsx_runtime(), 1);
 var PostContent = ({ content }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime79.jsx)("div", { style: { fontSize: "16px", lineHeight: "1.4", marginBottom: "10px" }, children: content });
 };
 
-// src/frontend/components/FocusedPostBanner/AssessmentButton.tsx
+// src/frontend/UI/FocusedPostBanner/AssessmentButton.tsx
 var import_jsx_runtime80 = __toESM(require_jsx_runtime(), 1);
 var AssessmentButton = ({
   hasLikability,
@@ -33095,7 +33095,7 @@ var AssessmentButton = ({
   );
 };
 
-// src/frontend/components/FocusedPostBanner/styles.ts
+// src/frontend/UI/FocusedPostBanner/styles.ts
 var getBannerStyle = () => ({
   background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
   borderRadius: "12px",
@@ -33119,7 +33119,7 @@ var getTimeStyle = () => ({
   opacity: 0.9
 });
 
-// src/frontend/UI/FocusedPostBanner.tsx
+// src/frontend/UI/Post/FocusedPostBanner.tsx
 var import_jsx_runtime81 = __toESM(require_jsx_runtime(), 1);
 function FocusedPostBanner({
   focusedPost,
@@ -34109,7 +34109,7 @@ function ChatWallContent({
   }
 }
 
-// src/frontend/components/ChatWallFocusedView.tsx
+// src/frontend/UI/ChatWallFocusedView.tsx
 var import_jsx_runtime94 = __toESM(require_jsx_runtime(), 1);
 function ChatWallFocusedView({
   isLoading,
@@ -34679,7 +34679,7 @@ function AboutModalAvatar({ user }) {
   ] });
 }
 
-// src/frontend/UI/GenderIdentitySquare.tsx
+// src/frontend/UI/AboutModal/GenderIdentitySquare.tsx
 var import_react68 = __toESM(require_react(), 1);
 var import_jsx_runtime100 = __toESM(require_jsx_runtime(), 1);
 function GenderIdentitySquare({
@@ -35585,7 +35585,7 @@ function AboutModal({
   ] });
 }
 
-// src/frontend/UI/RelationshipModal.tsx
+// src/frontend/UI/AboutModal/RelationshipModal.tsx
 var import_react70 = __toESM(require_react(), 1);
 var import_jsx_runtime107 = __toESM(require_jsx_runtime(), 1);
 function RelationshipModal({ show, onHide, targetUser, currentUser }) {
@@ -36064,7 +36064,7 @@ function ProfileBanner({ user }) {
   ] });
 }
 
-// src/frontend/UI/SubjectBanner.tsx
+// src/frontend/UI/Subjects/SubjectBanner.tsx
 var import_jsx_runtime113 = __toESM(require_jsx_runtime(), 1);
 function SubjectBanner({ subject, onShowSubjectModal }) {
   const displaySubject = subject || {
@@ -36133,7 +36133,7 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
   ] });
 }
 
-// src/frontend/components/ChatWallRegularView.tsx
+// src/frontend/UI/ChatWallRegularView.tsx
 var import_jsx_runtime114 = __toESM(require_jsx_runtime(), 1);
 function ChatWallRegularView({
   isLoading,
@@ -36397,7 +36397,7 @@ function ChatWall({
   );
 }
 
-// src/frontend/components/MainContent/ChatWallTab.tsx
+// src/frontend/UI/MainContent/ChatWallTab.tsx
 var import_jsx_runtime116 = __toESM(require_jsx_runtime(), 1);
 var ChatWallTab = ({
   showInputForm,
@@ -36425,7 +36425,7 @@ var ChatWallTab = ({
   );
 };
 
-// src/frontend/components/MainContent/NeighborsTab.tsx
+// src/frontend/UI/MainContent/NeighborsTab.tsx
 var import_jsx_runtime117 = __toESM(require_jsx_runtime(), 1);
 var NeighborsTab = () => {
   return /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)("div", { style: { textAlign: "center", padding: "50px 20px", color: "#666" }, children: [
@@ -36435,7 +36435,7 @@ var NeighborsTab = () => {
   ] });
 };
 
-// src/frontend/components/MainContent/SearchResults.tsx
+// src/frontend/UI/MainContent/SearchResults.tsx
 var import_jsx_runtime118 = __toESM(require_jsx_runtime(), 1);
 var SearchResults = ({
   results,
@@ -36499,7 +36499,7 @@ var SearchResults = ({
   ] });
 };
 
-// src/frontend/components/MainContent/SearchTab.tsx
+// src/frontend/UI/MainContent/SearchTab.tsx
 var import_jsx_runtime119 = __toESM(require_jsx_runtime(), 1);
 var SearchTab = ({
   onSearch,
@@ -36728,10 +36728,10 @@ function Settings() {
   ] });
 }
 
-// src/frontend/UI/SubjectsList.tsx
+// src/frontend/UI/Subjects/SubjectsList.tsx
 var import_react75 = __toESM(require_react(), 1);
 
-// src/frontend/components/SubjectItem.tsx
+// src/frontend/UI/Subjects/SubjectItem.tsx
 var import_jsx_runtime121 = __toESM(require_jsx_runtime(), 1);
 var SubjectItem = ({ subject, onClick }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
@@ -36758,7 +36758,7 @@ var SubjectItem = ({ subject, onClick }) => {
   );
 };
 
-// src/frontend/components/SearchBar.tsx
+// src/frontend/UI/SearchBar.tsx
 var import_jsx_runtime122 = __toESM(require_jsx_runtime(), 1);
 var SearchBar = ({ searchTerm, onSearchChange }) => {
   return /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("div", { style: { marginBottom: "20px" }, children: /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
@@ -36779,13 +36779,13 @@ var SearchBar = ({ searchTerm, onSearchChange }) => {
   ) });
 };
 
-// src/frontend/components/SubjectsHeader.tsx
+// src/frontend/UI/Subjects/SubjectsHeader.tsx
 var import_jsx_runtime123 = __toESM(require_jsx_runtime(), 1);
 var SubjectsHeader = () => {
   return /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F4DA} All Subjects" });
 };
 
-// src/frontend/components/SubjectsInfo.tsx
+// src/frontend/UI/Subjects/SubjectsInfo.tsx
 var import_jsx_runtime124 = __toESM(require_jsx_runtime(), 1);
 var SubjectsInfo = () => {
   return /* @__PURE__ */ (0, import_jsx_runtime124.jsxs)("div", { style: { marginTop: "30px", padding: "20px", backgroundColor: "#f8f9fa", borderRadius: "5px" }, children: [
@@ -36805,7 +36805,7 @@ var filterSubjects = (subjects2, searchTerm) => {
   );
 };
 
-// src/frontend/UI/SubjectsList.tsx
+// src/frontend/UI/Subjects/SubjectsList.tsx
 var import_jsx_runtime125 = __toESM(require_jsx_runtime(), 1);
 var SubjectsList = ({ onSubjectClick }) => {
   const { subjects: subjects2 } = useDB();
@@ -37318,7 +37318,7 @@ var useFilteredChatRooms = (chatRooms2, filteredUsers, currentUser) => {
   });
 };
 
-// src/frontend/components/RightSidebar/ChatRoomItem.tsx
+// src/frontend/UI/RightSidebar/ChatRoomItem.tsx
 var import_jsx_runtime130 = __toESM(require_jsx_runtime(), 1);
 var ChatRoomItem = ({
   room,
@@ -37362,7 +37362,7 @@ var ChatRoomItem = ({
   );
 };
 
-// src/frontend/components/RightSidebar/ActiveChats.tsx
+// src/frontend/UI/RightSidebar/ActiveChats.tsx
 var import_jsx_runtime131 = __toESM(require_jsx_runtime(), 1);
 var ActiveChats = ({
   isOpen,
@@ -37405,7 +37405,7 @@ var ActiveChats = ({
   ] });
 };
 
-// src/frontend/components/RightSidebar/FriendItem.tsx
+// src/frontend/UI/RightSidebar/FriendItem.tsx
 var import_jsx_runtime132 = __toESM(require_jsx_runtime(), 1);
 var FriendItem = ({
   user,
@@ -37446,7 +37446,7 @@ var FriendItem = ({
   );
 };
 
-// src/frontend/components/RightSidebar/OnlineFriends.tsx
+// src/frontend/UI/RightSidebar/OnlineFriends.tsx
 var import_jsx_runtime133 = __toESM(require_jsx_runtime(), 1);
 var OnlineFriends = ({
   isOpen,
@@ -37501,7 +37501,7 @@ var OnlineFriends = ({
   ] });
 };
 
-// src/frontend/components/RightSidebar/OfflineFriends.tsx
+// src/frontend/UI/RightSidebar/OfflineFriends.tsx
 var import_jsx_runtime134 = __toESM(require_jsx_runtime(), 1);
 var OfflineFriends = ({
   isOpen,

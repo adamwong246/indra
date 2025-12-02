@@ -1,10 +1,10 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Modal, Button, Row } from "react-bootstrap";
-import { BackendContext } from "../Backend.js";
+import { BackendContext } from "../../Backend.js";
 import { LikabilitySection } from "./LikabilitySection.jsx";
-import { MetricSection } from "./MetricSection.jsx";
-import { AllScoresList } from "./AllScoresList.jsx";
-import { ActionButtons } from "./ActionButtons.jsx";
+import { MetricSection } from "../MetricSection.jsx";
+import { AllScoresList } from "../AllScoresList.jsx";
+import { ActionButtons } from "../ActionButtons.jsx";
 
 export function LikabilityModal({
   averageLikability,

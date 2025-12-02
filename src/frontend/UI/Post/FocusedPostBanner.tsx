@@ -1,15 +1,15 @@
 import React from "react";
-import { BackButton } from "../components/FocusedPostBanner/BackButton";
-import { UserAvatar } from "../components/FocusedPostBanner/UserAvatar";
-import { PostContent } from "../components/FocusedPostBanner/PostContent";
-import { AssessmentButton } from "../components/FocusedPostBanner/AssessmentButton";
-import { FocusedPostBannerProps } from "../components/FocusedPostBanner/types";
+import { BackButton } from "../FocusedPostBanner/BackButton";
+import { UserAvatar } from "../FocusedPostBanner/UserAvatar";
+import { PostContent } from "../FocusedPostBanner/PostContent";
+import { AssessmentButton } from "../FocusedPostBanner/AssessmentButton";
+import { FocusedPostBannerProps } from "../FocusedPostBanner/types";
 import {
   getBannerStyle,
   getUserInfoStyle,
   getUserNameStyle,
   getTimeStyle,
-} from "../components/FocusedPostBanner/styles";
+} from "../FocusedPostBanner/styles";
 
 export function FocusedPostBanner({
   focusedPost,

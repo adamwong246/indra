@@ -1,12 +1,12 @@
 import React from 'react';
-import { Header } from '../components/Dashboard/Header';
-import { ApiUrlInput } from '../components/Auth/ApiUrlInput';
+import { Header } from '../UI/Dashboard/Header';
+import { ApiUrlInput } from '../UI/Auth/ApiUrlInput';
 import { useAuth } from '../hooks/useAuth';
 import { useApi } from '../hooks/useApi';
 import { useUsageOperations } from '../hooks/useUsageOperations';
 import { useCostProcessing } from '../hooks/useCostProcessing';
-import { UsageDisplay } from '../components/Dashboard/UsageDisplay';
-import { CostProcessing } from '../components/Dashboard/CostProcessing';
+import { UsageDisplay } from '../UI/Dashboard/UsageDisplay';
+import { CostProcessing } from '../UI/Dashboard/CostProcessing';
 
 export const        DashboardPage: React.FC = () => {
   const { auth, logout } = useAuth();

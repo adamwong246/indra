@@ -1,8 +1,8 @@
 import React from "react";
-import { ChatInputForm } from "../UI/ChatInputForm.jsx";
-import { ProfileBanner } from "../UI/ProfileBanner/ProfileBanner.jsx";
-import { SubjectBanner } from "../UI/SubjectBanner.jsx";
-import { ChatWallContent } from "../UI/ChatWallContent.jsx";
+import { ChatInputForm } from "./ChatInputForm.jsx";
+import { ProfileBanner } from "./ProfileBanner/ProfileBanner.jsx";
+import { SubjectBanner } from "./Subjects/SubjectBanner.jsx";
+import { ChatWallContent } from "./ChatWallContent.jsx";
 
 interface ChatWallRegularViewProps {
   isLoading: boolean;

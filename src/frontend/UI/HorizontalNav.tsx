@@ -1,7 +1,7 @@
 import React from "react";
 import { BaseColor } from "../style/style";
-import { NavButton } from "../components/HorizontalNav/NavButton";
-import { createHoverHandlers } from "../components/HorizontalNav/navButtonUtils";
+import { NavButton } from "./HorizontalNav/NavButton";
+import { createHoverHandlers } from "./HorizontalNav/navButtonUtils";
 
 export function HorizontalNav({
   activeTab,

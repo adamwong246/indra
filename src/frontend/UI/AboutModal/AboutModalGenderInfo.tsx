@@ -1,7 +1,7 @@
 import React from "react";
 import { Form } from "react-bootstrap";
 import { BaseColor } from "../../style/style.js";
-import { GenderIdentitySquare } from "../GenderIdentitySquare.jsx";
+import { GenderIdentitySquare } from "./GenderIdentitySquare.jsx";
 
 interface AboutModalGenderInfoProps {
   isEditing: boolean;
