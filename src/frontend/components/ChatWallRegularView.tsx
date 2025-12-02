@@ -1,6 +1,6 @@
 import React from "react";
 import { ChatInputForm } from "../UI/ChatInputForm.jsx";
-import { ProfileBanner } from "../UI/ProfileBanner.jsx";
+import { ProfileBanner } from "../UI/ProfileBanner/ProfileBanner.jsx";
 import { SubjectBanner } from "../UI/SubjectBanner.jsx";
 import { ChatWallContent } from "../UI/ChatWallContent.jsx";
 

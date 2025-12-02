@@ -1,6 +1,5 @@
 import React from "react";
 import { Col } from "react-bootstrap";
-// import "./index.css";
 import { LeftSidebar } from "./LeftSidebar";
 import { BaseColor } from "../style";
 
