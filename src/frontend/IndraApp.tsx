@@ -11,8 +11,6 @@ export function IndraApp() {
   const [activeTab, setActiveTab] = useState("profile");
   const [profileUser, setProfileUser] = useState<User | null>(null); // Track which user's profile to show
   const backend = useContext(BackendContext);
-  // const { currentUser, chatRooms } = useDB();
-  // const scrollTimeoutRef = useRef(null);
 
   const [focusedSubject, setFocusedSubject] = useState<string | null>(null);
 

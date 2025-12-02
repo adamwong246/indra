@@ -9,4 +9,3 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
   </BaseRouteProvider>
 );
 
-// export default App;
