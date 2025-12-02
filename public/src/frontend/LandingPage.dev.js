@@ -26398,7 +26398,7 @@ function useViewTransitionState(to, opts) {
   return matchPath(path.pathname, nextPath) != null || matchPath(path.pathname, currentPath) != null;
 }
 
-// src/frontend/contexts/BaseRouteContext.tsx
+// src/frontend/BaseRouteContext.tsx
 var import_react = __toESM(require_react(), 1);
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
 var BaseRouteContext = (0, import_react.createContext)(void 0);

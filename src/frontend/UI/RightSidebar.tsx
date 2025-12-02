@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useDB } from "../contexts/DBContext";
+import { useDB } from "../data/DBContext";
 import { BaseColor } from "../style/style";
 import { useFilteredUsers } from "../hooks/useFilteredUsers";
 import { useFilteredChatRooms } from "../hooks/useFilteredChatRooms";

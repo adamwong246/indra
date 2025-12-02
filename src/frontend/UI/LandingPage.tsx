@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { useBaseRoute } from "../contexts/BaseRouteContext";
+import { useBaseRoute } from "../BaseRouteContext";
 
 export function LandingPage() {
 

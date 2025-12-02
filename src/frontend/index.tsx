@@ -1,5 +1,5 @@
 import React from "react";
-import { BaseRouteProvider } from "./contexts/BaseRouteContext";
+import { BaseRouteProvider } from "./BaseRouteContext";
 import ReactDOM from "react-dom/client";
 import { App } from "./App";
 

@@ -1,7 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
-import { DBProvider } from "./contexts/DBContext.jsx";
+import { DBProvider } from "./data/DBContext.jsx";
 import { store } from "./data/store.js";
 import { IndraApp } from "./IndraApp.jsx";
 

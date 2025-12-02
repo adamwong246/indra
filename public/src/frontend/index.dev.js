@@ -27979,14 +27979,14 @@ var UPDATE_POSTS = "UPDATE_POSTS";
 var UPDATE_LIKABILITY_SCORES = "UPDATE_LIKABILITY_SCORES";
 var UPDATE_USER_RATINGS = "UPDATE_USER_RATINGS";
 var UPDATE_SUBJECTS = "UPDATE_SUBJECTS";
-var updateUsers = (users) => ({ type: UPDATE_USERS, payload: users });
+var updateUsers = (users2) => ({ type: UPDATE_USERS, payload: users2 });
 var updateCurrentUser = (currentUser) => ({ type: UPDATE_CURRENT_USER, payload: currentUser });
-var updateRelationships = (relationships) => ({ type: UPDATE_RELATIONSHIPS, payload: relationships });
-var updateChatRooms = (chatRooms) => ({ type: UPDATE_CHAT_ROOMS, payload: chatRooms });
+var updateRelationships = (relationships2) => ({ type: UPDATE_RELATIONSHIPS, payload: relationships2 });
+var updateChatRooms = (chatRooms2) => ({ type: UPDATE_CHAT_ROOMS, payload: chatRooms2 });
 var updatePosts = (posts) => ({ type: UPDATE_POSTS, payload: posts });
 var updateLikabilityScores = (likabilityScores) => ({ type: UPDATE_LIKABILITY_SCORES, payload: likabilityScores });
 var updateUserRatings = (userRatings) => ({ type: UPDATE_USER_RATINGS, payload: userRatings });
-var updateSubjects = (subjects) => ({ type: UPDATE_SUBJECTS, payload: subjects });
+var updateSubjects = (subjects2) => ({ type: UPDATE_SUBJECTS, payload: subjects2 });
 var initialState = {
   users: [],
   currentUser: null,
@@ -28164,353 +28164,369 @@ var Posts_default = [
   }
 ];
 
+// src/frontend/data/Users.js
+var users = [
+  {
+    uid: "1",
+    name: "Alice Johnson",
+    aboutMe: "UX/UI designer with a love for minimalist design. Coffee enthusiast and amateur photographer.",
+    sexAssignedAtBirth: "Female",
+    birthdate: "1992-05-15",
+    genderIdentityMan: 10,
+    genderIdentityWoman: 90,
+    anatomicalSexMale: 5,
+    anatomicalSexFemale: 95,
+    sexuallyAttractedToMen: 60,
+    sexuallyAttractedToWomen: 40,
+    romanticallyAttractedToMen: 70,
+    romanticallyAttractedToWomen: 30
+  },
+  {
+    uid: "2",
+    name: "Bob Smith",
+    aboutMe: "Data scientist exploring AI and machine learning. Chess player and science fiction fan.",
+    sexAssignedAtBirth: "Male",
+    birthdate: "1988-11-23",
+    genderIdentityMan: 95,
+    genderIdentityWoman: 5,
+    anatomicalSexMale: 95,
+    anatomicalSexFemale: 5,
+    sexuallyAttractedToMen: 0,
+    sexuallyAttractedToWomen: 100,
+    romanticallyAttractedToMen: 0,
+    romanticallyAttractedToWomen: 100
+  },
+  {
+    uid: "3",
+    name: "Carol Davis",
+    aboutMe: "Frontend developer specializing in React. Love traveling and trying new cuisines.",
+    sexAssignedAtBirth: "Female",
+    genderIdentityMan: 50,
+    genderIdentityWoman: 50,
+    anatomicalSexMale: 20,
+    anatomicalSexFemale: 80,
+    sexuallyAttractedToMen: 80,
+    sexuallyAttractedToWomen: 80,
+    romanticallyAttractedToMen: 80,
+    romanticallyAttractedToWomen: 80
+  },
+  {
+    uid: "4",
+    name: "David Wilson",
+    aboutMe: "Backend engineer building scalable systems. Marathon runner and guitar player.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "5",
+    name: "Eva Brown",
+    aboutMe: "Product manager with a background in psychology. Passionate about user-centered design and team leadership.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "6",
+    name: "Frank Miller",
+    aboutMe: "DevOps engineer automating everything. Home brewer and craft beer enthusiast.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "7",
+    name: "Grace Lee",
+    aboutMe: "Mobile app developer creating iOS and Android apps. Yoga instructor and meditation practitioner.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "8",
+    name: "Henry Taylor",
+    aboutMe: "Cybersecurity expert protecting digital assets. Rock climber and outdoor adventurer.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "9",
+    name: "Ivy Chen",
+    aboutMe: "AI researcher working on natural language processing. Classical music lover and pianist.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "10",
+    name: "Jack Robinson",
+    aboutMe: "Cloud architect designing distributed systems. Father of two and weekend woodworker.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "11",
+    name: "Katherine Moore",
+    aboutMe: "Technical writer making complex topics accessible. Avid reader and aspiring novelist.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "12",
+    name: "Liam Anderson",
+    aboutMe: "Game developer creating immersive experiences. Board game collector and tabletop RPG enthusiast.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "13",
+    name: "Mia Thompson",
+    aboutMe: "Data analyst uncovering insights from data. Food blogger and cooking show addict.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "14",
+    name: "Noah Garcia",
+    aboutMe: "Blockchain developer building decentralized applications. Cryptocurrency investor and futurist.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "15",
+    name: "Olivia Martinez",
+    aboutMe: "Full-stack developer with a passion for open source. Volunteer teacher and community organizer.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "16",
+    name: "Peter White",
+    aboutMe: "QA engineer ensuring software quality. Movie buff and amateur film critic.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "17",
+    name: "Quinn Harris",
+    aboutMe: "Startup founder building the next big thing. Minimalist and productivity geek.",
+    sexAssignedAtBirth: "Prefer not to say"
+  },
+  {
+    uid: "18",
+    name: "Rachel Clark",
+    aboutMe: "Digital marketer driving growth strategies. Travel photographer and adventure seeker.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "19",
+    name: "Samuel Lewis",
+    aboutMe: "Systems administrator keeping everything running. Home automation enthusiast and smart home builder.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "20",
+    name: "Tina Walker",
+    aboutMe: "UI developer creating beautiful interfaces. Watercolor artist and gallery visitor.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "21",
+    name: "Uma Hall",
+    aboutMe: "Machine learning engineer training models. Plant mom and urban gardener.",
+    sexAssignedAtBirth: "Intersex"
+  },
+  {
+    uid: "22",
+    name: "Victor Young",
+    aboutMe: "Database administrator optimizing queries. Sports fan and fantasy league commissioner.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "23",
+    name: "Wendy King",
+    aboutMe: "Technical project manager delivering on time. Marathon runner and fitness coach.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "24",
+    name: "Xavier Scott",
+    aboutMe: "Software consultant helping businesses scale. Public speaker and tech community leader.",
+    sexAssignedAtBirth: "Male"
+  },
+  {
+    uid: "25",
+    name: "Yvonne Green",
+    aboutMe: "Research scientist pushing boundaries. Science communicator and podcast host.",
+    sexAssignedAtBirth: "Female"
+  },
+  {
+    uid: "26",
+    name: "Zachary Adams",
+    aboutMe: "VR/AR developer creating immersive experiences. Sci-fi fan and space exploration enthusiast.",
+    sexAssignedAtBirth: "Male"
+  }
+];
+var Users_default = users;
+
+// src/frontend/data/Relationships.js
+var relationships = [
+  // Add some initial relationships for testing
+  { fromUid: "0", toUid: "1", type: "follow" },
+  { fromUid: "1", toUid: "0", type: "follow" },
+  // Alice and current user are friends
+  { fromUid: "0", toUid: "2", type: "follow" },
+  // Current user follows Bob
+  { fromUid: "3", toUid: "0", type: "follow" },
+  // Carol follows current user
+  { fromUid: "0", toUid: "4", type: "block" },
+  // Current user blocks David
+  { fromUid: "5", toUid: "0", type: "block" },
+  // Eva blocks current user
+  // Add more relationships to create a rich social graph
+  { fromUid: "0", toUid: "6", type: "follow" },
+  { fromUid: "7", toUid: "0", type: "follow" },
+  { fromUid: "0", toUid: "8", type: "follow" },
+  { fromUid: "9", toUid: "0", type: "follow" },
+  { fromUid: "10", toUid: "0", type: "follow" },
+  { fromUid: "0", toUid: "11", type: "follow" },
+  { fromUid: "12", toUid: "0", type: "follow" },
+  { fromUid: "0", toUid: "13", type: "follow" },
+  { fromUid: "14", toUid: "0", type: "follow" },
+  // Add relationships between other users
+  { fromUid: "1", toUid: "2", type: "follow" },
+  { fromUid: "2", toUid: "1", type: "follow" },
+  { fromUid: "1", toUid: "3", type: "follow" },
+  { fromUid: "3", toUid: "1", type: "follow" },
+  { fromUid: "4", toUid: "5", type: "follow" },
+  { fromUid: "6", toUid: "7", type: "follow" },
+  { fromUid: "7", toUid: "6", type: "follow" },
+  { fromUid: "8", toUid: "9", type: "follow" },
+  { fromUid: "9", toUid: "8", type: "follow" },
+  { fromUid: "10", toUid: "11", type: "follow" },
+  { fromUid: "11", toUid: "10", type: "follow" },
+  { fromUid: "12", toUid: "13", type: "follow" },
+  { fromUid: "13", toUid: "12", type: "follow" },
+  { fromUid: "14", toUid: "15", type: "follow" },
+  { fromUid: "15", toUid: "14", type: "follow" }
+];
+var Relationships_default = relationships;
+
+// src/frontend/data/ChatRooms.js
+var chatRooms = [
+  {
+    id: "private-1-0",
+    name: "Chat with Alice Johnson",
+    type: "private-1-1",
+    participants: ["0", "1"],
+    isPrivate: true
+  },
+  {
+    id: "private-group-1",
+    name: "Team Discussion",
+    type: "private-group",
+    participants: ["0", "1", "2"],
+    isPrivate: true
+  },
+  {
+    id: "public-group-1",
+    name: "General Discussion",
+    type: "public-group",
+    participants: [],
+    isPrivate: false
+  },
+  {
+    id: "private-1-2",
+    name: "Chat with Bob Smith",
+    type: "private-1-1",
+    participants: ["0", "2"],
+    isPrivate: true
+  },
+  {
+    id: "private-1-3",
+    name: "Chat with Carol Davis",
+    type: "private-1-1",
+    participants: ["0", "3"],
+    isPrivate: true
+  },
+  {
+    id: "public-group-2",
+    name: "Tech Enthusiasts",
+    type: "public-group",
+    participants: [],
+    isPrivate: false
+  },
+  {
+    id: "public-group-3",
+    name: "Art & Design",
+    type: "public-group",
+    participants: [],
+    isPrivate: false
+  },
+  {
+    id: "private-group-2",
+    name: "Family Chat",
+    type: "private-group",
+    participants: ["0", "1", "4", "5"],
+    isPrivate: true
+  }
+];
+var ChatRooms_default = chatRooms;
+
+// src/frontend/data/Subjects.js
+var subjects = [
+  {
+    id: "subject-1",
+    name: "Hiking",
+    description: "The activity of going for long walks in the countryside for pleasure.",
+    createdAt: Date.now() - 864e5
+  },
+  {
+    id: "subject-2",
+    name: "The Bible",
+    description: "The sacred scriptures of Christianity comprising the Old and New Testaments.",
+    createdAt: Date.now() - 1728e5
+  },
+  {
+    id: "subject-3",
+    name: "Pina Coladas and getting caught in the rain",
+    description: "A reference to the song 'Escape (The Pi\xF1a Colada Song)' by Rupert Holmes.",
+    createdAt: Date.now() - 2592e5
+  },
+  {
+    id: "subject-4",
+    name: "Artificial Intelligence",
+    description: "The theory and development of computer systems able to perform tasks normally requiring human intelligence.",
+    createdAt: Date.now() - 3456e5
+  },
+  {
+    id: "subject-5",
+    name: "Minimalist Design",
+    description: "A design style that uses pared-down design elements.",
+    createdAt: Date.now() - 432e6
+  },
+  {
+    id: "subject-6",
+    name: "Coffee Culture",
+    description: "The social atmosphere that depends heavily upon coffee, particularly as a social lubricant.",
+    createdAt: Date.now() - 5184e5
+  },
+  {
+    id: "subject-7",
+    name: "React Development",
+    description: "Building user interfaces using the React JavaScript library.",
+    createdAt: Date.now() - 6048e5
+  },
+  {
+    id: "subject-8",
+    name: "Travel Photography",
+    description: "The art of capturing images while traveling to different locations.",
+    createdAt: Date.now() - 6912e5
+  },
+  {
+    id: "subject-9",
+    name: "Yoga and Meditation",
+    description: "Practices for physical, mental, and spiritual well-being.",
+    createdAt: Date.now() - 7776e5
+  },
+  {
+    id: "subject-10",
+    name: "Sustainable Living",
+    description: "A lifestyle that attempts to reduce an individual's or society's use of the Earth's natural resources.",
+    createdAt: Date.now() - 864e6
+  }
+];
+var Subjects_default = subjects;
+
 // src/frontend/data/InitDb.ts
 var InitDb = {
-  users: [
-    {
-      uid: "1",
-      name: "Alice Johnson",
-      aboutMe: "UX/UI designer with a love for minimalist design. Coffee enthusiast and amateur photographer.",
-      sexAssignedAtBirth: "Female",
-      birthdate: "1992-05-15",
-      genderIdentityMan: 10,
-      genderIdentityWoman: 90,
-      anatomicalSexMale: 5,
-      anatomicalSexFemale: 95,
-      sexuallyAttractedToMen: 60,
-      sexuallyAttractedToWomen: 40,
-      romanticallyAttractedToMen: 70,
-      romanticallyAttractedToWomen: 30
-    },
-    {
-      uid: "2",
-      name: "Bob Smith",
-      aboutMe: "Data scientist exploring AI and machine learning. Chess player and science fiction fan.",
-      sexAssignedAtBirth: "Male",
-      birthdate: "1988-11-23",
-      genderIdentityMan: 95,
-      genderIdentityWoman: 5,
-      anatomicalSexMale: 95,
-      anatomicalSexFemale: 5,
-      sexuallyAttractedToMen: 0,
-      sexuallyAttractedToWomen: 100,
-      romanticallyAttractedToMen: 0,
-      romanticallyAttractedToWomen: 100
-    },
-    {
-      uid: "3",
-      name: "Carol Davis",
-      aboutMe: "Frontend developer specializing in React. Love traveling and trying new cuisines.",
-      sexAssignedAtBirth: "Female",
-      genderIdentityMan: 50,
-      genderIdentityWoman: 50,
-      anatomicalSexMale: 20,
-      anatomicalSexFemale: 80,
-      sexuallyAttractedToMen: 80,
-      sexuallyAttractedToWomen: 80,
-      romanticallyAttractedToMen: 80,
-      romanticallyAttractedToWomen: 80
-    },
-    {
-      uid: "4",
-      name: "David Wilson",
-      aboutMe: "Backend engineer building scalable systems. Marathon runner and guitar player.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "5",
-      name: "Eva Brown",
-      aboutMe: "Product manager with a background in psychology. Passionate about user-centered design and team leadership.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "6",
-      name: "Frank Miller",
-      aboutMe: "DevOps engineer automating everything. Home brewer and craft beer enthusiast.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "7",
-      name: "Grace Lee",
-      aboutMe: "Mobile app developer creating iOS and Android apps. Yoga instructor and meditation practitioner.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "8",
-      name: "Henry Taylor",
-      aboutMe: "Cybersecurity expert protecting digital assets. Rock climber and outdoor adventurer.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "9",
-      name: "Ivy Chen",
-      aboutMe: "AI researcher working on natural language processing. Classical music lover and pianist.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "10",
-      name: "Jack Robinson",
-      aboutMe: "Cloud architect designing distributed systems. Father of two and weekend woodworker.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "11",
-      name: "Katherine Moore",
-      aboutMe: "Technical writer making complex topics accessible. Avid reader and aspiring novelist.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "12",
-      name: "Liam Anderson",
-      aboutMe: "Game developer creating immersive experiences. Board game collector and tabletop RPG enthusiast.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "13",
-      name: "Mia Thompson",
-      aboutMe: "Data analyst uncovering insights from data. Food blogger and cooking show addict.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "14",
-      name: "Noah Garcia",
-      aboutMe: "Blockchain developer building decentralized applications. Cryptocurrency investor and futurist.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "15",
-      name: "Olivia Martinez",
-      aboutMe: "Full-stack developer with a passion for open source. Volunteer teacher and community organizer.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "16",
-      name: "Peter White",
-      aboutMe: "QA engineer ensuring software quality. Movie buff and amateur film critic.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "17",
-      name: "Quinn Harris",
-      aboutMe: "Startup founder building the next big thing. Minimalist and productivity geek.",
-      sexAssignedAtBirth: "Prefer not to say"
-    },
-    {
-      uid: "18",
-      name: "Rachel Clark",
-      aboutMe: "Digital marketer driving growth strategies. Travel photographer and adventure seeker.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "19",
-      name: "Samuel Lewis",
-      aboutMe: "Systems administrator keeping everything running. Home automation enthusiast and smart home builder.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "20",
-      name: "Tina Walker",
-      aboutMe: "UI developer creating beautiful interfaces. Watercolor artist and gallery visitor.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "21",
-      name: "Uma Hall",
-      aboutMe: "Machine learning engineer training models. Plant mom and urban gardener.",
-      sexAssignedAtBirth: "Intersex"
-    },
-    {
-      uid: "22",
-      name: "Victor Young",
-      aboutMe: "Database administrator optimizing queries. Sports fan and fantasy league commissioner.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "23",
-      name: "Wendy King",
-      aboutMe: "Technical project manager delivering on time. Marathon runner and fitness coach.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "24",
-      name: "Xavier Scott",
-      aboutMe: "Software consultant helping businesses scale. Public speaker and tech community leader.",
-      sexAssignedAtBirth: "Male"
-    },
-    {
-      uid: "25",
-      name: "Yvonne Green",
-      aboutMe: "Research scientist pushing boundaries. Science communicator and podcast host.",
-      sexAssignedAtBirth: "Female"
-    },
-    {
-      uid: "26",
-      name: "Zachary Adams",
-      aboutMe: "VR/AR developer creating immersive experiences. Sci-fi fan and space exploration enthusiast.",
-      sexAssignedAtBirth: "Male"
-    }
-  ],
-  relationships: [
-    // Add some initial relationships for testing
-    { fromUid: "0", toUid: "1", type: "follow" },
-    { fromUid: "1", toUid: "0", type: "follow" },
-    // Alice and current user are friends
-    { fromUid: "0", toUid: "2", type: "follow" },
-    // Current user follows Bob
-    { fromUid: "3", toUid: "0", type: "follow" },
-    // Carol follows current user
-    { fromUid: "0", toUid: "4", type: "block" },
-    // Current user blocks David
-    { fromUid: "5", toUid: "0", type: "block" },
-    // Eva blocks current user
-    // Add more relationships to create a rich social graph
-    { fromUid: "0", toUid: "6", type: "follow" },
-    { fromUid: "7", toUid: "0", type: "follow" },
-    { fromUid: "0", toUid: "8", type: "follow" },
-    { fromUid: "9", toUid: "0", type: "follow" },
-    { fromUid: "10", toUid: "0", type: "follow" },
-    { fromUid: "0", toUid: "11", type: "follow" },
-    { fromUid: "12", toUid: "0", type: "follow" },
-    { fromUid: "0", toUid: "13", type: "follow" },
-    { fromUid: "14", toUid: "0", type: "follow" },
-    // Add relationships between other users
-    { fromUid: "1", toUid: "2", type: "follow" },
-    { fromUid: "2", toUid: "1", type: "follow" },
-    { fromUid: "1", toUid: "3", type: "follow" },
-    { fromUid: "3", toUid: "1", type: "follow" },
-    { fromUid: "4", toUid: "5", type: "follow" },
-    { fromUid: "6", toUid: "7", type: "follow" },
-    { fromUid: "7", toUid: "6", type: "follow" },
-    { fromUid: "8", toUid: "9", type: "follow" },
-    { fromUid: "9", toUid: "8", type: "follow" },
-    { fromUid: "10", toUid: "11", type: "follow" },
-    { fromUid: "11", toUid: "10", type: "follow" },
-    { fromUid: "12", toUid: "13", type: "follow" },
-    { fromUid: "13", toUid: "12", type: "follow" },
-    { fromUid: "14", toUid: "15", type: "follow" },
-    { fromUid: "15", toUid: "14", type: "follow" }
-  ],
-  chatRooms: [
-    {
-      id: "private-1-0",
-      name: "Chat with Alice Johnson",
-      type: "private-1-1",
-      participants: ["0", "1"],
-      isPrivate: true
-    },
-    {
-      id: "private-group-1",
-      name: "Team Discussion",
-      type: "private-group",
-      participants: ["0", "1", "2"],
-      isPrivate: true
-    },
-    {
-      id: "public-group-1",
-      name: "General Discussion",
-      type: "public-group",
-      participants: [],
-      isPrivate: false
-    },
-    {
-      id: "private-1-2",
-      name: "Chat with Bob Smith",
-      type: "private-1-1",
-      participants: ["0", "2"],
-      isPrivate: true
-    },
-    {
-      id: "private-1-3",
-      name: "Chat with Carol Davis",
-      type: "private-1-1",
-      participants: ["0", "3"],
-      isPrivate: true
-    },
-    {
-      id: "public-group-2",
-      name: "Tech Enthusiasts",
-      type: "public-group",
-      participants: [],
-      isPrivate: false
-    },
-    {
-      id: "public-group-3",
-      name: "Art & Design",
-      type: "public-group",
-      participants: [],
-      isPrivate: false
-    },
-    {
-      id: "private-group-2",
-      name: "Family Chat",
-      type: "private-group",
-      participants: ["0", "1", "4", "5"],
-      isPrivate: true
-    }
-  ],
+  users: Users_default,
+  relationships: Relationships_default,
+  chatRooms: ChatRooms_default,
   posts: Posts_default,
-  subjects: [
-    {
-      id: "subject-1",
-      name: "Hiking",
-      description: "The activity of going for long walks in the countryside for pleasure.",
-      createdAt: Date.now() - 864e5
-    },
-    {
-      id: "subject-2",
-      name: "The Bible",
-      description: "The sacred scriptures of Christianity comprising the Old and New Testaments.",
-      createdAt: Date.now() - 1728e5
-    },
-    {
-      id: "subject-3",
-      name: "Pina Coladas and getting caught in the rain",
-      description: "A reference to the song 'Escape (The Pi\xF1a Colada Song)' by Rupert Holmes.",
-      createdAt: Date.now() - 2592e5
-    },
-    {
-      id: "subject-4",
-      name: "Artificial Intelligence",
-      description: "The theory and development of computer systems able to perform tasks normally requiring human intelligence.",
-      createdAt: Date.now() - 3456e5
-    },
-    {
-      id: "subject-5",
-      name: "Minimalist Design",
-      description: "A design style that uses pared-down design elements.",
-      createdAt: Date.now() - 432e6
-    },
-    {
-      id: "subject-6",
-      name: "Coffee Culture",
-      description: "The social atmosphere that depends heavily upon coffee, particularly as a social lubricant.",
-      createdAt: Date.now() - 5184e5
-    },
-    {
-      id: "subject-7",
-      name: "React Development",
-      description: "Building user interfaces using the React JavaScript library.",
-      createdAt: Date.now() - 6048e5
-    },
-    {
-      id: "subject-8",
-      name: "Travel Photography",
-      description: "The art of capturing images while traveling to different locations.",
-      createdAt: Date.now() - 6912e5
-    },
-    {
-      id: "subject-9",
-      name: "Yoga and Meditation",
-      description: "Practices for physical, mental, and spiritual well-being.",
-      createdAt: Date.now() - 7776e5
-    },
-    {
-      id: "subject-10",
-      name: "Sustainable Living",
-      description: "A lifestyle that attempts to reduce an individual's or society's use of the Earth's natural resources.",
-      createdAt: Date.now() - 864e6
-    }
-  ]
+  subjects: Subjects_default
 };
 
 // src/frontend/data/BackendUtils.ts
@@ -28580,8 +28596,8 @@ var getRelationship = (state, fromUid, toUid) => {
     return "none";
   }
 };
-var filterRelationships = (relationships, fromUid, toUid, type) => {
-  return relationships.filter(
+var filterRelationships = (relationships2, fromUid, toUid, type) => {
+  return relationships2.filter(
     (r) => !(r.fromUid === fromUid && r.toUid === toUid && r.type === type)
   );
 };
@@ -28943,7 +28959,7 @@ var getPosts = (state, context4, room = null, profileUserUid = null) => {
 // src/frontend/data/FakeBackend.ts
 var FakeBackend = class {
   constructor() {
-    const users = InitDb.users.map((user) => ({
+    const users2 = InitDb.users.map((user) => ({
       ...user,
       aboutMe: user.aboutMe || "This user hasn't written an about me yet.",
       sexAssignedAtBirth: user.sexAssignedAtBirth || "Not specified",
@@ -28986,7 +29002,7 @@ var FakeBackend = class {
         // Traffic (not in subjects, will show as Unknown)
       ]
     };
-    const allUsers = [...users, currentUser];
+    const allUsers = [...users2, currentUser];
     store.dispatch(updateUsers(allUsers));
     store.dispatch(updateCurrentUser(currentUser));
     store.dispatch(updateRelationships(InitDb.relationships));
@@ -29261,7 +29277,7 @@ var FakeBackend = class {
 var backend = new FakeBackend();
 var BackendContext = import_react.default.createContext(backend);
 
-// src/frontend/contexts/BaseRouteContext.tsx
+// src/frontend/BaseRouteContext.tsx
 var import_react2 = __toESM(require_react(), 1);
 var import_jsx_runtime = __toESM(require_jsx_runtime(), 1);
 var BaseRouteContext = (0, import_react2.createContext)(void 0);
@@ -29279,7 +29295,7 @@ var BaseRouteProvider = ({
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseRouteContext.Provider, { value: { baseRoute }, children });
 };
 
-// src/frontend/contexts/DBContext.tsx
+// src/frontend/data/DBContext.tsx
 var import_react3 = __toESM(require_react(), 1);
 
 // node_modules/reselect/dist/reselect.mjs
@@ -29607,7 +29623,7 @@ var getUserRatings2 = (state) => state.userRatings;
 var getSubjects = (state) => state.subjects;
 var selectUsers = createSelector(
   [getUsers],
-  (users) => users
+  (users2) => users2
 );
 var selectCurrentUser = createSelector(
   [getCurrentUser],
@@ -29615,11 +29631,11 @@ var selectCurrentUser = createSelector(
 );
 var selectRelationships = createSelector(
   [getRelationships],
-  (relationships) => relationships
+  (relationships2) => relationships2
 );
 var selectChatRooms = createSelector(
   [getChatRooms],
-  (chatRooms) => chatRooms
+  (chatRooms2) => chatRooms2
 );
 var selectPosts = createSelector(
   [getPosts2],
@@ -29635,28 +29651,28 @@ var selectUserRatings = createSelector(
 );
 var selectSubjects = createSelector(
   [getSubjects],
-  (subjects) => subjects
+  (subjects2) => subjects2
 );
 var selectFriends = createSelector(
   [getCurrentUser, getRelationships, getUsers],
-  (currentUser, relationships, users) => {
+  (currentUser, relationships2, users2) => {
     if (!currentUser)
       return [];
-    const friendUids = relationships.filter((r) => r.fromUid === currentUser.uid && r.type === "follow").map((r) => r.toUid);
-    return users.filter((user) => friendUids.includes(user.uid));
+    const friendUids = relationships2.filter((r) => r.fromUid === currentUser.uid && r.type === "follow").map((r) => r.toUid);
+    return users2.filter((user) => friendUids.includes(user.uid));
   }
 );
 var selectBlockedUsers = createSelector(
   [getCurrentUser, getRelationships, getUsers],
-  (currentUser, relationships, users) => {
+  (currentUser, relationships2, users2) => {
     if (!currentUser)
       return [];
-    const blockedUids = relationships.filter((r) => r.fromUid === currentUser.uid && r.type === "block").map((r) => r.toUid);
-    return users.filter((user) => blockedUids.includes(user.uid));
+    const blockedUids = relationships2.filter((r) => r.fromUid === currentUser.uid && r.type === "block").map((r) => r.toUid);
+    return users2.filter((user) => blockedUids.includes(user.uid));
   }
 );
 
-// src/frontend/contexts/DBContext.tsx
+// src/frontend/data/DBContext.tsx
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var DBContext = (0, import_react3.createContext)(void 0);
 var useDB = () => {
@@ -29667,36 +29683,36 @@ var useDB = () => {
   return context4;
 };
 var DBProvider = ({ children }) => {
-  const users = useSelector(selectUsers);
+  const users2 = useSelector(selectUsers);
   const currentUser = useSelector(selectCurrentUser);
-  const relationships = useSelector(selectRelationships);
-  const chatRooms = useSelector(selectChatRooms);
+  const relationships2 = useSelector(selectRelationships);
+  const chatRooms2 = useSelector(selectChatRooms);
   const posts = useSelector(selectPosts);
   const likabilityScores = useSelector(selectLikabilityScores);
   const userRatings = useSelector(selectUserRatings);
-  const subjects = useSelector(selectSubjects);
+  const subjects2 = useSelector(selectSubjects);
   const friends = useSelector(selectFriends);
   const blockedUsers = useSelector(selectBlockedUsers);
   const contextValue = (0, import_react3.useMemo)(() => ({
-    users,
+    users: users2,
     currentUser,
-    relationships,
-    chatRooms,
+    relationships: relationships2,
+    chatRooms: chatRooms2,
     posts,
     likabilityScores,
     userRatings,
-    subjects,
+    subjects: subjects2,
     friends,
     blockedUsers
   }), [
-    users,
+    users2,
     currentUser,
-    relationships,
-    chatRooms,
+    relationships2,
+    chatRooms2,
     posts,
     likabilityScores,
     userRatings,
-    subjects,
+    subjects2,
     friends,
     blockedUsers
   ]);
@@ -34609,7 +34625,7 @@ function SubjectModal({ show, onHide, subject, currentUser }) {
   const backend2 = (0, import_react62.useContext)(BackendContext);
   const [userLoveHate, setUserLoveHate] = (0, import_react62.useState)(null);
   const [allLoveHates, setAllLoveHates] = (0, import_react62.useState)([]);
-  const [users, setUsers] = (0, import_react62.useState)([]);
+  const [users2, setUsers] = (0, import_react62.useState)([]);
   const displaySubject = subject || {
     id: "default-subject",
     name: "General Discussion",
@@ -37464,7 +37480,7 @@ function AboutModal({
   const [loveHateItems, setLoveHateItems] = (0, import_react71.useState)([]);
   const [newItemText, setNewItemText] = (0, import_react71.useState)("");
   const [newItemIsLove, setNewItemIsLove] = (0, import_react71.useState)(true);
-  const [subjects, setSubjects] = (0, import_react71.useState)([]);
+  const [subjects2, setSubjects] = (0, import_react71.useState)([]);
   const [filteredSubjects, setFilteredSubjects] = (0, import_react71.useState)([]);
   const [showSubjectDropdown, setShowSubjectDropdown] = (0, import_react71.useState)(false);
   (0, import_react71.useEffect)(() => {
@@ -37552,7 +37568,7 @@ function AboutModal({
       setShowSubjectDropdown(false);
       return;
     }
-    const filtered = subjects.filter(
+    const filtered = subjects2.filter(
       (subject) => subject.name.toLowerCase().includes(query.toLowerCase())
     );
     setFilteredSubjects(filtered);
@@ -38871,12 +38887,12 @@ var SubjectsInfo = () => {
 };
 
 // src/frontend/utils/subjectFilters.ts
-var filterSubjects = (subjects, searchTerm) => {
+var filterSubjects = (subjects2, searchTerm) => {
   if (!searchTerm.trim()) {
-    return subjects;
+    return subjects2;
   }
   const lowercasedTerm = searchTerm.toLowerCase();
-  return subjects.filter(
+  return subjects2.filter(
     (subject) => subject.name.toLowerCase().includes(lowercasedTerm) || subject.description && subject.description.toLowerCase().includes(lowercasedTerm)
   );
 };
@@ -38884,9 +38900,9 @@ var filterSubjects = (subjects, searchTerm) => {
 // src/frontend/UI/SubjectsList.tsx
 var import_jsx_runtime126 = __toESM(require_jsx_runtime(), 1);
 var SubjectsList = ({ onSubjectClick }) => {
-  const { subjects } = useDB();
+  const { subjects: subjects2 } = useDB();
   const [searchTerm, setSearchTerm] = (0, import_react77.useState)("");
-  const filteredSubjects = filterSubjects(subjects, searchTerm);
+  const filteredSubjects = filterSubjects(subjects2, searchTerm);
   const handleSubjectClick = (subject) => {
     if (onSubjectClick) {
       onSubjectClick(subject);
@@ -38934,7 +38950,7 @@ var MainContent = ({
   handleUserClick,
   postRefreshKey = 0
 }) => {
-  const { currentUser, chatRooms } = useDB();
+  const { currentUser, chatRooms: chatRooms2 } = useDB();
   const [searchResults, setSearchResults] = (0, import_react78.useState)([]);
   const handleSearch = (results) => {
     setSearchResults(results);
@@ -38999,7 +39015,7 @@ var MainContent = ({
         keySuffix: "recommendations"
       }
     ) }),
-    chatRooms.map((room) => /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
+    chatRooms2.map((room) => /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: true,
@@ -39352,18 +39368,18 @@ var import_react80 = __toESM(require_react(), 1);
 
 // src/frontend/hooks/useFilteredUsers.ts
 var import_react79 = __toESM(require_react(), 1);
-var useFilteredUsers = (users, currentUser) => {
+var useFilteredUsers = (users2, currentUser) => {
   const [filteredUsers, setFilteredUsers] = (0, import_react79.useState)([]);
   const backend2 = (0, import_react79.useContext)(BackendContext);
   (0, import_react79.useEffect)(() => {
     const filterUsers = async () => {
       if (!currentUser) {
-        setFilteredUsers(users);
+        setFilteredUsers(users2);
         return;
       }
       try {
         const filtered = await Promise.all(
-          users.map(async (userItem) => {
+          users2.map(async (userItem) => {
             const relationship = await backend2.getRelationship(currentUser.uid, userItem.uid);
             if (relationship === "blocked" || relationship === "blocked-by") {
               return null;
@@ -39374,17 +39390,17 @@ var useFilteredUsers = (users, currentUser) => {
         setFilteredUsers(filtered.filter(Boolean));
       } catch (error) {
         console.error("Error filtering users:", error);
-        setFilteredUsers(users);
+        setFilteredUsers(users2);
       }
     };
     filterUsers();
-  }, [backend2, users, currentUser]);
+  }, [backend2, users2, currentUser]);
   return filteredUsers;
 };
 
 // src/frontend/hooks/useFilteredChatRooms.ts
-var useFilteredChatRooms = (chatRooms, filteredUsers, currentUser) => {
-  return chatRooms.filter((room) => {
+var useFilteredChatRooms = (chatRooms2, filteredUsers, currentUser) => {
+  return chatRooms2.filter((room) => {
     if (room.type === "private-1-1") {
       const otherParticipant = room.participants.find((uid) => uid !== (currentUser?.uid || "0"));
       const isBlocked = !filteredUsers.some((user) => user.uid === otherParticipant);
@@ -39443,7 +39459,7 @@ var import_jsx_runtime132 = __toESM(require_jsx_runtime(), 1);
 var ActiveChats = ({
   isOpen,
   onToggle,
-  chatRooms,
+  chatRooms: chatRooms2,
   activeTab,
   onTabChange,
   onMouseEnter,
@@ -39467,7 +39483,7 @@ var ActiveChats = ({
         ]
       }
     ),
-    isOpen && chatRooms.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(
+    isOpen && chatRooms2.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(
       ChatRoomItem,
       {
         room,
@@ -39527,8 +39543,8 @@ var import_jsx_runtime134 = __toESM(require_jsx_runtime(), 1);
 var OnlineFriends = ({
   isOpen,
   onToggle,
-  users,
-  chatRooms,
+  users: users2,
+  chatRooms: chatRooms2,
   activeTab,
   onTabChange,
   onMouseEnter,
@@ -39536,7 +39552,7 @@ var OnlineFriends = ({
   currentUserId
 }) => {
   const getPrivateChatRoomId = (user) => {
-    const privateChatRoom = chatRooms.find(
+    const privateChatRoom = chatRooms2.find(
       (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
     );
     return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
@@ -39559,7 +39575,7 @@ var OnlineFriends = ({
         ]
       }
     ),
-    isOpen && users.slice(0, 4).map((user) => {
+    isOpen && users2.slice(0, 4).map((user) => {
       const roomId = getPrivateChatRoomId(user);
       return /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
         FriendItem,
@@ -39582,8 +39598,8 @@ var import_jsx_runtime135 = __toESM(require_jsx_runtime(), 1);
 var OfflineFriends = ({
   isOpen,
   onToggle,
-  users,
-  chatRooms,
+  users: users2,
+  chatRooms: chatRooms2,
   activeTab,
   onTabChange,
   onMouseEnter,
@@ -39591,7 +39607,7 @@ var OfflineFriends = ({
   currentUserId
 }) => {
   const getPrivateChatRoomId = (user) => {
-    const privateChatRoom = chatRooms.find(
+    const privateChatRoom = chatRooms2.find(
       (room) => room.type === "private-1-1" && room.participants.includes(user.uid)
     );
     return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
@@ -39614,7 +39630,7 @@ var OfflineFriends = ({
         ]
       }
     ),
-    isOpen && users.slice(4, 8).map((user) => {
+    isOpen && users2.slice(4, 8).map((user) => {
       const roomId = getPrivateChatRoomId(user);
       return /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
         FriendItem,
@@ -39641,10 +39657,10 @@ var RightSidebar = ({
   const [isActiveChatsOpen, setIsActiveChatsOpen] = (0, import_react80.useState)(true);
   const [isOnlineFriendsOpen, setIsOnlineFriendsOpen] = (0, import_react80.useState)(true);
   const [isOfflineFriendsOpen, setIsOfflineFriendsOpen] = (0, import_react80.useState)(true);
-  const { currentUser, chatRooms, users } = useDB();
-  const filteredUsers = useFilteredUsers(users, currentUser);
+  const { currentUser, chatRooms: chatRooms2, users: users2 } = useDB();
+  const filteredUsers = useFilteredUsers(users2, currentUser);
   const filteredChatRooms = useFilteredChatRooms(
-    chatRooms,
+    chatRooms2,
     filteredUsers,
     currentUser
   );
@@ -39693,7 +39709,7 @@ var RightSidebar = ({
             isOpen: isOnlineFriendsOpen,
             onToggle: () => setIsOnlineFriendsOpen(!isOnlineFriendsOpen),
             users: filteredUsers,
-            chatRooms,
+            chatRooms: chatRooms2,
             activeTab,
             onTabChange: setActiveTab,
             onMouseEnter: handleMouseEnter,
@@ -39707,7 +39723,7 @@ var RightSidebar = ({
             isOpen: isOfflineFriendsOpen,
             onToggle: () => setIsOfflineFriendsOpen(!isOfflineFriendsOpen),
             users: filteredUsers,
-            chatRooms,
+            chatRooms: chatRooms2,
             activeTab,
             onTabChange: setActiveTab,
             onMouseEnter: handleMouseEnter,

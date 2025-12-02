@@ -4,7 +4,7 @@ import { ChatWallTab } from "../components/MainContent/ChatWallTab";
 import { NeighborsTab } from "../components/MainContent/NeighborsTab";
 import { SearchTab } from "../components/MainContent/SearchTab";
 import { ChatRoom, User } from "../data/store";
-import { useDB } from "../contexts/DBContext";
+import { useDB } from "../data/DBContext";
 import { Settings } from "./Settings";
 import { SubjectsList } from "./SubjectsList";
 
