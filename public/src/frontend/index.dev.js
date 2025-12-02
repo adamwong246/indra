@@ -36284,7 +36284,7 @@ var import_react74 = __toESM(require_react(), 1);
 // src/frontend/UI/UserMetrics/UserMetricsModal.tsx
 var import_react69 = __toESM(require_react(), 1);
 
-// src/frontend/services/ratingService.ts
+// src/frontend/utils/ratingService.ts
 var RatingService = class {
   constructor(backend2) {
     this.backend = backend2;

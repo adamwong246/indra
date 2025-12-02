@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { RatingService, UserRatings } from '../services/ratingService';
+import { RatingService, UserRatings } from '../utils/ratingService';
 
 export function useRatingUpdater(
     service: RatingService,

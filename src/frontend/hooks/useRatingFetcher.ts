@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { RatingService, Rating } from '../services/ratingService';
+import { RatingService, Rating } from '../utils/ratingService';
 import { useRatingState } from './useRatingState';
 
 export function useRatingFetcher(service: RatingService, currentUser: any, targetUser: any, show: boolean) {

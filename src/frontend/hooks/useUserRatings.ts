@@ -1,4 +1,4 @@
-import { RatingService } from '../services/ratingService';
+import { RatingService } from '../utils/ratingService';
 import { useRatingFetcher } from './useRatingFetcher';
 import { useRatingUpdater } from './useRatingUpdater';
 

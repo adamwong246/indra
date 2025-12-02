@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { UserRatings } from '../services/ratingService';
+import { UserRatings } from '../utils/ratingService';
 
 export function useRatingState(initialRatings: UserRatings = {
     isWhoTheySay: null,
