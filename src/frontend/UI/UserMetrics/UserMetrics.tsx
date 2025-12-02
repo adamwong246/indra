@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { BackendContext } from '../../Backend.js';
-import { BaseColor } from '../../style.js';
+import { BaseColor } from '../../style/style.js';
 import { useUserRatings } from '../../hooks/useUserRatings.js';
 import { RatingQuestion } from './RatingQuestion.jsx';
 

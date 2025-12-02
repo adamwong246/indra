@@ -2,7 +2,7 @@ import React, { useState, useContext, useEffect } from 'react';
 import { Modal, Button } from 'react-bootstrap';
 import { BackendContext } from '../Backend.js';
 
-import { BaseColor } from "../style.js"
+import { BaseColor } from "../style/style.js"
 
 export function SubjectModal({ show, onHide, subject, currentUser }) {
     const backend = useContext(BackendContext);

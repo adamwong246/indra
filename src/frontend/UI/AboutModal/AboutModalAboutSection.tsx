@@ -1,6 +1,6 @@
 import React from "react";
 import { Form, Button } from "react-bootstrap";
-import { BaseColor } from "../../style.js";
+import { BaseColor } from "../../style/style.js";
 
 interface AboutModalAboutSectionProps {
   isEditing: boolean;

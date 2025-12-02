@@ -1,6 +1,6 @@
 import React from "react";
 import { Col } from "react-bootstrap";
-import "../index.css";
+import "../style/index.css";
 import { RightSidebar } from "./RightSidebar";
 
 export const RightColumn = ({

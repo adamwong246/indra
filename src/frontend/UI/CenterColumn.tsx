@@ -1,9 +1,9 @@
 import React from "react";
 import { Col } from "react-bootstrap";
-import { HorizontalNav } from "./HorizontalNav";
-import "../index.css";
-import { MainContent } from "./MainContent";
 import { User } from "../data/store";
+import "../style/index.css";
+import { HorizontalNav } from "./HorizontalNav";
+import { MainContent } from "./MainContent";
 
 export const CenterColumn = ({
   activeTab,
@@ -12,8 +12,7 @@ export const CenterColumn = ({
   handleUserClick,
   profileUser,
   setActiveTab,
-}: 
-{
+}: {
   activeTab: string;
   focusedSubject: string | null;
   handleMyProfileClick: () => unknown;

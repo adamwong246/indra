@@ -1,6 +1,6 @@
 import React from "react";
 import { Modal, Button } from "react-bootstrap";
-import { BaseColor } from "../../style.js";
+import { BaseColor } from "../../style/style.js";
 
 interface AboutModalHeaderProps {
   user: any;

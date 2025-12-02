@@ -1,6 +1,6 @@
 import React from "react";
 import { Form } from "react-bootstrap";
-import { BaseColor } from "../../style.js";
+import { BaseColor } from "../../style/style.js";
 import { GenderIdentitySquare } from "../GenderIdentitySquare.jsx";
 
 interface AboutModalGenderInfoProps {

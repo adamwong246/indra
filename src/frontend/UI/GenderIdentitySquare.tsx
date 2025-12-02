@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 
-import { BaseColor } from "../style.js";
+import { BaseColor } from "../style/style.js";
 
 export function GenderIdentitySquare({
   manValue = 50,

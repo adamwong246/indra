@@ -5,7 +5,7 @@ import { CenterColumn } from "./UI/CenterColumn";
 import { LeftColumn } from "./UI/LeftColumn";
 import { RightColumn } from "./UI/RightColunm";
 import { User } from "./data/store";
-import "./style";
+import "./style/style";
 
 export function IndraApp() {
   const [activeTab, setActiveTab] = useState("profile");

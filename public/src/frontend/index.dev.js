@@ -2432,7 +2432,7 @@ var require_react_dom_development = __commonJS({
         var HostPortal = 4;
         var HostComponent = 5;
         var HostText = 6;
-        var Fragment12 = 7;
+        var Fragment16 = 7;
         var Mode = 8;
         var ContextConsumer = 9;
         var ContextProvider = 10;
@@ -3588,7 +3588,7 @@ var require_react_dom_development = __commonJS({
               return "DehydratedFragment";
             case ForwardRef2:
               return getWrappedName$1(type, type.render, "ForwardRef");
-            case Fragment12:
+            case Fragment16:
               return "Fragment";
             case HostComponent:
               return type;
@@ -13259,7 +13259,7 @@ var require_react_dom_development = __commonJS({
             }
           }
           function updateFragment2(returnFiber, current2, fragment, lanes, key) {
-            if (current2 === null || current2.tag !== Fragment12) {
+            if (current2 === null || current2.tag !== Fragment16) {
               var created = createFiberFromFragment(fragment, returnFiber.mode, lanes, key);
               created.return = returnFiber;
               return created;
@@ -13662,7 +13662,7 @@ var require_react_dom_development = __commonJS({
               if (child.key === key) {
                 var elementType = element.type;
                 if (elementType === REACT_FRAGMENT_TYPE) {
-                  if (child.tag === Fragment12) {
+                  if (child.tag === Fragment16) {
                     deleteRemainingChildren(returnFiber, child.sibling);
                     var existing = useFiber(child, element.props.children);
                     existing.return = returnFiber;
@@ -17837,7 +17837,7 @@ var require_react_dom_development = __commonJS({
               var _resolvedProps2 = workInProgress2.elementType === type ? _unresolvedProps2 : resolveDefaultProps(type, _unresolvedProps2);
               return updateForwardRef(current2, workInProgress2, type, _resolvedProps2, renderLanes2);
             }
-            case Fragment12:
+            case Fragment16:
               return updateFragment(current2, workInProgress2, renderLanes2);
             case Mode:
               return updateMode(current2, workInProgress2, renderLanes2);
@@ -18110,7 +18110,7 @@ var require_react_dom_development = __commonJS({
             case SimpleMemoComponent:
             case FunctionComponent:
             case ForwardRef2:
-            case Fragment12:
+            case Fragment16:
             case Mode:
             case Profiler:
             case ContextConsumer:
@@ -22369,7 +22369,7 @@ var require_react_dom_development = __commonJS({
           return fiber;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
-          var fiber = createFiber(Fragment12, elements, key, mode);
+          var fiber = createFiber(Fragment16, elements, key, mode);
           fiber.lanes = lanes;
           return fiber;
         }
@@ -24454,11 +24454,11 @@ var require_react_jsx_runtime_development = __commonJS({
             return jsxWithValidation(type, props, key, false);
           }
         }
-        var jsx74 = jsxWithValidationDynamic;
-        var jsxs60 = jsxWithValidationStatic;
+        var jsx84 = jsxWithValidationDynamic;
+        var jsxs67 = jsxWithValidationStatic;
         exports.Fragment = REACT_FRAGMENT_TYPE;
-        exports.jsx = jsx74;
-        exports.jsxs = jsxs60;
+        exports.jsx = jsx84;
+        exports.jsxs = jsxs67;
       })();
     }
   }
@@ -24639,7 +24639,7 @@ var require_react_is_development = __commonJS({
         var ContextProvider = REACT_PROVIDER_TYPE;
         var Element2 = REACT_ELEMENT_TYPE;
         var ForwardRef2 = REACT_FORWARD_REF_TYPE2;
-        var Fragment12 = REACT_FRAGMENT_TYPE;
+        var Fragment16 = REACT_FRAGMENT_TYPE;
         var Lazy = REACT_LAZY_TYPE;
         var Memo2 = REACT_MEMO_TYPE2;
         var Portal = REACT_PORTAL_TYPE;
@@ -24698,7 +24698,7 @@ var require_react_is_development = __commonJS({
         exports.ContextProvider = ContextProvider;
         exports.Element = Element2;
         exports.ForwardRef = ForwardRef2;
-        exports.Fragment = Fragment12;
+        exports.Fragment = Fragment16;
         exports.Lazy = Lazy;
         exports.Memo = Memo2;
         exports.Portal = Portal;
@@ -29279,7 +29279,7 @@ var BaseRouteProvider = ({
   return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseRouteContext.Provider, { value: { baseRoute }, children });
 };
 
-// src/frontend/DBContext.tsx
+// src/frontend/contexts/DBContext.tsx
 var import_react3 = __toESM(require_react(), 1);
 
 // node_modules/reselect/dist/reselect.mjs
@@ -29656,7 +29656,7 @@ var selectBlockedUsers = createSelector(
   }
 );
 
-// src/frontend/DBContext.tsx
+// src/frontend/contexts/DBContext.tsx
 var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
 var DBContext = (0, import_react3.createContext)(void 0);
 var useDB = () => {
@@ -33956,7 +33956,7 @@ var Tab_default = Object.assign(Tab, {
   Pane: TabPane_default
 });
 
-// src/frontend/style.ts
+// src/frontend/style/style.ts
 var BaseColor = "#4A154B";
 
 // src/frontend/components/HorizontalNav/NavButton.tsx
@@ -34117,9 +34117,24 @@ function usePosts(context4, room, profileUser = null) {
       try {
         if (context4 === "profile") {
           const profileUserUid = profileUser?.uid || null;
-          const backendPosts = await backend2.getPosts(context4, room, profileUserUid);
+          const backendPosts = await backend2.getPosts(
+            context4,
+            room,
+            profileUserUid
+          );
           setPosts(backendPosts);
-        } else if (["feed", "recommendations", "notifications", "popular", "chat", "search", "friends", "blocked", "following", "followers"].includes(context4)) {
+        } else if ([
+          "feed",
+          "recommendations",
+          "notifications",
+          "popular",
+          "chat",
+          "search",
+          "friends",
+          "blocked",
+          "following",
+          "followers"
+        ].includes(context4)) {
           const backendPosts = await backend2.getPosts(context4, room);
           setPosts(backendPosts);
         } else {
@@ -34152,7 +34167,13 @@ function usePosts(context4, room, profileUser = null) {
         default:
           postType = "feed";
       }
-      const newPost = await backend2.addPost(targetUid, content, postType, room, parentId);
+      const newPost = await backend2.addPost(
+        targetUid,
+        content,
+        postType,
+        room,
+        parentId
+      );
       const formattedPost = {
         id: newPost.id,
         uid: newPost.uid,
@@ -34164,7 +34185,11 @@ function usePosts(context4, room, profileUser = null) {
         type: newPost.type,
         parentId: newPost.parentId
       };
-      const backendPosts = await backend2.getPosts(context4, room, profileUser?.uid);
+      const backendPosts = await backend2.getPosts(
+        context4,
+        room,
+        profileUser?.uid
+      );
       setPosts(backendPosts);
     } catch (error) {
       console.error("Error adding post:", error);
@@ -34216,7 +34241,14 @@ function usePosts(context4, room, profileUser = null) {
   const sortPostsHook = (posts2, scrollDirection) => {
     return sortPosts(posts2, scrollDirection);
   };
-  return { posts, setPosts, addPost: addPost2, sortPosts: sortPostsHook, searchPosts: searchPosts2, isLoading };
+  return {
+    posts,
+    setPosts,
+    addPost: addPost2,
+    sortPosts: sortPostsHook,
+    searchPosts: searchPosts2,
+    isLoading
+  };
 }
 
 // src/frontend/UI/LikabilityModal.tsx
@@ -34225,7 +34257,7 @@ var import_react61 = __toESM(require_react(), 1);
 // src/frontend/UI/LikabilitySection.tsx
 var import_jsx_runtime69 = __toESM(require_jsx_runtime(), 1);
 function LikabilitySection({
-  averageLikability: averageLikability2,
+  averageLikability,
   score,
   onScoreChange,
   scoreMessage,
@@ -34239,7 +34271,7 @@ function LikabilitySection({
       color,
       margin: "10px 0"
     }, children: [
-      averageLikability2,
+      averageLikability,
       "/100"
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime69.jsx)("div", { style: {
@@ -34254,7 +34286,7 @@ function LikabilitySection({
         style: {
           height: "100%",
           backgroundColor: color,
-          width: `${averageLikability2}%`,
+          width: `${averageLikability}%`,
           transition: "width 0.3s ease"
         }
       }
@@ -34406,7 +34438,7 @@ function ActionButtons({
 // src/frontend/UI/LikabilityModal.tsx
 var import_jsx_runtime73 = __toESM(require_jsx_runtime(), 1);
 function LikabilityModal({
-  averageLikability: averageLikability2,
+  averageLikability,
   onHide,
   postId,
   setAverageLikability,
@@ -34480,11 +34512,11 @@ function LikabilityModal({
         /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
           LikabilitySection,
           {
-            averageLikability: averageLikability2,
+            averageLikability,
             score,
             onScoreChange: (e) => setScore(parseInt(e.target.value)),
-            scoreMessage: getLikabilityMessage(averageLikability2),
-            color: getMetricColor(averageLikability2)
+            scoreMessage: getLikabilityMessage(averageLikability),
+            color: getMetricColor(averageLikability)
           }
         ),
         /* @__PURE__ */ (0, import_jsx_runtime73.jsx)(
@@ -34865,10 +34897,10 @@ function useChatWall({
   const [focusedPostId, setFocusedPostId] = (0, import_react63.useState)(null);
   const [focusedPost, setFocusedPost] = (0, import_react63.useState)(null);
   const [postHierarchy, setPostHierarchy] = (0, import_react63.useState)([]);
-  const [showLikabilityModal, setShowLikabilityModal2] = (0, import_react63.useState)(false);
+  const [showLikabilityModal, setShowLikabilityModal] = (0, import_react63.useState)(false);
   const [showSubjectModal, setShowSubjectModal] = (0, import_react63.useState)(false);
   const [userLikabilityScore, setUserLikabilityScore] = (0, import_react63.useState)(null);
-  const [averageLikability2, setAverageLikability] = (0, import_react63.useState)(0);
+  const [averageLikability, setAverageLikability] = (0, import_react63.useState)(0);
   const [currentUser, setCurrentUser] = (0, import_react63.useState)(null);
   const backend2 = (0, import_react63.useContext)(BackendContext);
   const shouldAutoScrollRef = (0, import_react63.useRef)(true);
@@ -34926,12 +34958,12 @@ function useChatWall({
     postHierarchy,
     setPostHierarchy,
     showLikabilityModal,
-    setShowLikabilityModal: setShowLikabilityModal2,
+    setShowLikabilityModal,
     showSubjectModal,
     setShowSubjectModal,
     userLikabilityScore,
     setUserLikabilityScore,
-    averageLikability: averageLikability2,
+    averageLikability,
     setAverageLikability,
     currentUser,
     setCurrentUser,
@@ -35193,9 +35225,810 @@ function FocusedPostBanner({
   ] });
 }
 
-// src/frontend/Post.tsx
+// src/frontend/UI/Post/Post.tsx
 var import_react65 = __toESM(require_react(), 1);
+
+// src/frontend/UI/Post/PostStyles.ts
+function getPostStyle(context4, post) {
+  if (context4 === "notifications") {
+    let backgroundColor = "#f8f9fa";
+    let borderColor = "#e9ecef";
+    if (post.subtype === "like") {
+      backgroundColor = "#fff3cd";
+      borderColor = "#ffeaa7";
+    } else if (post.subtype === "follow") {
+      backgroundColor = "#d1ecf1";
+      borderColor = "#bee5eb";
+    } else if (post.subtype === "comment") {
+      backgroundColor = "#d4edda";
+      borderColor = "#c3e6cb";
+    } else if (post.subtype === "trending") {
+      backgroundColor = "#f8d7da";
+      borderColor = "#f5c6cb";
+    } else if (post.subtype === "mention") {
+      backgroundColor = "#e2e3e5";
+      borderColor = "#d6d8db";
+    } else if (post.subtype === "digest") {
+      backgroundColor = "#cce7ff";
+      borderColor = "#b3d9ff";
+    } else if (post.subtype === "event") {
+      backgroundColor = "#fff0f6";
+      borderColor = "#ffdeeb";
+    } else if (post.subtype === "friend_joined") {
+      backgroundColor = "#f0f8ff";
+      borderColor = "#e1f5fe";
+    }
+    return {
+      margin: "10px 0",
+      padding: "15px",
+      borderRadius: "8px",
+      backgroundColor,
+      maxWidth: "100%",
+      border: `1px solid ${borderColor}`
+    };
+  } else if (context4 === "friends" || context4 === "blocked" || context4 === "following") {
+    return {
+      margin: "10px 0",
+      padding: "15px",
+      borderRadius: "8px",
+      backgroundColor: "#f8f9fa",
+      maxWidth: "100%",
+      border: "1px solid #e9ecef"
+    };
+  } else if (context4 === "profile" || context4 === "search") {
+    return {
+      margin: "10px 0",
+      padding: "10px",
+      borderRadius: "8px",
+      backgroundColor: "#f5f5f5",
+      maxWidth: "100%"
+    };
+  } else if (context4 === "feed") {
+    return {
+      margin: "10px 0",
+      padding: "10px",
+      borderRadius: "8px",
+      backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
+      alignSelf: post.user === "You" ? "flex-end" : "flex-start",
+      maxWidth: "70%",
+      marginLeft: post.user === "You" ? "auto" : "0",
+      marginRight: post.user === "You" ? "0" : "auto"
+    };
+  } else if (context4 === "recommendations") {
+    return {
+      margin: "10px 0",
+      padding: "15px",
+      borderRadius: "8px",
+      backgroundColor: "#f0f8ff",
+      maxWidth: "100%",
+      border: "1px solid #d1ecf1"
+    };
+  } else {
+    return {
+      margin: "10px 0",
+      padding: "10px",
+      borderRadius: "8px",
+      backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
+      alignSelf: post.user === "You" ? "flex-end" : "flex-start",
+      maxWidth: "70%",
+      marginLeft: post.user === "You" ? "auto" : "0",
+      marginRight: post.user === "You" ? "0" : "auto"
+    };
+  }
+}
+
+// src/frontend/UI/Post/PostRelationship.tsx
 var import_jsx_runtime83 = __toESM(require_jsx_runtime(), 1);
+function PostRelationship({
+  currentUser,
+  post,
+  context: context4,
+  relationship,
+  onRelationshipAction
+}) {
+  if (!currentUser || post.uid === currentUser.uid || post.uid === "system" || context4 !== "friends" && context4 !== "blocked" && context4 !== "following")
+    return null;
+  switch (relationship) {
+    case "none":
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("follow"),
+            style: {
+              marginRight: "5px",
+              fontSize: "12px",
+              padding: "5px 10px"
+            },
+            children: "Follow"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("block"),
+            style: { fontSize: "12px", padding: "5px 10px" },
+            children: "Block"
+          }
+        )
+      ] });
+    case "following":
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "span",
+          {
+            style: { fontSize: "12px", color: "#666", marginRight: "10px" },
+            children: "Following"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("unfollow"),
+            style: { fontSize: "12px", padding: "5px 10px" },
+            children: "Unfollow"
+          }
+        )
+      ] });
+    case "followed-by":
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "span",
+          {
+            style: { fontSize: "12px", color: "#666", marginRight: "10px" },
+            children: "Follows you"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("follow"),
+            style: {
+              marginRight: "5px",
+              fontSize: "12px",
+              padding: "5px 10px"
+            },
+            children: "Follow back"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("block"),
+            style: { fontSize: "12px", padding: "5px 10px" },
+            children: "Block"
+          }
+        )
+      ] });
+    case "friends":
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "span",
+          {
+            style: { fontSize: "12px", color: "#666", marginRight: "10px" },
+            children: "Friends"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("unfollow"),
+            style: { fontSize: "12px", padding: "5px 10px" },
+            children: "Unfriend"
+          }
+        )
+      ] });
+    case "blocked":
+      return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "span",
+          {
+            style: { fontSize: "12px", color: "#666", marginRight: "10px" },
+            children: "Blocked"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
+          "button",
+          {
+            onClick: () => onRelationshipAction("unblock"),
+            style: { fontSize: "12px", padding: "5px 10px" },
+            children: "Unblock"
+          }
+        )
+      ] });
+    default:
+      return null;
+  }
+}
+
+// src/frontend/UI/Post/PostReplyButton.tsx
+var import_jsx_runtime84 = __toESM(require_jsx_runtime(), 1);
+function PostReplyButton({ onClick }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+    "div",
+    {
+      style: {
+        display: "flex",
+        justifyContent: "flex-end",
+        marginBottom: "5px"
+      },
+      children: /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+        "button",
+        {
+          onClick,
+          style: {
+            fontSize: "12px",
+            padding: "2px 8px",
+            backgroundColor: "transparent",
+            border: "1px solid #ddd",
+            borderRadius: "4px",
+            cursor: "pointer"
+          },
+          children: "Reply"
+        }
+      )
+    }
+  );
+}
+
+// src/frontend/UI/Post/PostAvatar.tsx
+var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
+function PostAvatar({ context: context4, onClick, content, cursorType = "default" }) {
+  const getAvatarStyle = (context5) => {
+    const baseStyle = {
+      borderRadius: "50%",
+      backgroundColor: BaseColor,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      color: "white",
+      fontWeight: "bold",
+      flexShrink: 0,
+      cursor: cursorType
+    };
+    switch (context5) {
+      case "notifications":
+        return {
+          ...baseStyle,
+          width: "32px",
+          height: "32px",
+          marginRight: "12px",
+          fontSize: "14px"
+        };
+      case "friends":
+        return {
+          ...baseStyle,
+          width: "48px",
+          height: "48px",
+          marginRight: "15px",
+          fontSize: "18px"
+        };
+      case "profile":
+      case "search":
+      case "recommendations":
+        return {
+          ...baseStyle,
+          width: "32px",
+          height: "32px",
+          marginRight: "10px",
+          fontSize: "14px"
+        };
+      default:
+        return baseStyle;
+    }
+  };
+  const style2 = getAvatarStyle(context4);
+  return /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: style2, onClick, children: content });
+}
+
+// src/frontend/UI/Post/PostContextRenderers/NotificationRenderer.tsx
+var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
+function NotificationRenderer({ post, onUserClick }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { display: "flex", alignItems: "flex-start" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(
+      PostAvatar,
+      {
+        context: "notifications",
+        onClick: onUserClick,
+        content: post.user.charAt(0),
+        cursorType: onUserClick && post.uid ? "pointer" : "default"
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)("div", { style: { flex: 1 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsxs)(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center"
+          },
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(
+              "strong",
+              {
+                style: {
+                  fontSize: "14px",
+                  cursor: onUserClick && post.uid ? "pointer" : "default",
+                  textDecoration: onUserClick && post.uid ? "underline" : "none"
+                },
+                onClick: onUserClick,
+                children: post.user
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime86.jsx)(
+        "div",
+        {
+          style: {
+            fontSize: "14px",
+            color: "#495057",
+            lineHeight: "1.4",
+            marginTop: "4px"
+          },
+          children: post.content
+        }
+      )
+    ] })
+  ] });
+}
+
+// src/frontend/UI/Post/PostContextRenderers/FriendsRenderer.tsx
+var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
+function FriendsRenderer({ post, onUserClick }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
+    "div",
+    {
+      style: {
+        display: "flex",
+        alignItems: "flex-start",
+        marginBottom: "10px"
+      },
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
+          PostAvatar,
+          {
+            context: "friends",
+            onClick: onUserClick,
+            content: post.user.charAt(0),
+            cursorType: onUserClick && post.uid ? "pointer" : "default"
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { flex: 1 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
+            "div",
+            {
+              style: {
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center"
+              },
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
+                  "strong",
+                  {
+                    style: {
+                      fontSize: "16px",
+                      cursor: onUserClick && post.uid ? "pointer" : "default",
+                      textDecoration: onUserClick && post.uid ? "underline" : "none"
+                    },
+                    onClick: onUserClick,
+                    children: post.user
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
+                  "div",
+                  {
+                    style: {
+                      fontSize: "12px",
+                      color: post.time === "Online" ? "#28a745" : "#666",
+                      fontWeight: post.time === "Online" ? "bold" : "normal"
+                    },
+                    children: post.time
+                  }
+                )
+              ]
+            }
+          ),
+          post.mutualFriends && /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)(
+            "div",
+            {
+              style: {
+                fontSize: "14px",
+                color: "#6c757d",
+                marginBottom: "5px"
+              },
+              children: [
+                post.mutualFriends,
+                " mutual friends"
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
+            "div",
+            {
+              style: {
+                fontSize: "14px",
+                color: "#495057",
+                lineHeight: "1.4"
+              },
+              children: post.content
+            }
+          )
+        ] })
+      ]
+    }
+  );
+}
+
+// src/frontend/UI/Post/PostContextRenderers/ProfileRenderer.tsx
+var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
+function ProfileRenderer({ post, onUserClick, renderRelationshipActions }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          alignItems: "center",
+          marginBottom: "5px"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+            PostAvatar,
+            {
+              context: "profile",
+              onClick: onUserClick,
+              content: post.user.charAt(0),
+              cursorType: onUserClick && post.uid ? "pointer" : "default"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+              "strong",
+              {
+                style: {
+                  cursor: onUserClick && post.uid ? "pointer" : "default",
+                  textDecoration: onUserClick && post.uid ? "underline" : "none"
+                },
+                onClick: onUserClick,
+                children: post.user
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+          ] })
+        ]
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+      post.content,
+      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("div", { style: { marginTop: "10px" }, children: renderRelationshipActions() })
+    ] })
+  ] });
+}
+
+// src/frontend/UI/Post/PostContextRenderers/SearchRenderer.tsx
+var import_jsx_runtime89 = __toESM(require_jsx_runtime(), 1);
+function SearchRenderer({ post, onUserClick, onSubjectClick, onReply }) {
+  const getAvatarContent = () => {
+    if (post.type === "search-user")
+      return "\u{1F464}";
+    if (post.type === "search-subject")
+      return "\u{1F4DA}";
+    return "\u{1F4DD}";
+  };
+  const handleAvatarClick = () => {
+    if (post.type === "search-subject") {
+      onSubjectClick();
+    } else {
+      onUserClick();
+    }
+  };
+  const handleNameClick = () => {
+    if (post.type === "search-subject") {
+      onSubjectClick();
+    } else {
+      onUserClick();
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(import_jsx_runtime89.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          alignItems: "center",
+          marginBottom: "5px"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+            PostAvatar,
+            {
+              context: "search",
+              onClick: handleAvatarClick,
+              content: getAvatarContent(),
+              cursorType: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+              "strong",
+              {
+                style: {
+                  cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default",
+                  textDecoration: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "underline" : "none"
+                },
+                onClick: handleNameClick,
+                children: post.user
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+          ] })
+        ]
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+      post.content,
+      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        post.type === "search-user" && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+          "button",
+          {
+            onClick: onUserClick,
+            style: {
+              marginRight: "5px",
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: BaseColor,
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "View Profile"
+          }
+        ),
+        post.type === "search-subject" && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+          "button",
+          {
+            onClick: onSubjectClick,
+            style: {
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: BaseColor,
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "View Subject"
+          }
+        ),
+        post.type === "search-post" && /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+          "button",
+          {
+            onClick: onReply,
+            style: {
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: "transparent",
+              border: "1px solid #ddd",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "Reply"
+          }
+        )
+      ] })
+    ] })
+  ] });
+}
+
+// src/frontend/UI/Post/PostContextRenderers/RecommendationsRenderer.tsx
+var import_jsx_runtime90 = __toESM(require_jsx_runtime(), 1);
+function RecommendationsRenderer({ post, onUserClick, onReply }) {
+  const getAvatarContent = () => {
+    if (post.type === "user-recommendation")
+      return "\u{1F464}";
+    if (post.type === "room-recommendation")
+      return "\u{1F4AC}";
+    return "\u{1F4DD}";
+  };
+  const handleJoinChat = () => {
+    alert(`Joining ${post.room?.name || "chat room"}`);
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(import_jsx_runtime90.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          alignItems: "center",
+          marginBottom: "5px"
+        },
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+            PostAvatar,
+            {
+              context: "recommendations",
+              onClick: onUserClick,
+              content: getAvatarContent(),
+              cursorType: onUserClick && post.uid ? "pointer" : "default"
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+              "strong",
+              {
+                style: {
+                  cursor: onUserClick && post.uid ? "pointer" : "default",
+                  textDecoration: onUserClick && post.uid ? "underline" : "none"
+                },
+                onClick: onUserClick,
+                children: post.user || "System"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+          ] })
+        ]
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: { marginLeft: "42px" }, children: [
+      post.content,
+      /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: { marginTop: "10px" }, children: [
+        post.type === "user-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+          "button",
+          {
+            onClick: () => {
+            },
+            style: {
+              marginRight: "5px",
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: BaseColor,
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "Follow"
+          }
+        ),
+        post.type === "room-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+          "button",
+          {
+            onClick: handleJoinChat,
+            style: {
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: BaseColor,
+              color: "white",
+              border: "none",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "Join Chat"
+          }
+        ),
+        post.type === "post-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+          "button",
+          {
+            onClick: onReply,
+            style: {
+              fontSize: "12px",
+              padding: "5px 10px",
+              backgroundColor: "transparent",
+              border: "1px solid #ddd",
+              borderRadius: "4px",
+              cursor: "pointer"
+            },
+            children: "Reply"
+          }
+        )
+      ] })
+    ] })
+  ] });
+}
+
+// src/frontend/UI/Post/PostContextRenderers/DefaultRenderer.tsx
+var import_jsx_runtime91 = __toESM(require_jsx_runtime(), 1);
+function DefaultRenderer({ post, onUserClick, renderRelationshipActions }) {
+  return /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(import_jsx_runtime91.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+      "div",
+      {
+        style: {
+          fontWeight: "bold",
+          cursor: onUserClick && post.uid ? "pointer" : "default",
+          textDecoration: onUserClick && post.uid ? "underline" : "none"
+        },
+        onClick: onUserClick,
+        children: post.user
+      }
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { children: post.content }),
+    /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+      "div",
+      {
+        style: {
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginTop: "10px"
+        },
+        children: /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
+      }
+    ),
+    renderRelationshipActions()
+  ] });
+}
+
+// src/frontend/UI/Post/PostContentRenderer.tsx
+var import_jsx_runtime92 = __toESM(require_jsx_runtime(), 1);
+function PostContentRenderer({
+  post,
+  context: context4,
+  onReply,
+  onUserClick,
+  onSubjectClick,
+  renderRelationshipActions,
+  showReplyButton
+}) {
+  const renderContent = () => {
+    switch (context4) {
+      case "notifications":
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(NotificationRenderer, { post, onUserClick });
+      case "friends":
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(FriendsRenderer, { post, onUserClick });
+      case "profile":
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+          ProfileRenderer,
+          {
+            post,
+            onUserClick,
+            renderRelationshipActions
+          }
+        );
+      case "search":
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+          SearchRenderer,
+          {
+            post,
+            onUserClick,
+            onSubjectClick,
+            onReply
+          }
+        );
+      case "recommendations":
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+          RecommendationsRenderer,
+          {
+            post,
+            onUserClick,
+            onReply
+          }
+        );
+      default:
+        return /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+          DefaultRenderer,
+          {
+            post,
+            onUserClick,
+            renderRelationshipActions
+          }
+        );
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(import_jsx_runtime92.Fragment, { children: [
+    showReplyButton && /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(PostReplyButton, { onClick: onReply }),
+    renderContent()
+  ] });
+}
+
+// src/frontend/UI/Post/Post.tsx
+var import_jsx_runtime93 = __toESM(require_jsx_runtime(), 1);
 function Post({ post, context: context4, onReply, onUserClick, depth = 0 }) {
   const backend2 = (0, import_react65.useContext)(BackendContext);
   const [relationship, setRelationship] = (0, import_react65.useState)("none");
@@ -35230,174 +36063,16 @@ function Post({ post, context: context4, onReply, onUserClick, depth = 0 }) {
     }
   };
   const renderRelationshipActions = () => {
-    if (!currentUser || post.uid === currentUser.uid || post.uid === "system" || context4 !== "friends" && context4 !== "blocked" && context4 !== "following")
-      return null;
-    switch (relationship) {
-      case "none":
-        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("follow"),
-              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
-              children: "Follow"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("block"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Block"
-            }
-          )
-        ] });
-      case "following":
-        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Following" }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unfollow"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unfollow"
-            }
-          )
-        ] });
-      case "followed-by":
-        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Follows you" }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("follow"),
-              style: { marginRight: "5px", fontSize: "12px", padding: "5px 10px" },
-              children: "Follow back"
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("block"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Block"
-            }
-          )
-        ] });
-      case "friends":
-        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Friends" }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unfollow"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unfriend"
-            }
-          )
-        ] });
-      case "blocked":
-        return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginTop: "10px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("span", { style: { fontSize: "12px", color: "#666", marginRight: "10px" }, children: "Blocked" }),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "button",
-            {
-              onClick: () => handleRelationshipAction("unblock"),
-              style: { fontSize: "12px", padding: "5px 10px" },
-              children: "Unblock"
-            }
-          )
-        ] });
-      default:
-        return null;
-    }
-  };
-  const getPostStyle = () => {
-    if (context4 === "notifications") {
-      let backgroundColor = "#f8f9fa";
-      let borderColor = "#e9ecef";
-      if (post.subtype === "like") {
-        backgroundColor = "#fff3cd";
-        borderColor = "#ffeaa7";
-      } else if (post.subtype === "follow") {
-        backgroundColor = "#d1ecf1";
-        borderColor = "#bee5eb";
-      } else if (post.subtype === "comment") {
-        backgroundColor = "#d4edda";
-        borderColor = "#c3e6cb";
-      } else if (post.subtype === "trending") {
-        backgroundColor = "#f8d7da";
-        borderColor = "#f5c6cb";
-      } else if (post.subtype === "mention") {
-        backgroundColor = "#e2e3e5";
-        borderColor = "#d6d8db";
-      } else if (post.subtype === "digest") {
-        backgroundColor = "#cce7ff";
-        borderColor = "#b3d9ff";
-      } else if (post.subtype === "event") {
-        backgroundColor = "#fff0f6";
-        borderColor = "#ffdeeb";
-      } else if (post.subtype === "friend_joined") {
-        backgroundColor = "#f0f8ff";
-        borderColor = "#e1f5fe";
+    return /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+      PostRelationship,
+      {
+        currentUser,
+        post,
+        context: context4,
+        relationship,
+        onRelationshipAction: handleRelationshipAction
       }
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor,
-        maxWidth: "100%",
-        border: `1px solid ${borderColor}`
-      };
-    } else if (context4 === "friends" || context4 === "blocked" || context4 === "following") {
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor: "#f8f9fa",
-        maxWidth: "100%",
-        border: "1px solid #e9ecef"
-      };
-    } else if (context4 === "profile" || context4 === "search") {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: "#f5f5f5",
-        maxWidth: "100%"
-      };
-    } else if (context4 === "feed") {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
-        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
-        maxWidth: "70%",
-        marginLeft: post.user === "You" ? "auto" : "0",
-        marginRight: post.user === "You" ? "0" : "auto"
-      };
-    } else if (context4 === "recommendations") {
-      return {
-        margin: "10px 0",
-        padding: "15px",
-        borderRadius: "8px",
-        backgroundColor: "#f0f8ff",
-        maxWidth: "100%",
-        border: "1px solid #d1ecf1"
-      };
-    } else {
-      return {
-        margin: "10px 0",
-        padding: "10px",
-        borderRadius: "8px",
-        backgroundColor: post.user === "You" ? "#e3f2fd" : "#f5f5f5",
-        alignSelf: post.user === "You" ? "flex-end" : "flex-start",
-        maxWidth: "70%",
-        marginLeft: post.user === "You" ? "auto" : "0",
-        marginRight: post.user === "You" ? "0" : "auto"
-      };
-    }
+    );
   };
   const handleReply = () => {
     if (onReply) {
@@ -35439,456 +36114,23 @@ function Post({ post, context: context4, onReply, onUserClick, depth = 0 }) {
       console.log("onUserClick not available or post.subject missing");
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: getPostStyle(), children: [
-    context4 !== "notifications" && context4 !== "friends" && context4 !== "blocked" && context4 !== "following" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { display: "flex", justifyContent: "flex-end", marginBottom: "5px" }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-      "button",
-      {
-        onClick: handleReply,
-        style: {
-          fontSize: "12px",
-          padding: "2px 8px",
-          backgroundColor: "transparent",
-          border: "1px solid #ddd",
-          borderRadius: "4px",
-          cursor: "pointer"
-        },
-        children: "Reply"
-      }
-    ) }),
-    context4 === "notifications" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "flex-start"
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "div",
-            {
-              style: {
-                width: "32px",
-                height: "32px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                marginRight: "12px",
-                fontSize: "14px",
-                fontWeight: "bold",
-                flexShrink: 0,
-                cursor: onUserClick && post.uid ? "pointer" : "default"
-              },
-              onClick: handleUserNameClick,
-              children: post.user.charAt(0)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { flex: 1 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                "strong",
-                {
-                  style: {
-                    fontSize: "14px",
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
-                fontSize: "12px",
-                color: "#666"
-              }, children: post.time })
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4", marginTop: "4px" }, children: post.content })
-          ] }),
-          post.hasLikability && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
-            display: "flex",
-            justifyContent: "flex-end",
-            marginTop: "10px"
-          }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-            "button",
-            {
-              onClick: () => setShowLikabilityModal(true),
-              style: {
-                fontSize: "12px",
-                padding: "5px 10px",
-                backgroundColor: "#f8f9fa",
-                border: "1px solid #dee2e6",
-                borderRadius: "4px",
-                cursor: "pointer"
-              },
-              children: [
-                "Likability: ",
-                averageLikability,
-                "%"
-              ]
-            }
-          ) })
-        ]
-      }
-    ) }) : context4 === "friends" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(import_jsx_runtime83.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-      "div",
-      {
-        style: {
-          display: "flex",
-          alignItems: "flex-start",
-          marginBottom: "10px"
-        },
-        children: [
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-            "div",
-            {
-              style: {
-                width: "48px",
-                height: "48px",
-                borderRadius: "50%",
-                backgroundColor: BaseColor,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "white",
-                marginRight: "15px",
-                fontSize: "18px",
-                fontWeight: "bold",
-                flexShrink: 0,
-                cursor: onUserClick && post.uid ? "pointer" : "default"
-              },
-              onClick: handleUserNameClick,
-              children: post.user.charAt(0)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { flex: 1 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                "strong",
-                {
-                  style: {
-                    fontSize: "16px",
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
-                fontSize: "12px",
-                color: post.time === "Online" ? "#28a745" : "#666",
-                fontWeight: post.time === "Online" ? "bold" : "normal"
-              }, children: post.time })
-            ] }),
-            post.mutualFriends && /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "5px" }, children: [
-              post.mutualFriends,
-              " mutual friends"
-            ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "14px", color: "#495057", lineHeight: "1.4" }, children: post.content })
-          ] })
-        ]
-      }
-    ) }) : context4 === "profile" || context4 === "search" ? /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-        "div",
-        {
-          style: {
-            display: "flex",
-            alignItems: "center",
-            marginBottom: "5px"
-          },
-          children: [
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "div",
-              {
-                style: {
-                  width: "32px",
-                  height: "32px",
-                  borderRadius: "50%",
-                  backgroundColor: BaseColor,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "white",
-                  marginRight: "10px",
-                  fontSize: "14px",
-                  fontWeight: "bold",
-                  cursor: onUserClick && post.uid ? "pointer" : "default"
-                },
-                onClick: handleUserNameClick,
-                children: post.user.charAt(0)
-              }
-            ),
-            /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                "strong",
-                {
-                  style: {
-                    cursor: onUserClick && post.uid ? "pointer" : "default",
-                    textDecoration: onUserClick && post.uid ? "underline" : "none"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.user
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-            ] })
-          ]
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-        post.content,
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
-          marginTop: "10px"
-        }, children: renderRelationshipActions() })
-      ] })
-    ] }) : context4 === "search" ? (
-      // Special rendering for search results
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              marginBottom: "5px"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                "div",
-                {
-                  style: {
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: BaseColor,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "white",
-                    marginRight: "10px",
-                    fontSize: "14px",
-                    fontWeight: "bold",
-                    cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default"
-                  },
-                  onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
-                  children: post.type === "search-user" ? "\u{1F464}" : post.type === "search-subject" ? "\u{1F4DA}" : "\u{1F4DD}"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                  "strong",
-                  {
-                    style: {
-                      cursor: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "pointer" : "default",
-                      textDecoration: onUserClick && post.uid || onUserClick && post.type === "search-subject" ? "underline" : "none"
-                    },
-                    onClick: post.type === "search-subject" ? handleSubjectClick : handleUserNameClick,
-                    children: post.user
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-          post.content,
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: {
-            marginTop: "10px"
-          }, children: [
-            post.type === "search-user" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: () => {
-                  if (onUserClick) {
-                    onUserClick({ name: post.user, uid: post.uid });
-                  }
-                },
-                style: {
-                  marginRight: "5px",
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "View Profile"
-              }
-            ),
-            post.type === "search-subject" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: handleSubjectClick,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "View Subject"
-              }
-            ),
-            post.type === "search-post" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: handleReply,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: "transparent",
-                  border: "1px solid #ddd",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Reply"
-              }
-            )
-          ] })
-        ] })
-      ] })
-    ) : context4 === "recommendations" ? (
-      // Special rendering for recommendations
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              marginBottom: "5px"
-            },
-            children: [
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                "div",
-                {
-                  style: {
-                    width: "32px",
-                    height: "32px",
-                    borderRadius: "50%",
-                    backgroundColor: BaseColor,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "white",
-                    marginRight: "10px",
-                    fontSize: "14px",
-                    fontWeight: "bold",
-                    cursor: onUserClick && post.uid ? "pointer" : "default"
-                  },
-                  onClick: handleUserNameClick,
-                  children: post.type === "user-recommendation" ? "\u{1F464}" : post.type === "room-recommendation" ? "\u{1F4AC}" : "\u{1F4DD}"
-                }
-              ),
-              /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-                  "strong",
-                  {
-                    style: {
-                      cursor: onUserClick && post.uid ? "pointer" : "default",
-                      textDecoration: onUserClick && post.uid ? "underline" : "none"
-                    },
-                    onClick: handleUserNameClick,
-                    children: post.user || "System"
-                  }
-                ),
-                /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time })
-              ] })
-            ]
-          }
-        ),
-        /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: { marginLeft: "42px" }, children: [
-          post.content,
-          /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)("div", { style: {
-            marginTop: "10px"
-          }, children: [
-            post.type === "user-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: () => handleRelationshipAction("follow"),
-                style: {
-                  marginRight: "5px",
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Follow"
-              }
-            ),
-            post.type === "room-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: () => {
-                  alert(`Joining ${post.room.name}`);
-                },
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: BaseColor,
-                  color: "white",
-                  border: "none",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Join Chat"
-              }
-            ),
-            post.type === "post-recommendation" && /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-              "button",
-              {
-                onClick: handleReply,
-                style: {
-                  fontSize: "12px",
-                  padding: "5px 10px",
-                  backgroundColor: "transparent",
-                  border: "1px solid #ddd",
-                  borderRadius: "4px",
-                  cursor: "pointer"
-                },
-                children: "Reply"
-              }
-            )
-          ] })
-        ] })
-      ] })
-    ) : /* @__PURE__ */ (0, import_jsx_runtime83.jsxs)(import_jsx_runtime83.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)(
-        "div",
-        {
-          style: {
-            fontWeight: "bold",
-            cursor: onUserClick && post.uid ? "pointer" : "default",
-            textDecoration: onUserClick && post.uid ? "underline" : "none"
-          },
-          onClick: handleUserNameClick,
-          children: post.user
-        }
-      ),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { children: post.content }),
-      /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginTop: "10px"
-      }, children: /* @__PURE__ */ (0, import_jsx_runtime83.jsx)("div", { style: { fontSize: "12px", color: "#666" }, children: post.time }) }),
-      renderRelationshipActions()
-    ] })
-  ] });
+  const showReplyButton = context4 !== "notifications" && context4 !== "friends" && context4 !== "blocked" && context4 !== "following";
+  return /* @__PURE__ */ (0, import_jsx_runtime93.jsx)("div", { style: getPostStyle(context4, post), children: /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+    PostContentRenderer,
+    {
+      post,
+      context: context4,
+      onReply: handleReply,
+      onUserClick: handleUserNameClick,
+      onSubjectClick: handleSubjectClick,
+      renderRelationshipActions,
+      showReplyButton
+    }
+  ) });
 }
 
 // src/frontend/UI/ChatWallContent.tsx
-var import_jsx_runtime84 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime94 = __toESM(require_jsx_runtime(), 1);
 function ChatWallContent({
   isLoading,
   focusedPostId,
@@ -35901,12 +36143,15 @@ function ChatWallContent({
   scrollDirection = "down"
 }) {
   if (isLoading) {
-    return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px" }, children: "Loading..." });
+    return /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { textAlign: "center", padding: "20px" }, children: "Loading..." });
   }
   if (focusedPostId) {
     if (focusedPost.children && focusedPost.children.length > 0) {
-      const sortedChildren = sortChildren(focusedPost.children, scrollDirection);
-      return sortedChildren.map((post) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+      const sortedChildren = sortChildren(
+        focusedPost.children,
+        scrollDirection
+      );
+      return sortedChildren.map((post) => /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
         Post,
         {
           post,
@@ -35917,11 +36162,11 @@ function ChatWallContent({
         post.id
       ));
     } else {
-      return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: "No replies yet. Be the first to reply!" });
+      return /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: "No replies yet. Be the first to reply!" });
     }
   }
   if (sortedPosts.length > 0) {
-    return sortedPosts.map((post) => /* @__PURE__ */ (0, import_jsx_runtime84.jsx)(
+    return sortedPosts.map((post) => /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
       Post,
       {
         post,
@@ -35936,12 +36181,12 @@ function ChatWallContent({
     if (context4 === "profile") {
       message = "This user hasn't posted anything yet.";
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime84.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: message });
+    return /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { textAlign: "center", padding: "20px", color: "#666" }, children: message });
   }
 }
 
 // src/frontend/components/ChatWallFocusedView.tsx
-var import_jsx_runtime85 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime95 = __toESM(require_jsx_runtime(), 1);
 function ChatWallFocusedView({
   isLoading,
   focusedPostId,
@@ -35960,8 +36205,8 @@ function ChatWallFocusedView({
   onShowLikabilityModal,
   contentRef
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime85.jsxs)(import_jsx_runtime85.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(import_jsx_runtime95.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
       "div",
       {
         ref: contentRef,
@@ -35970,7 +36215,7 @@ function ChatWallFocusedView({
           minHeight: 0,
           overflow: "auto"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
           ChatWallContent,
           {
             isLoading,
@@ -35986,7 +36231,7 @@ function ChatWallFocusedView({
         )
       }
     ),
-    showInputForm && /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+    showInputForm && /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
       "div",
       {
         style: {
@@ -35994,7 +36239,7 @@ function ChatWallFocusedView({
           borderTop: "1px solid #ddd",
           boxSizing: "border-box"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
           ChatInputForm,
           {
             message,
@@ -36006,7 +36251,7 @@ function ChatWallFocusedView({
         )
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime85.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime85.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("div", { style: { flexShrink: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
       FocusedPostBanner,
       {
         focusedPost,
@@ -36190,7 +36435,7 @@ function useUserRatings(backend2, currentUser, targetUser, show = true) {
 }
 
 // src/frontend/UI/UserMetrics/RatingButton.tsx
-var import_jsx_runtime86 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime96 = __toESM(require_jsx_runtime(), 1);
 function RatingButton({ label, value, isSelected, onClick, baseColor }) {
   const buttonStyle = {
     padding: "8px 16px",
@@ -36202,11 +36447,11 @@ function RatingButton({ label, value, isSelected, onClick, baseColor }) {
     cursor: "pointer",
     fontSize: "14px"
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime86.jsx)("button", { style: buttonStyle, onClick, children: label });
+  return /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("button", { style: buttonStyle, onClick, children: label });
 }
 
 // src/frontend/UI/UserMetrics/RatingQuestion.tsx
-var import_jsx_runtime87 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime97 = __toESM(require_jsx_runtime(), 1);
 function RatingQuestion({
   title,
   metric,
@@ -36224,16 +36469,16 @@ function RatingQuestion({
     options[0].label = "Human";
     options[1].label = "Machine";
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime87.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("label", { style: {
+  return /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("label", { style: {
       display: "block",
       marginBottom: "8px",
       fontWeight: "bold",
       fontSize: "14px"
     }, children: title }),
-    /* @__PURE__ */ (0, import_jsx_runtime87.jsx)("div", { children: options.map((option) => {
+    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)("div", { children: options.map((option) => {
       const label = percentages ? `${option.label} (${percentages[option.value === true ? "true" : option.value === false ? "false" : "null"]}%)` : option.label;
-      return /* @__PURE__ */ (0, import_jsx_runtime87.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
         RatingButton,
         {
           label,
@@ -36266,7 +36511,7 @@ function getAllPercentages(ratings, metric) {
 }
 
 // src/frontend/UI/UserMetrics/UserMetricsModal.tsx
-var import_jsx_runtime88 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime98 = __toESM(require_jsx_runtime(), 1);
 function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
   const backend2 = import_react69.default.useContext(BackendContext);
   const { userRatings, hasRated, allRatings, handleRatingChange } = useUserRatings(
@@ -36277,14 +36522,14 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
   );
   if (!targetUser || !currentUser)
     return null;
-  return /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2.Title, { children: [
       "User Verification - ",
       targetUser.name
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("p", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "20px" }, children: "Help verify this user by answering these questions:" }),
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("p", { style: { fontSize: "14px", color: "#6c757d", marginBottom: "20px" }, children: "Help verify this user by answering these questions:" }),
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
         RatingQuestion,
         {
           title: "1. Is this person who they say they are?",
@@ -36295,7 +36540,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           percentages: getAllPercentages(allRatings, "isWhoTheySay")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
         RatingQuestion,
         {
           title: "2. Is this person's birthdate accurate?",
@@ -36306,7 +36551,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           percentages: getAllPercentages(allRatings, "isBirthdateAccurate")
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
         RatingQuestion,
         {
           title: "3. Is this user machine or human?",
@@ -36317,7 +36562,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           percentages: getAllPercentages(allRatings, "isHuman")
         }
       ),
-      hasRated && /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(
+      hasRated && /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
         "div",
         {
           style: {
@@ -36331,14 +36576,14 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
           children: "Thank you for your ratings!"
         }
       ),
-      allRatings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(import_jsx_runtime88.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime88.jsx)("hr", {}),
-        /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)("h5", { children: [
+      allRatings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("hr", {}),
+        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("h5", { children: [
           "All Ratings (",
           allRatings.length,
           ")"
         ] }),
-        allRatings.map((rating, index) => /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)(
+        allRatings.map((rating, index) => /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(
           "div",
           {
             style: {
@@ -36348,11 +36593,11 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
               fontSize: "14px"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("span", { children: [
                 "User ",
                 rating.raterUid
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime88.jsxs)("span", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("span", { children: [
                 rating.ratings.isWhoTheySay !== null ? rating.ratings.isWhoTheySay ? "Yes" : "No" : "?",
                 " ",
                 "/",
@@ -36367,7 +36612,7 @@ function UserMetricsModal({ show, onHide, targetUser, currentUser }) {
         ))
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime88.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
+    /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Modal_default2.Footer, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Button_default2, { variant: "secondary", onClick: onHide, children: "Close" }) })
   ] });
 }
 
@@ -36423,7 +36668,7 @@ function resetFormState(user, setAboutMeText, setUsername, setGenderMetrics, set
 }
 
 // src/frontend/UI/AboutModal/AboutModalAboutSection.tsx
-var import_jsx_runtime89 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime99 = __toESM(require_jsx_runtime(), 1);
 function AboutModalAboutSection({
   isEditing,
   aboutMeText,
@@ -36432,8 +36677,8 @@ function AboutModalAboutSection({
   onCancel,
   user
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { padding: "0 20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { style: { padding: "0 20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(
       "div",
       {
         style: {
@@ -36442,11 +36687,11 @@ function AboutModalAboutSection({
           alignItems: "center",
           marginBottom: "15px"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime89.jsx)("h5", { style: { color: BaseColor, margin: 0 }, children: "About Me" })
+        children: /* @__PURE__ */ (0, import_jsx_runtime99.jsx)("h5", { style: { color: BaseColor, margin: 0 }, children: "About Me" })
       }
     ),
-    isEditing ? /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+    isEditing ? /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(
         Form_default.Control,
         {
           as: "textarea",
@@ -36462,11 +36707,11 @@ function AboutModalAboutSection({
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime89.jsxs)("div", { style: { display: "flex", gap: "10px", marginTop: "10px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button_default2, { variant: "primary", onClick: onSave, children: "Save" }),
-        /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(Button_default2, { variant: "outline-secondary", onClick: onCancel, children: "Cancel" })
+      /* @__PURE__ */ (0, import_jsx_runtime99.jsxs)("div", { style: { display: "flex", gap: "10px", marginTop: "10px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(Button_default2, { variant: "primary", onClick: onSave, children: "Save" }),
+        /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(Button_default2, { variant: "outline-secondary", onClick: onCancel, children: "Cancel" })
       ] })
-    ] }) : /* @__PURE__ */ (0, import_jsx_runtime89.jsx)(
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(
       "p",
       {
         style: {
@@ -36484,10 +36729,10 @@ function AboutModalAboutSection({
 }
 
 // src/frontend/UI/AboutModal/AboutModalAvatar.tsx
-var import_jsx_runtime90 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime100 = __toESM(require_jsx_runtime(), 1);
 function AboutModalAvatar({ user }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime90.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)("div", { style: { textAlign: "center", marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(
       "div",
       {
         style: {
@@ -36506,13 +36751,13 @@ function AboutModalAvatar({ user }) {
         children: user?.name?.charAt(0) || "U"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime90.jsx)("h4", { children: user?.name })
+    /* @__PURE__ */ (0, import_jsx_runtime100.jsx)("h4", { children: user?.name })
   ] });
 }
 
 // src/frontend/UI/GenderIdentitySquare.tsx
 var import_react70 = __toESM(require_react(), 1);
-var import_jsx_runtime91 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime101 = __toESM(require_jsx_runtime(), 1);
 function GenderIdentitySquare({
   manValue = 50,
   womanValue = 50,
@@ -36570,7 +36815,7 @@ function GenderIdentitySquare({
       };
     }
   }, [isDragging]);
-  return /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
     "div",
     {
       style: {
@@ -36580,7 +36825,7 @@ function GenderIdentitySquare({
         gap: "10px"
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(
+        /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
           "div",
           {
             ref: squareRef,
@@ -36596,7 +36841,7 @@ function GenderIdentitySquare({
             },
             onMouseDown: handleMouseDown,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
                 "div",
                 {
                   style: {
@@ -36614,7 +36859,7 @@ function GenderIdentitySquare({
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime91.jsxs)(
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)(
                 "div",
                 {
                   style: {
@@ -36632,7 +36877,7 @@ function GenderIdentitySquare({
                   ]
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
                 "div",
                 {
                   style: {
@@ -36649,7 +36894,7 @@ function GenderIdentitySquare({
                   }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
                 "div",
                 {
                   style: {
@@ -36662,7 +36907,7 @@ function GenderIdentitySquare({
                   }
                 }
               ),
-              /* @__PURE__ */ (0, import_jsx_runtime91.jsx)(
+              /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
                 "div",
                 {
                   style: {
@@ -36678,14 +36923,14 @@ function GenderIdentitySquare({
             ]
           }
         ),
-        !disabled && /* @__PURE__ */ (0, import_jsx_runtime91.jsx)("div", { style: { fontSize: "12px", color: "#666", textAlign: "center" }, children: "Click and drag the point to adjust values" })
+        !disabled && /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("div", { style: { fontSize: "12px", color: "#666", textAlign: "center" }, children: "Click and drag the point to adjust values" })
       ]
     }
   );
 }
 
 // src/frontend/UI/AboutModal/AboutModalGenderInfo.tsx
-var import_jsx_runtime92 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime102 = __toESM(require_jsx_runtime(), 1);
 function AboutModalGenderInfo({
   isEditing,
   sexAssignedAtBirth,
@@ -36694,9 +36939,9 @@ function AboutModalGenderInfo({
   onGenderMetricChange,
   user
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { marginTop: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Gender Identity Information" }),
-    /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Gender Identity Information" }),
+    /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(
       "div",
       {
         style: {
@@ -36706,25 +36951,25 @@ function AboutModalGenderInfo({
           borderRadius: "8px"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Sex Assigned at Birth:" }),
-            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Sex Assigned at Birth:" }),
+            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(
               Form_default.Select,
               {
                 value: sexAssignedAtBirth,
                 onChange: (e) => onSexAssignedAtBirthChange(e.target.value),
                 style: { marginTop: "5px", maxWidth: "300px" },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "", children: "Select..." }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "Male", children: "Male" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "Female", children: "Female" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "Intersex", children: "Intersex" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("option", { value: "Prefer not to say", children: "Prefer not to say" })
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("option", { value: "", children: "Select..." }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("option", { value: "Male", children: "Male" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("option", { value: "Female", children: "Female" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("option", { value: "Intersex", children: "Intersex" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("option", { value: "Prefer not to say", children: "Prefer not to say" })
                 ]
               }
             ) : ` ${user?.sexAssignedAtBirth || "Not specified"}`
           ] }),
-          isEditing ? /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+          isEditing ? /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(
             "div",
             {
               style: {
@@ -36733,9 +36978,9 @@ function AboutModalGenderInfo({
                 gap: "20px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { textAlign: "center" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Gender Identity" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { textAlign: "center" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Gender Identity" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
                     GenderIdentitySquare,
                     {
                       manValue: genderMetrics.genderIdentityMan,
@@ -36750,9 +36995,9 @@ function AboutModalGenderInfo({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { textAlign: "center" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Anatomical Sex" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { textAlign: "center" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Anatomical Sex" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
                     GenderIdentitySquare,
                     {
                       manValue: genderMetrics.anatomicalSexMale,
@@ -36767,9 +37012,9 @@ function AboutModalGenderInfo({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { textAlign: "center" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Sexual Attraction" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { textAlign: "center" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Sexual Attraction" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
                     GenderIdentitySquare,
                     {
                       manValue: genderMetrics.sexuallyAttractedToMen,
@@ -36784,9 +37029,9 @@ function AboutModalGenderInfo({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { style: { textAlign: "center" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Romantic Attraction" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { style: { textAlign: "center" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("h6", { style: { color: BaseColor, marginBottom: "10px" }, children: "Romantic Attraction" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
                     GenderIdentitySquare,
                     {
                       manValue: genderMetrics.romanticallyAttractedToMen,
@@ -36803,7 +37048,7 @@ function AboutModalGenderInfo({
                 ] })
               ]
             }
-          ) : /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)(
+          ) : /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(
             "div",
             {
               style: {
@@ -36812,43 +37057,43 @@ function AboutModalGenderInfo({
                 gap: "15px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Gender Identity - Man:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Gender Identity - Man:" }),
                   " ",
                   user?.genderIdentityMan !== void 0 ? `${user.genderIdentityMan}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Gender Identity - Woman:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Gender Identity - Woman:" }),
                   " ",
                   user?.genderIdentityWoman !== void 0 ? `${user.genderIdentityWoman}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Anatomical Sex - Male:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Anatomical Sex - Male:" }),
                   " ",
                   user?.anatomicalSexMale !== void 0 ? `${user.anatomicalSexMale}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Anatomical Sex - Female:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Anatomical Sex - Female:" }),
                   " ",
                   user?.anatomicalSexFemale !== void 0 ? `${user.anatomicalSexFemale}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Sexually Attracted To - Men:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Sexually Attracted To - Men:" }),
                   " ",
                   user?.sexuallyAttractedToMen !== void 0 ? `${user.sexuallyAttractedToMen}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Sexually Attracted To - Women:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Sexually Attracted To - Women:" }),
                   " ",
                   user?.sexuallyAttractedToWomen !== void 0 ? `${user.sexuallyAttractedToWomen}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Romantically Attracted To - Men:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Romantically Attracted To - Men:" }),
                   " ",
                   user?.romanticallyAttractedToMen !== void 0 ? `${user.romanticallyAttractedToMen}%` : "Not specified"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime92.jsxs)("div", { children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime92.jsx)("strong", { children: "Romantically Attracted To - Women:" }),
+                /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)("div", { children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: "Romantically Attracted To - Women:" }),
                   " ",
                   user?.romanticallyAttractedToWomen !== void 0 ? `${user.romanticallyAttractedToWomen}%` : "Not specified"
                 ] })
@@ -36862,7 +37107,7 @@ function AboutModalGenderInfo({
 }
 
 // src/frontend/UI/AboutModal/AboutModalHeader.tsx
-var import_jsx_runtime93 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime103 = __toESM(require_jsx_runtime(), 1);
 function AboutModalHeader({
   user,
   isOwnProfile,
@@ -36870,12 +37115,12 @@ function AboutModalHeader({
   onEditClick,
   onHide
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(Modal_default2.Header, { closeButton: true, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime93.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(Modal_default2.Header, { closeButton: true, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(Modal_default2.Title, { children: [
       "About ",
       user?.name
     ] }),
-    isOwnProfile && !isEditing && /* @__PURE__ */ (0, import_jsx_runtime93.jsx)(
+    isOwnProfile && !isEditing && /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
       Button_default2,
       {
         variant: "outline-primary",
@@ -36889,7 +37134,7 @@ function AboutModalHeader({
 }
 
 // src/frontend/UI/AboutModal/AboutModalLoveHate.tsx
-var import_jsx_runtime94 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime104 = __toESM(require_jsx_runtime(), 1);
 function AboutModalLoveHate({
   isEditing,
   loveHateItems,
@@ -36904,9 +37149,9 @@ function AboutModalLoveHate({
   onCreateNewSubject,
   onRemoveLoveHateItem
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: { marginTop: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Loves & Hates" }),
-    /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Loves & Hates" }),
+    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
       "div",
       {
         style: {
@@ -36914,8 +37159,8 @@ function AboutModalLoveHate({
           padding: "15px",
           borderRadius: "8px"
         },
-        children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+        children: isEditing ? /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
             "div",
             {
               style: {
@@ -36924,8 +37169,8 @@ function AboutModalLoveHate({
                 marginBottom: "15px"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("div", { style: { flex: 1, position: "relative" }, children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("div", { style: { flex: 1, position: "relative" }, children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
                     Form_default.Control,
                     {
                       type: "text",
@@ -36942,7 +37187,7 @@ function AboutModalLoveHate({
                       }
                     }
                   ),
-                  showSubjectDropdown && /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+                  showSubjectDropdown && /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
                     "div",
                     {
                       style: {
@@ -36958,7 +37203,7 @@ function AboutModalLoveHate({
                         zIndex: 1e3
                       },
                       children: [
-                        filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+                        filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
                           "div",
                           {
                             style: {
@@ -36977,7 +37222,7 @@ function AboutModalLoveHate({
                           },
                           subject.id
                         )),
-                        newItemText.trim() && /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+                        newItemText.trim() && /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
                           "div",
                           {
                             style: {
@@ -36998,22 +37243,22 @@ function AboutModalLoveHate({
                     }
                   )
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
                   Form_default.Select,
                   {
                     value: newItemIsLove,
                     onChange: (e) => onNewItemIsLoveChange(e.target.value === "true"),
                     style: { width: "120px" },
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("option", { value: true, children: "Love \u2764\uFE0F" }),
-                      /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("option", { value: false, children: "Hate \u{1F494}" })
+                      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("option", { value: true, children: "Love \u2764\uFE0F" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("option", { value: false, children: "Hate \u{1F494}" })
                     ]
                   }
                 )
               ]
             }
           ),
-          loveHateItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { style: { marginTop: "10px" }, children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+          loveHateItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("div", { style: { marginTop: "10px" }, children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
             "div",
             {
               style: {
@@ -37027,12 +37272,12 @@ function AboutModalLoveHate({
                 border: "1px solid #ddd"
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)("span", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("span", { children: [
                   lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}",
                   " ",
                   lhItem.subject?.name || "Unknown Subject"
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
                   Button_default2,
                   {
                     variant: "outline-danger",
@@ -37045,7 +37290,7 @@ function AboutModalLoveHate({
             },
             index
           )) })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("div", { children: loveHateItems && loveHateItems.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime94.jsx)(
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("div", { children: loveHateItems && loveHateItems.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
           "div",
           {
             style: {
@@ -37053,7 +37298,7 @@ function AboutModalLoveHate({
               gridTemplateColumns: "1fr 1fr",
               gap: "10px"
             },
-            children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime94.jsxs)(
+            children: loveHateItems.map((lhItem, index) => /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)(
               "div",
               {
                 style: {
@@ -37066,21 +37311,21 @@ function AboutModalLoveHate({
                   gap: "8px"
                 },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { style: { fontSize: "16px" }, children: lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("span", { children: lhItem.subject?.name || "Unknown Subject" })
+                  /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("span", { style: { fontSize: "16px" }, children: lhItem.isLove ? "\u2764\uFE0F" : "\u{1F494}" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("span", { children: lhItem.subject?.name || "Unknown Subject" })
                 ]
               },
               index
             ))
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime94.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves or hates added yet." }) })
+        ) : /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("p", { style: { color: "#666", textAlign: "center" }, children: "No loves or hates added yet." }) })
       }
     )
   ] });
 }
 
 // src/frontend/UI/AboutModal/AboutModalPersonalInfo.tsx
-var import_jsx_runtime95 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime105 = __toESM(require_jsx_runtime(), 1);
 function AboutModalPersonalInfo({
   isEditing,
   username,
@@ -37091,9 +37336,9 @@ function AboutModalPersonalInfo({
   onBirthdateChange,
   user
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { style: { marginTop: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Personal Information" }),
-    /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Personal Information" }),
+    /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(
       "div",
       {
         style: {
@@ -37103,9 +37348,9 @@ function AboutModalPersonalInfo({
           borderRadius: "8px"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("strong", { children: "Username:" }),
-            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("strong", { children: "Username:" }),
+            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
               Form_default.Control,
               {
                 type: "text",
@@ -37115,30 +37360,30 @@ function AboutModalPersonalInfo({
                 style: { marginTop: "5px", maxWidth: "300px" }
               }
             ) : ` ${user?.username ? `@${user.username}` : "Not set"}`,
-            isEditing && /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(Form_default.Text, { className: "text-muted", children: "This is how other users will find and mention you." })
+            isEditing && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(Form_default.Text, { className: "text-muted", children: "This is how other users will find and mention you." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("strong", { children: "User Type:" }),
-            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("strong", { children: "User Type:" }),
+            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(
               Form_default.Select,
               {
                 value: userType,
                 onChange: (e) => onUserTypeChange(e.target.value),
                 style: { marginTop: "5px", maxWidth: "300px" },
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "", children: "Select..." }),
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "Human", children: "Human" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "Robot", children: "Robot" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "Organization", children: "Organization" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "Cyborg", children: "Cyborg" }),
-                  /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("option", { value: "Something else", children: "Something else" })
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "", children: "Select..." }),
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "Human", children: "Human" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "Robot", children: "Robot" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "Organization", children: "Organization" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "Cyborg", children: "Cyborg" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("option", { value: "Something else", children: "Something else" })
                 ]
               }
             ) : ` ${user?.userType || "Not specified"}`
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime95.jsxs)("div", { style: { marginBottom: "15px" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime95.jsx)("strong", { children: "Birthdate:" }),
-            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime95.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { style: { marginBottom: "15px" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("strong", { children: "Birthdate:" }),
+            isEditing ? /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
               Form_default.Control,
               {
                 type: "date",
@@ -37155,11 +37400,11 @@ function AboutModalPersonalInfo({
 }
 
 // src/frontend/UI/AboutModal/AboutModalProfileInfo.tsx
-var import_jsx_runtime96 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime106 = __toESM(require_jsx_runtime(), 1);
 function AboutModalProfileInfo({}) {
-  return /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { style: { marginTop: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Profile Information" }),
-    /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("h5", { style: { color: BaseColor, marginBottom: "15px" }, children: "Profile Information" }),
+    /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(
       "div",
       {
         style: {
@@ -37169,20 +37414,20 @@ function AboutModalProfileInfo({}) {
           fontSize: "14px"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("strong", { children: "Member since:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("strong", { children: "Member since:" }),
             " January 2024"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("strong", { children: "Last active:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("strong", { children: "Last active:" }),
             " Today"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("strong", { children: "Posts:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("strong", { children: "Posts:" }),
             " 42"
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime96.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime96.jsx)("strong", { children: "Followers:" }),
+          /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime106.jsx)("strong", { children: "Followers:" }),
             " 128"
           ] })
         ]
@@ -37192,7 +37437,7 @@ function AboutModalProfileInfo({}) {
 }
 
 // src/frontend/UI/AboutModal/AboutModal.tsx
-var import_jsx_runtime97 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime107 = __toESM(require_jsx_runtime(), 1);
 function AboutModal({
   show,
   onHide,
@@ -37342,8 +37587,8 @@ function AboutModal({
       }
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(Modal_default2, { show, onHide, centered: true, size: "lg", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
       AboutModalHeader,
       {
         user,
@@ -37353,9 +37598,9 @@ function AboutModal({
         onHide
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime97.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(AboutModalAvatar, { user }),
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime107.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(AboutModalAvatar, { user }),
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
         AboutModalAboutSection,
         {
           isEditing,
@@ -37366,7 +37611,7 @@ function AboutModal({
           user
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
         AboutModalPersonalInfo,
         {
           isEditing,
@@ -37379,7 +37624,7 @@ function AboutModal({
           user
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
         AboutModalGenderInfo,
         {
           isEditing,
@@ -37390,7 +37635,7 @@ function AboutModal({
           user
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
         AboutModalLoveHate,
         {
           isEditing,
@@ -37411,14 +37656,14 @@ function AboutModal({
           }
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime97.jsx)(AboutModalProfileInfo, {})
+      /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(AboutModalProfileInfo, {})
     ] })
   ] });
 }
 
 // src/frontend/UI/RelationshipModal.tsx
 var import_react72 = __toESM(require_react(), 1);
-var import_jsx_runtime98 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime108 = __toESM(require_jsx_runtime(), 1);
 function RelationshipModal({ show, onHide, targetUser, currentUser }) {
   const backend2 = (0, import_react72.useContext)(BackendContext);
   const [relationship, setRelationship] = (0, import_react72.useState)("none");
@@ -37468,14 +37713,14 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
         return "Not connected";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2, { show, onHide, centered: true, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2.Title, { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(Modal_default2, { show, onHide, centered: true, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(Modal_default2.Header, { closeButton: true, children: /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(Modal_default2.Title, { children: [
       "Manage Relationship with ",
       targetUser?.name
     ] }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(Modal_default2.Body, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("div", { style: { textAlign: "center", marginBottom: "20px" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("div", { style: {
+    /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(Modal_default2.Body, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)("div", { style: { textAlign: "center", marginBottom: "20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("div", { style: {
           width: "80px",
           height: "80px",
           borderRadius: "50%",
@@ -37488,15 +37733,15 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
           fontWeight: "bold",
           marginBottom: "15px"
         }, children: targetUser?.name?.charAt(0) || "U" }),
-        /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("h5", { children: targetUser?.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("p", { style: { color: "#666", marginBottom: "20px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("h5", { children: targetUser?.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)("p", { style: { color: "#666", marginBottom: "20px" }, children: [
           "Current status: ",
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("strong", { children: getRelationshipStatus() })
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("strong", { children: getRelationshipStatus() })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: "10px" }, children: [
-        relationship === "none" && /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: "10px" }, children: [
+        relationship === "none" && /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "primary",
@@ -37505,7 +37750,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Follow"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -37515,8 +37760,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "following" && /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+        relationship === "following" && /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-primary",
@@ -37525,7 +37770,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Unfollow"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -37535,8 +37780,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "followed-by" && /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+        relationship === "followed-by" && /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "primary",
@@ -37545,7 +37790,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Follow Back"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -37555,8 +37800,8 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "friends" && /* @__PURE__ */ (0, import_jsx_runtime98.jsxs)(import_jsx_runtime98.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+        relationship === "friends" && /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)(import_jsx_runtime108.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-primary",
@@ -37565,7 +37810,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
               children: "Unfriend"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
             Button_default2,
             {
               variant: "outline-danger",
@@ -37575,7 +37820,7 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             }
           )
         ] }),
-        relationship === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(import_jsx_runtime98.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime98.jsx)(
+        relationship === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(import_jsx_runtime108.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime108.jsx)(
           Button_default2,
           {
             variant: "outline-primary",
@@ -37584,16 +37829,16 @@ function RelationshipModal({ show, onHide, targetUser, currentUser }) {
             children: "Unblock"
           }
         ) }),
-        relationship === "blocked-by" && /* @__PURE__ */ (0, import_jsx_runtime98.jsx)("p", { style: { textAlign: "center", color: "#666" }, children: "You cannot perform actions on this user as they have blocked you." })
+        relationship === "blocked-by" && /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("p", { style: { textAlign: "center", color: "#666" }, children: "You cannot perform actions on this user as they have blocked you." })
       ] })
     ] })
   ] });
 }
 
 // src/frontend/UI/ProfileBanner/ProfileAvatar.tsx
-var import_jsx_runtime99 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime109 = __toESM(require_jsx_runtime(), 1);
 function ProfileAvatar({ initials, onClick }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime99.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
     "div",
     {
       style: {
@@ -37616,7 +37861,7 @@ function ProfileAvatar({ initials, onClick }) {
 }
 
 // src/frontend/UI/ProfileBanner/ProfileButtons.tsx
-var import_jsx_runtime100 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime110 = __toESM(require_jsx_runtime(), 1);
 function ProfileButtons({
   isViewingOtherUser,
   onAboutClick,
@@ -37640,8 +37885,8 @@ function ProfileButtons({
   const handleMouseLeave = (e) => {
     e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime100.jsxs)(import_jsx_runtime100.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(import_jsx_runtime110.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(
       "button",
       {
         onClick: onAboutClick,
@@ -37651,7 +37896,7 @@ function ProfileButtons({
         children: "View About"
       }
     ),
-    isViewingOtherUser && /* @__PURE__ */ (0, import_jsx_runtime100.jsx)(
+    isViewingOtherUser && /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(
       "button",
       {
         onClick: onVerifyClick,
@@ -37665,11 +37910,11 @@ function ProfileButtons({
 }
 
 // src/frontend/UI/ProfileBanner/ProfileInfo.tsx
-var import_jsx_runtime101 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime111 = __toESM(require_jsx_runtime(), 1);
 function ProfileInfo({ displayName, user, onClick }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime101.jsxs)("div", { style: { flex: 1 }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime101.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displayName }),
-    /* @__PURE__ */ (0, import_jsx_runtime101.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("div", { style: { flex: 1 }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displayName }),
+    /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
       "p",
       {
         style: { margin: "5px 0 0 0", opacity: 0.9, cursor: "pointer" },
@@ -37699,7 +37944,7 @@ function getRelationshipSummary(relationship) {
 }
 
 // src/frontend/UI/ProfileBanner/RelationshipSummary.tsx
-var import_jsx_runtime102 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime112 = __toESM(require_jsx_runtime(), 1);
 function RelationshipSummary({ relationship, onRelationshipClick }) {
   const buttonStyle = {
     padding: "10px 20px",
@@ -37718,8 +37963,8 @@ function RelationshipSummary({ relationship, onRelationshipClick }) {
   const handleMouseLeave = (e) => {
     e.currentTarget.style.backgroundColor = "rgba(255, 255, 255, 0.2)";
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(import_jsx_runtime102.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime102.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(import_jsx_runtime112.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(
       "div",
       {
         style: {
@@ -37730,11 +37975,11 @@ function RelationshipSummary({ relationship, onRelationshipClick }) {
         },
         children: [
           "Status: ",
-          /* @__PURE__ */ (0, import_jsx_runtime102.jsx)("strong", { children: getRelationshipSummary(relationship) })
+          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)("strong", { children: getRelationshipSummary(relationship) })
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime102.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(
       "button",
       {
         onClick: onRelationshipClick,
@@ -37787,7 +38032,7 @@ function useProfileData(backend2, user) {
 }
 
 // src/frontend/UI/ProfileBanner/ProfileBanner.tsx
-var import_jsx_runtime103 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime113 = __toESM(require_jsx_runtime(), 1);
 function ProfileBanner({ user }) {
   const backend2 = (0, import_react74.useContext)(BackendContext);
   const [showMetricsModal, setShowMetricsModal] = (0, import_react74.useState)(false);
@@ -37809,8 +38054,8 @@ function ProfileBanner({ user }) {
     setShowAboutModal(true);
   };
   const isViewingOtherUser = currentUser && user && currentUser.uid !== user.uid;
-  return /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(import_jsx_runtime103.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(import_jsx_runtime113.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(
       "div",
       {
         style: {
@@ -37825,8 +38070,8 @@ function ProfileBanner({ user }) {
           position: "relative"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(ProfileAvatar, { initials, onClick: handleAboutClick }),
-          /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(ProfileAvatar, { initials, onClick: handleAboutClick }),
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
             ProfileInfo,
             {
               displayName,
@@ -37834,7 +38079,7 @@ function ProfileBanner({ user }) {
               onClick: handleAboutClick
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime103.jsxs)(
+          /* @__PURE__ */ (0, import_jsx_runtime113.jsxs)(
             "div",
             {
               style: {
@@ -37844,14 +38089,14 @@ function ProfileBanner({ user }) {
                 alignItems: "flex-end"
               },
               children: [
-                isViewingOtherUser && /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+                isViewingOtherUser && /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
                   RelationshipSummary,
                   {
                     relationship,
                     onRelationshipClick: handleRelationshipClick
                   }
                 ),
-                /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+                /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
                   ProfileButtons,
                   {
                     isViewingOtherUser,
@@ -37866,7 +38111,7 @@ function ProfileBanner({ user }) {
         ]
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
       UserMetricsModal,
       {
         show: showMetricsModal,
@@ -37875,7 +38120,7 @@ function ProfileBanner({ user }) {
         currentUser
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
       RelationshipModal,
       {
         show: showRelationshipModal,
@@ -37884,7 +38129,7 @@ function ProfileBanner({ user }) {
         currentUser
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime103.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
       AboutModal,
       {
         show: showAboutModal,
@@ -37896,13 +38141,13 @@ function ProfileBanner({ user }) {
 }
 
 // src/frontend/UI/SubjectBanner.tsx
-var import_jsx_runtime104 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime114 = __toESM(require_jsx_runtime(), 1);
 function SubjectBanner({ subject, onShowSubjectModal }) {
   const displaySubject = subject || {
     name: "General Discussion",
     description: "Discuss various topics and subjects"
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("div", { style: {
+  return /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)("div", { style: {
     background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     borderRadius: "12px",
     padding: "30px",
@@ -37913,7 +38158,7 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
     gap: "20px",
     position: "relative"
   }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(
       "div",
       {
         style: {
@@ -37933,11 +38178,11 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
         children: "\u{1F4DA}"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime104.jsxs)("div", { style: { flex: 1 }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displaySubject.name }),
-      /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("p", { style: { margin: "5px 0 0 0", opacity: 0.9 }, children: displaySubject.description })
+    /* @__PURE__ */ (0, import_jsx_runtime114.jsxs)("div", { style: { flex: 1 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)("h2", { style: { margin: 0, fontWeight: "bold" }, children: displaySubject.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime114.jsx)("p", { style: { margin: "5px 0 0 0", opacity: 0.9 }, children: displaySubject.description })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime104.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-end" }, children: /* @__PURE__ */ (0, import_jsx_runtime104.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime114.jsx)("div", { style: { display: "flex", flexDirection: "column", gap: "10px", alignItems: "flex-end" }, children: /* @__PURE__ */ (0, import_jsx_runtime114.jsx)(
       "button",
       {
         onClick: onShowSubjectModal,
@@ -37965,7 +38210,7 @@ function SubjectBanner({ subject, onShowSubjectModal }) {
 }
 
 // src/frontend/components/ChatWallRegularView.tsx
-var import_jsx_runtime105 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime115 = __toESM(require_jsx_runtime(), 1);
 function ChatWallRegularView({
   isLoading,
   focusedPostId,
@@ -37986,8 +38231,8 @@ function ChatWallRegularView({
   onShowSubjectModal,
   contentRef
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)(import_jsx_runtime105.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)(import_jsx_runtime115.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
       "div",
       {
         ref: contentRef,
@@ -37996,7 +38241,7 @@ function ChatWallRegularView({
           minHeight: 0,
           overflow: "auto"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
           ChatWallContent,
           {
             isLoading,
@@ -38012,16 +38257,16 @@ function ChatWallRegularView({
         )
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime105.jsxs)("div", { style: { flexShrink: 0 }, children: [
-      context4 === "profile" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(ProfileBanner, { user: profileUser }) }),
-      context4 === "subject" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { style: { flexShrink: 0 }, children: [
+      context4 === "profile" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(ProfileBanner, { user: profileUser }) }),
+      context4 === "subject" && !focusedPostId && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         SubjectBanner,
         {
           subject: focusedSubject,
           onShowSubjectModal
         }
       ) }),
-      showInputForm && (context4 !== "profile" || profileUser && currentUser && profileUser.uid === currentUser.uid) && /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+      showInputForm && (context4 !== "profile" || profileUser && currentUser && profileUser.uid === currentUser.uid) && /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
         "div",
         {
           style: {
@@ -38029,7 +38274,7 @@ function ChatWallRegularView({
             borderTop: "1px solid #ddd",
             boxSizing: "border-box"
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime105.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime115.jsx)(
             ChatInputForm,
             {
               message,
@@ -38046,7 +38291,7 @@ function ChatWallRegularView({
 }
 
 // src/frontend/UI/ChatWall.tsx
-var import_jsx_runtime106 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime116 = __toESM(require_jsx_runtime(), 1);
 function ChatWall({
   showInputForm = false,
   context: context4 = "profile",
@@ -38064,12 +38309,12 @@ function ChatWall({
     focusedPostId,
     focusedPost,
     showLikabilityModal,
-    setShowLikabilityModal: setShowLikabilityModal2,
+    setShowLikabilityModal,
     showSubjectModal,
     setShowSubjectModal,
     userLikabilityScore,
     setUserLikabilityScore,
-    averageLikability: averageLikability2,
+    averageLikability,
     setAverageLikability,
     currentUser,
     handleReply,
@@ -38146,7 +38391,7 @@ function ChatWall({
     scrollingElement.addEventListener("scroll", handleScroll);
     return () => scrollingElement.removeEventListener("scroll", handleScroll);
   }, []);
-  return /* @__PURE__ */ (0, import_jsx_runtime106.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(
     "div",
     {
       style: {
@@ -38156,8 +38401,8 @@ function ChatWall({
         position: "relative"
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(ChatWallSearchHeader, { context: context4, onSearch: handleSearch }),
-        focusedPostId ? /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ChatWallSearchHeader, { context: context4, onSearch: handleSearch }),
+        focusedPostId ? /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
           ChatWallFocusedView,
           {
             isLoading,
@@ -38174,10 +38419,10 @@ function ChatWall({
             handleSubmit,
             showInputForm,
             onBack: handleBack,
-            onShowLikabilityModal: () => setShowLikabilityModal2(true),
+            onShowLikabilityModal: () => setShowLikabilityModal(true),
             contentRef
           }
-        ) : /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+        ) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
           ChatWallRegularView,
           {
             isLoading,
@@ -38200,19 +38445,19 @@ function ChatWall({
             contentRef
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
           LikabilityModal,
           {
             show: showLikabilityModal,
-            onHide: () => setShowLikabilityModal2(false),
+            onHide: () => setShowLikabilityModal(false),
             postId: focusedPostId,
             userLikabilityScore,
             setUserLikabilityScore,
-            averageLikability: averageLikability2,
+            averageLikability,
             setAverageLikability
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime106.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
           SubjectModal,
           {
             show: showSubjectModal,
@@ -38229,7 +38474,7 @@ function ChatWall({
 }
 
 // src/frontend/components/MainContent/ChatWallTab.tsx
-var import_jsx_runtime107 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime117 = __toESM(require_jsx_runtime(), 1);
 var ChatWallTab = ({
   showInputForm,
   context: context4,
@@ -38241,7 +38486,7 @@ var ChatWallTab = ({
   keySuffix
 }) => {
   const key = room ? `chat-${room}-${postRefreshKey}` : keySuffix ? `${context4}-${keySuffix}-${postRefreshKey}` : `${context4}-${postRefreshKey}`;
-  return /* @__PURE__ */ (0, import_jsx_runtime107.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
     ChatWall,
     {
       showInputForm,
@@ -38257,17 +38502,17 @@ var ChatWallTab = ({
 };
 
 // src/frontend/components/MainContent/NeighborsTab.tsx
-var import_jsx_runtime108 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime118 = __toESM(require_jsx_runtime(), 1);
 var NeighborsTab = () => {
-  return /* @__PURE__ */ (0, import_jsx_runtime108.jsxs)("div", { style: { textAlign: "center", padding: "50px 20px", color: "#666" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("h3", { children: "Neighbors" }),
-    /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("p", { children: "This feature is coming soon!" }),
-    /* @__PURE__ */ (0, import_jsx_runtime108.jsx)("p", { children: "Find users near your location" })
+  return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)("div", { style: { textAlign: "center", padding: "50px 20px", color: "#666" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("h3", { children: "Neighbors" }),
+    /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("p", { children: "This feature is coming soon!" }),
+    /* @__PURE__ */ (0, import_jsx_runtime118.jsx)("p", { children: "Find users near your location" })
   ] });
 };
 
 // src/frontend/components/MainContent/SearchResults.tsx
-var import_jsx_runtime109 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime119 = __toESM(require_jsx_runtime(), 1);
 var SearchResults = ({
   results,
   onItemClick
@@ -38275,13 +38520,13 @@ var SearchResults = ({
   if (results.length === 0) {
     return null;
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { style: { marginTop: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("h4", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("div", { style: { marginTop: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("h4", { children: [
       "Search Results (",
       results.length,
       ")"
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(ListGroup_default, { children: results.map((result, index) => /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(ListGroup_default, { children: results.map((result, index) => /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
       ListGroup_default.Item,
       {
         action: true,
@@ -38291,7 +38536,7 @@ var SearchResults = ({
           padding: "15px 20px",
           borderLeft: "4px solid #611f69"
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(
           "div",
           {
             style: {
@@ -38300,12 +38545,12 @@ var SearchResults = ({
               alignItems: "center"
             },
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("div", { children: [
-                /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)("h5", { style: { margin: 0, color: "#333" }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("div", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)("h5", { style: { margin: 0, color: "#333" }, children: [
                   result.type === "user" ? "\u{1F464} " : result.type === "subject" ? "\u{1F4DA} " : "\u{1F4DD} ",
                   result.data.name || result.data.text?.substring(0, 50)
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime109.jsxs)(
+                /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(
                   "p",
                   {
                     style: {
@@ -38320,7 +38565,7 @@ var SearchResults = ({
                   }
                 )
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime109.jsx)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: result.type })
+              /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: result.type })
             ]
           }
         )
@@ -38331,7 +38576,7 @@ var SearchResults = ({
 };
 
 // src/frontend/components/MainContent/SearchTab.tsx
-var import_jsx_runtime110 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime120 = __toESM(require_jsx_runtime(), 1);
 var SearchTab = ({
   onSearch,
   searchResults,
@@ -38354,12 +38599,12 @@ var SearchTab = ({
       alert(`Post: ${result.data.text}`);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)("div", { style: { padding: "20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F50D} Search Everything" }),
-    /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("p", { style: { marginBottom: "30px", color: "#666" }, children: "Use the search bar below to find users, posts, and subjects across the platform." }),
-    /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(SearchForm, { onSearch, context: "search" }),
-    /* @__PURE__ */ (0, import_jsx_runtime110.jsx)(SearchResults, { results: searchResults, onItemClick: handleItemClick }),
-    /* @__PURE__ */ (0, import_jsx_runtime110.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F50D} Search Everything" }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("p", { style: { marginBottom: "30px", color: "#666" }, children: "Use the search bar below to find users, posts, and subjects across the platform." }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(SearchForm, { onSearch, context: "search" }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(SearchResults, { results: searchResults, onItemClick: handleItemClick }),
+    /* @__PURE__ */ (0, import_jsx_runtime120.jsxs)(
       "div",
       {
         style: {
@@ -38369,8 +38614,8 @@ var SearchTab = ({
           borderRadius: "5px"
         },
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("h5", { children: "About Search" }),
-          /* @__PURE__ */ (0, import_jsx_runtime110.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Search across all users, posts, and subjects in the platform. You can find people to connect with, interesting discussions, and topics to explore." })
+          /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("h5", { children: "About Search" }),
+          /* @__PURE__ */ (0, import_jsx_runtime120.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Search across all users, posts, and subjects in the platform. You can find people to connect with, interesting discussions, and topics to explore." })
         ]
       }
     )
@@ -38379,7 +38624,7 @@ var SearchTab = ({
 
 // src/frontend/UI/Settings.tsx
 var import_react76 = __toESM(require_react(), 1);
-var import_jsx_runtime111 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime121 = __toESM(require_jsx_runtime(), 1);
 function Settings() {
   const backend2 = (0, import_react76.useContext)(BackendContext);
   const [notifications, setNotifications] = (0, import_react76.useState)(true);
@@ -38424,12 +38669,12 @@ function Settings() {
       setIsLoading(false);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)("div", { style: { padding: "20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h2", { children: "Settings" }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Notification Preferences" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h2", { children: "Settings" }),
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Notification Preferences" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
           Form_default.Check,
           {
             type: "switch",
@@ -38439,7 +38684,7 @@ function Settings() {
             onChange: (e) => setNotifications(e.target.checked)
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
           Form_default.Check,
           {
             type: "switch",
@@ -38451,68 +38696,68 @@ function Settings() {
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Appearance" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Label, { children: "Theme" }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Appearance" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Label, { children: "Theme" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(
           Form_default.Select,
           {
             value: theme,
             onChange: (e) => setTheme(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "light", children: "Light" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "dark", children: "Dark" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "auto", children: "Auto" })
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "light", children: "Light" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "dark", children: "Dark" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "auto", children: "Auto" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Language & Region" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Label, { children: "Language" }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Language & Region" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Label, { children: "Language" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(
           Form_default.Select,
           {
             value: language,
             onChange: (e) => setLanguage(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "english", children: "English" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "spanish", children: "Spanish" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "french", children: "French" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "german", children: "German" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "chinese", children: "Chinese" })
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "english", children: "English" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "spanish", children: "Spanish" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "french", children: "French" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "german", children: "German" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "chinese", children: "Chinese" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Privacy" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default.Group, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Label, { children: "Default Post Privacy" }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Privacy" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default.Group, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Label, { children: "Default Post Privacy" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(
           Form_default.Select,
           {
             value: privacy,
             onChange: (e) => setPrivacy(e.target.value),
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "public", children: "Public" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "friends", children: "Friends Only" }),
-              /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("option", { value: "private", children: "Private" })
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "public", children: "Public" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "friends", children: "Friends Only" }),
+              /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("option", { value: "private", children: "Private" })
             ]
           }
         )
       ] }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Profile Information" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default.Body, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Label, { children: "Legal Name" }),
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Profile Information" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default.Body, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Label, { children: "Legal Name" }),
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
             Form_default.Control,
             {
               type: "text",
@@ -38521,11 +38766,11 @@ function Settings() {
               placeholder: "Enter your legal name"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Text, { className: "text-muted", children: "Your legal name for verification purposes." })
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Text, { className: "text-muted", children: "Your legal name for verification purposes." })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Label, { children: "Email Address" }),
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Form_default.Group, { style: { marginBottom: "15px" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Label, { children: "Email Address" }),
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
             Form_default.Control,
             {
               type: "email",
@@ -38534,19 +38779,19 @@ function Settings() {
               placeholder: "Enter your email address"
             }
           ),
-          /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Form_default.Text, { className: "text-muted", children: "We'll never share your email with anyone else." })
+          /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Form_default.Text, { className: "text-muted", children: "We'll never share your email with anyone else." })
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("h5", { children: "Account" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime111.jsxs)(Col_default, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Button_default2, { variant: "outline-primary", style: { marginRight: "10px" }, children: "Change Password" }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Button_default2, { variant: "outline-secondary", style: { marginRight: "10px" }, children: "Export Data" }),
-        /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(Button_default2, { variant: "outline-danger", children: "Delete Account" })
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Card_default, { style: { marginBottom: "20px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Header, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("h5", { children: "Account" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Card_default.Body, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Row_default, { children: /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(Col_default, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Button_default2, { variant: "outline-primary", style: { marginRight: "10px" }, children: "Change Password" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Button_default2, { variant: "outline-secondary", style: { marginRight: "10px" }, children: "Export Data" }),
+        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(Button_default2, { variant: "outline-danger", children: "Delete Account" })
       ] }) }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime111.jsx)("div", { style: { textAlign: "center", marginTop: "30px" }, children: /* @__PURE__ */ (0, import_jsx_runtime111.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("div", { style: { textAlign: "center", marginTop: "30px" }, children: /* @__PURE__ */ (0, import_jsx_runtime121.jsx)(
       Button_default2,
       {
         variant: "primary",
@@ -38563,9 +38808,9 @@ function Settings() {
 var import_react77 = __toESM(require_react(), 1);
 
 // src/frontend/components/SubjectItem.tsx
-var import_jsx_runtime112 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime122 = __toESM(require_jsx_runtime(), 1);
 var SubjectItem = ({ subject, onClick }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime112.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
     ListGroup_default.Item,
     {
       action: true,
@@ -38575,12 +38820,12 @@ var SubjectItem = ({ subject, onClick }) => {
         padding: "15px 20px",
         borderLeft: "4px solid #611f69"
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime112.jsx)("h5", { style: { margin: 0, color: "#333" }, children: subject.name }),
-          subject.description && /* @__PURE__ */ (0, import_jsx_runtime112.jsx)("p", { style: { margin: "5px 0 0 0", color: "#666", fontSize: "14px" }, children: subject.description })
+      children: /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("h5", { style: { margin: 0, color: "#333" }, children: subject.name }),
+          subject.description && /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("p", { style: { margin: "5px 0 0 0", color: "#666", fontSize: "14px" }, children: subject.description })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime112.jsxs)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(Badge_default, { bg: "secondary", style: { fontSize: "12px" }, children: [
           "ID: ",
           subject.id
         ] })
@@ -38590,9 +38835,9 @@ var SubjectItem = ({ subject, onClick }) => {
 };
 
 // src/frontend/components/SearchBar.tsx
-var import_jsx_runtime113 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime123 = __toESM(require_jsx_runtime(), 1);
 var SearchBar = ({ searchTerm, onSearchChange }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime113.jsx)("div", { style: { marginBottom: "20px" }, children: /* @__PURE__ */ (0, import_jsx_runtime113.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("div", { style: { marginBottom: "20px" }, children: /* @__PURE__ */ (0, import_jsx_runtime123.jsx)(
     "input",
     {
       type: "text",
@@ -38611,17 +38856,17 @@ var SearchBar = ({ searchTerm, onSearchChange }) => {
 };
 
 // src/frontend/components/SubjectsHeader.tsx
-var import_jsx_runtime114 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime124 = __toESM(require_jsx_runtime(), 1);
 var SubjectsHeader = () => {
-  return /* @__PURE__ */ (0, import_jsx_runtime114.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F4DA} All Subjects" });
+  return /* @__PURE__ */ (0, import_jsx_runtime124.jsx)("h2", { style: { marginBottom: "20px", color: "#333" }, children: "\u{1F4DA} All Subjects" });
 };
 
 // src/frontend/components/SubjectsInfo.tsx
-var import_jsx_runtime115 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime125 = __toESM(require_jsx_runtime(), 1);
 var SubjectsInfo = () => {
-  return /* @__PURE__ */ (0, import_jsx_runtime115.jsxs)("div", { style: { marginTop: "30px", padding: "20px", backgroundColor: "#f8f9fa", borderRadius: "5px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("h5", { children: "About Subjects" }),
-    /* @__PURE__ */ (0, import_jsx_runtime115.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Subjects are topics that users can post about, follow, and discuss. Each subject has its own dedicated page where related posts are collected." })
+  return /* @__PURE__ */ (0, import_jsx_runtime125.jsxs)("div", { style: { marginTop: "30px", padding: "20px", backgroundColor: "#f8f9fa", borderRadius: "5px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime125.jsx)("h5", { children: "About Subjects" }),
+    /* @__PURE__ */ (0, import_jsx_runtime125.jsx)("p", { style: { margin: 0, color: "#666" }, children: "Subjects are topics that users can post about, follow, and discuss. Each subject has its own dedicated page where related posts are collected." })
   ] });
 };
 
@@ -38637,7 +38882,7 @@ var filterSubjects = (subjects, searchTerm) => {
 };
 
 // src/frontend/UI/SubjectsList.tsx
-var import_jsx_runtime116 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime126 = __toESM(require_jsx_runtime(), 1);
 var SubjectsList = ({ onSubjectClick }) => {
   const { subjects } = useDB();
   const [searchTerm, setSearchTerm] = (0, import_react77.useState)("");
@@ -38649,39 +38894,39 @@ var SubjectsList = ({ onSubjectClick }) => {
       alert(`Subject clicked: ${subject.id}. In a real implementation, this would open the subject's page.`);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)("div", { style: { padding: "20px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(SubjectsHeader, {}),
-    /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime126.jsxs)("div", { style: { padding: "20px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(SubjectsHeader, {}),
+    /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(
       SearchBar,
       {
         searchTerm,
         onSearchChange: setSearchTerm
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Card_default, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Card_default.Body, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsxs)(Card_default.Title, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime126.jsxs)(Card_default, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime126.jsxs)(Card_default.Body, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime126.jsxs)(Card_default.Title, { children: [
           "Subjects (",
           filteredSubjects.length,
           ")"
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(Card_default.Text, { className: "text-muted", children: "Browse all available subjects. Click on a subject to view related posts." })
+        /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(Card_default.Text, { className: "text-muted", children: "Browse all available subjects. Click on a subject to view related posts." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ListGroup_default, { variant: "flush", children: filteredSubjects.length > 0 ? filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(ListGroup_default, { variant: "flush", children: filteredSubjects.length > 0 ? filteredSubjects.map((subject) => /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(
         SubjectItem,
         {
           subject,
           onClick: () => handleSubjectClick(subject)
         },
         subject.id
-      )) : /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(ListGroup_default.Item, { style: { padding: "20px", textAlign: "center", color: "#666" }, children: searchTerm ? "No subjects match your search." : "No subjects available." }) })
+      )) : /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(ListGroup_default.Item, { style: { padding: "20px", textAlign: "center", color: "#666" }, children: searchTerm ? "No subjects match your search." : "No subjects available." }) })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime116.jsx)(SubjectsInfo, {})
+    /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(SubjectsInfo, {})
   ] });
 };
 
 // src/frontend/UI/MainContent.tsx
-var import_jsx_runtime117 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime127 = __toESM(require_jsx_runtime(), 1);
 var MainContent = ({
   activeTab,
   profileUser,
@@ -38711,9 +38956,9 @@ var MainContent = ({
       alert(`Post: ${result.data.text}`);
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime117.jsx)("div", { style: { padding: "20px", minHeight: "100%" }, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsxs)(Tab_default.Content, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "about", children: "landing page was here" }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "profile", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime127.jsx)("div", { style: { padding: "20px", minHeight: "100%" }, children: /* @__PURE__ */ (0, import_jsx_runtime127.jsxs)(Tab_default.Content, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "about", children: "landing page was here" }),
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "profile", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: true,
@@ -38723,7 +38968,7 @@ var MainContent = ({
         postRefreshKey
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "subject", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "subject", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: true,
@@ -38734,7 +38979,7 @@ var MainContent = ({
         keySuffix: "subject"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "feed", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "feed", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: true,
@@ -38744,7 +38989,7 @@ var MainContent = ({
         keySuffix: "feed"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "recommendations", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "recommendations", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38754,7 +38999,7 @@ var MainContent = ({
         keySuffix: "recommendations"
       }
     ) }),
-    chatRooms.map((room) => /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    chatRooms.map((room) => /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === room.id, children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: true,
@@ -38764,7 +39009,7 @@ var MainContent = ({
         postRefreshKey
       }
     ) }, room.id)),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "popular", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "popular", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       SearchTab,
       {
         onSearch: handleSearch,
@@ -38772,7 +39017,7 @@ var MainContent = ({
         onItemClick: handleSearchItemClick
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "friends", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "friends", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38782,7 +39027,7 @@ var MainContent = ({
         keySuffix: "friends"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "notifications", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "notifications", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38792,7 +39037,7 @@ var MainContent = ({
         keySuffix: "notifications"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "blocked", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "blocked", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38802,7 +39047,7 @@ var MainContent = ({
         keySuffix: "blocked"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "following", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "following", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38812,7 +39057,7 @@ var MainContent = ({
         keySuffix: "following"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "followers", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "followers", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       ChatWallTab,
       {
         showInputForm: false,
@@ -38822,8 +39067,8 @@ var MainContent = ({
         keySuffix: "followers"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "neighbors", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(NeighborsTab, {}) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "subjects", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "neighbors", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(NeighborsTab, {}) }),
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "subjects", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
       SubjectsList,
       {
         onSubjectClick: (subject) => {
@@ -38835,12 +39080,12 @@ var MainContent = ({
         }
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Tab_default.Pane, { active: activeTab === "settings", children: /* @__PURE__ */ (0, import_jsx_runtime117.jsx)(Settings, {}) })
+    /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Tab_default.Pane, { active: activeTab === "settings", children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(Settings, {}) })
   ] }) });
 };
 
 // src/frontend/UI/CenterColumn.tsx
-var import_jsx_runtime118 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime128 = __toESM(require_jsx_runtime(), 1);
 var CenterColumn = ({
   activeTab,
   focusedSubject,
@@ -38849,7 +39094,7 @@ var CenterColumn = ({
   profileUser,
   setActiveTab
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime118.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime128.jsxs)(
     Col_default,
     {
       xs: 7,
@@ -38861,7 +39106,7 @@ var CenterColumn = ({
         height: "100%"
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(
           HorizontalNav,
           {
             activeTab,
@@ -38869,12 +39114,12 @@ var CenterColumn = ({
             onMyProfileClick: handleMyProfileClick
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(
           "div",
           {
             id: "scrolling-main-content-container",
             style: { flex: 1, overflow: "auto" },
-            children: /* @__PURE__ */ (0, import_jsx_runtime118.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(
               MainContent,
               {
                 activeTab,
@@ -38892,13 +39137,13 @@ var CenterColumn = ({
 };
 
 // src/frontend/UI/LeftSidebar.tsx
-var import_jsx_runtime119 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime129 = __toESM(require_jsx_runtime(), 1);
 function LeftSidebar({
   activeTab,
   setActiveTab
 }) {
-  return /* @__PURE__ */ (0, import_jsx_runtime119.jsxs)(Nav_default2, { variant: "pills", className: "flex-column", style: { padding: "20px 0" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)(Nav_default2, { variant: "pills", className: "flex-column", style: { padding: "20px 0" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "popular",
@@ -38919,7 +39164,7 @@ function LeftSidebar({
         children: "Indra"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "feed",
@@ -38936,7 +39181,7 @@ function LeftSidebar({
         children: "\u{1F4F0} Feed"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "recommendations",
@@ -38950,7 +39195,7 @@ function LeftSidebar({
         children: "\u{1F4A1} Recommendations"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       "hr",
       {
         style: {
@@ -38960,7 +39205,7 @@ function LeftSidebar({
         }
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "subjects",
@@ -38974,7 +39219,7 @@ function LeftSidebar({
         children: "\u{1F4DA} Subjects"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       "hr",
       {
         style: {
@@ -38984,7 +39229,7 @@ function LeftSidebar({
         }
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "friends",
@@ -38998,7 +39243,7 @@ function LeftSidebar({
         children: "\u{1F465} Friends"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "following",
@@ -39012,7 +39257,7 @@ function LeftSidebar({
         children: "\u{1F440} Following"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "followers",
@@ -39026,7 +39271,7 @@ function LeftSidebar({
         children: "\u{1F465} Followers"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "neighbors",
@@ -39040,7 +39285,7 @@ function LeftSidebar({
         children: "\u{1F3E0} Neighbors"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "blocked",
@@ -39054,7 +39299,7 @@ function LeftSidebar({
         children: "\u{1F6AB} Blocked"
       }
     ) }),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       "hr",
       {
         style: {
@@ -39064,7 +39309,7 @@ function LeftSidebar({
         }
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime119.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(Nav_default2.Item, { children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
       Nav_default2.Link,
       {
         eventKey: "login",
@@ -39082,12 +39327,12 @@ function LeftSidebar({
 }
 
 // src/frontend/UI/LeftColumn.tsx
-var import_jsx_runtime120 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime130 = __toESM(require_jsx_runtime(), 1);
 var LeftColumn = ({
   activeTab,
   setActiveTab
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime130.jsx)(
     Col_default,
     {
       xs: 2,
@@ -39097,7 +39342,7 @@ var LeftColumn = ({
         display: "flex",
         flexDirection: "column"
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime120.jsx)(LeftSidebar, { activeTab, setActiveTab })
+      children: /* @__PURE__ */ (0, import_jsx_runtime130.jsx)(LeftSidebar, { activeTab, setActiveTab })
     }
   );
 };
@@ -39150,7 +39395,7 @@ var useFilteredChatRooms = (chatRooms, filteredUsers, currentUser) => {
 };
 
 // src/frontend/components/RightSidebar/ChatRoomItem.tsx
-var import_jsx_runtime121 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime131 = __toESM(require_jsx_runtime(), 1);
 var ChatRoomItem = ({
   room,
   isActive,
@@ -39168,7 +39413,7 @@ var ChatRoomItem = ({
         return "\u{1F310}";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime131.jsxs)(
     "div",
     {
       style: {
@@ -39182,19 +39427,19 @@ var ChatRoomItem = ({
       onMouseEnter,
       onMouseLeave,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime121.jsxs)("div", { style: { fontWeight: "bold", fontSize: "14px", color: "white" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime131.jsxs)("div", { style: { fontWeight: "bold", fontSize: "14px", color: "white" }, children: [
           getRoomIcon(room.type),
           " ",
           room.name
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime121.jsx)("div", { style: { fontSize: "12px", color: "rgba(255, 255, 255, 0.6)" }, children: "Last message: Just now" })
+        /* @__PURE__ */ (0, import_jsx_runtime131.jsx)("div", { style: { fontSize: "12px", color: "rgba(255, 255, 255, 0.6)" }, children: "Last message: Just now" })
       ]
     }
   );
 };
 
 // src/frontend/components/RightSidebar/ActiveChats.tsx
-var import_jsx_runtime122 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime132 = __toESM(require_jsx_runtime(), 1);
 var ActiveChats = ({
   isOpen,
   onToggle,
@@ -39204,8 +39449,8 @@ var ActiveChats = ({
   onMouseEnter,
   onMouseLeave
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)("div", { style: { marginBottom: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime122.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)("div", { style: { marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)(
       "div",
       {
         style: {
@@ -39217,12 +39462,12 @@ var ActiveChats = ({
         },
         onClick: onToggle,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Active Chats" }),
-          /* @__PURE__ */ (0, import_jsx_runtime122.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+          /* @__PURE__ */ (0, import_jsx_runtime132.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Active Chats" }),
+          /* @__PURE__ */ (0, import_jsx_runtime132.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
         ]
       }
     ),
-    isOpen && chatRooms.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime122.jsx)(
+    isOpen && chatRooms.slice(0, 3).map((room) => /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(
       ChatRoomItem,
       {
         room,
@@ -39237,7 +39482,7 @@ var ActiveChats = ({
 };
 
 // src/frontend/components/RightSidebar/FriendItem.tsx
-var import_jsx_runtime123 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime133 = __toESM(require_jsx_runtime(), 1);
 var FriendItem = ({
   user,
   isActive,
@@ -39248,7 +39493,7 @@ var FriendItem = ({
 }) => {
   const statusColor = isOnline ? "#28a745" : "#6c757d";
   const nameColor = isOnline ? "white" : "rgba(255, 255, 255, 0.6)";
-  return /* @__PURE__ */ (0, import_jsx_runtime123.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)(
     "div",
     {
       style: {
@@ -39264,21 +39509,21 @@ var FriendItem = ({
       onMouseEnter,
       onMouseLeave,
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("div", { style: {
           width: "12px",
           height: "12px",
           borderRadius: "50%",
           backgroundColor: statusColor,
           marginRight: "10px"
         } }),
-        /* @__PURE__ */ (0, import_jsx_runtime123.jsx)("div", { style: { fontSize: "14px", color: nameColor }, children: user.name })
+        /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("div", { style: { fontSize: "14px", color: nameColor }, children: user.name })
       ]
     }
   );
 };
 
 // src/frontend/components/RightSidebar/OnlineFriends.tsx
-var import_jsx_runtime124 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime134 = __toESM(require_jsx_runtime(), 1);
 var OnlineFriends = ({
   isOpen,
   onToggle,
@@ -39296,8 +39541,8 @@ var OnlineFriends = ({
     );
     return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime124.jsxs)("div", { style: { marginBottom: "30px" }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime124.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("div", { style: { marginBottom: "30px" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)(
       "div",
       {
         style: {
@@ -39309,14 +39554,14 @@ var OnlineFriends = ({
         },
         onClick: onToggle,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime124.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Online Friends" }),
-          /* @__PURE__ */ (0, import_jsx_runtime124.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Online Friends" }),
+          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
         ]
       }
     ),
     isOpen && users.slice(0, 4).map((user) => {
       const roomId = getPrivateChatRoomId(user);
-      return /* @__PURE__ */ (0, import_jsx_runtime124.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
         FriendItem,
         {
           user,
@@ -39333,7 +39578,7 @@ var OnlineFriends = ({
 };
 
 // src/frontend/components/RightSidebar/OfflineFriends.tsx
-var import_jsx_runtime125 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime135 = __toESM(require_jsx_runtime(), 1);
 var OfflineFriends = ({
   isOpen,
   onToggle,
@@ -39351,8 +39596,8 @@ var OfflineFriends = ({
     );
     return privateChatRoom ? privateChatRoom.id : `private-1-${user.uid}`;
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime125.jsxs)("div", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime125.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)(
       "div",
       {
         style: {
@@ -39364,14 +39609,14 @@ var OfflineFriends = ({
         },
         onClick: onToggle,
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime125.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Offline Friends" }),
-          /* @__PURE__ */ (0, import_jsx_runtime125.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
+          /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("h6", { style: { color: "rgba(255, 255, 255, 0.7)", marginBottom: "15px" }, children: "Offline Friends" }),
+          /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("span", { style: { color: "rgba(255, 255, 255, 0.7)" }, children: isOpen ? "\u25BC" : "\u25B6" })
         ]
       }
     ),
     isOpen && users.slice(4, 8).map((user) => {
       const roomId = getPrivateChatRoomId(user);
-      return /* @__PURE__ */ (0, import_jsx_runtime125.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
         FriendItem,
         {
           user,
@@ -39388,7 +39633,7 @@ var OfflineFriends = ({
 };
 
 // src/frontend/UI/RightSidebar.tsx
-var import_jsx_runtime126 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime136 = __toESM(require_jsx_runtime(), 1);
 var RightSidebar = ({
   activeTab,
   setActiveTab
@@ -39417,7 +39662,7 @@ var RightSidebar = ({
       target.style.borderLeftColor = "transparent";
     }
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime126.jsxs)(
+  return /* @__PURE__ */ (0, import_jsx_runtime136.jsxs)(
     "div",
     {
       style: {
@@ -39430,7 +39675,7 @@ var RightSidebar = ({
         flexDirection: "column"
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
           ActiveChats,
           {
             isOpen: isActiveChatsOpen,
@@ -39442,7 +39687,7 @@ var RightSidebar = ({
             onMouseLeave: handleMouseLeave
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
           OnlineFriends,
           {
             isOpen: isOnlineFriendsOpen,
@@ -39456,7 +39701,7 @@ var RightSidebar = ({
             currentUserId: currentUser?.uid
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime126.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
           OfflineFriends,
           {
             isOpen: isOfflineFriendsOpen,
@@ -39476,23 +39721,23 @@ var RightSidebar = ({
 };
 
 // src/frontend/UI/RightColunm.tsx
-var import_jsx_runtime127 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime137 = __toESM(require_jsx_runtime(), 1);
 var RightColumn = ({
   activeTab,
   setActiveTab
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
     Col_default,
     {
       xs: 3,
       style: { padding: 0, display: "flex", flexDirection: "column" },
-      children: /* @__PURE__ */ (0, import_jsx_runtime127.jsx)(RightSidebar, { activeTab, setActiveTab })
+      children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(RightSidebar, { activeTab, setActiveTab })
     }
   );
 };
 
 // src/frontend/IndraApp.tsx
-var import_jsx_runtime128 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime138 = __toESM(require_jsx_runtime(), 1);
 function IndraApp() {
   const [activeTab, setActiveTab] = (0, import_react81.useState)("profile");
   const [profileUser, setProfileUser] = (0, import_react81.useState)(null);
@@ -39535,7 +39780,7 @@ function IndraApp() {
     }, 100);
     return () => clearTimeout(timer);
   }, [activeTab]);
-  return /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
     Container_default,
     {
       fluid: true,
@@ -39545,9 +39790,9 @@ function IndraApp() {
         display: "flex",
         flexDirection: "column"
       },
-      children: /* @__PURE__ */ (0, import_jsx_runtime128.jsxs)(Row_default, { style: { flex: 1, margin: 0, overflow: "hidden" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(LeftColumn, { activeTab, setActiveTab }),
-        /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(
+      children: /* @__PURE__ */ (0, import_jsx_runtime138.jsxs)(Row_default, { style: { flex: 1, margin: 0, overflow: "hidden" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(LeftColumn, { activeTab, setActiveTab }),
+        /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
           CenterColumn,
           {
             activeTab,
@@ -39558,18 +39803,18 @@ function IndraApp() {
             handleUserClick
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime128.jsx)(RightColumn, { activeTab, setActiveTab })
+        /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(RightColumn, { activeTab, setActiveTab })
       ] })
     }
   );
 }
 
 // src/frontend/UI/LandingPage.tsx
-var import_jsx_runtime129 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime139 = __toESM(require_jsx_runtime(), 1);
 function LandingPage() {
   const baseRoute = useBaseRoute();
   const navigate = useNavigate();
-  return /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+  return /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
     minHeight: "100vh",
     background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
     color: "white",
@@ -39580,21 +39825,21 @@ function LandingPage() {
     padding: "40px 20px",
     textAlign: "center"
   }, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: { marginBottom: "60px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h1", { style: {
+    /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: { marginBottom: "60px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h1", { style: {
         fontSize: "4rem",
         fontWeight: "bold",
         marginBottom: "20px",
         textShadow: "2px 2px 4px rgba(0,0,0,0.3)"
       }, children: "Indra" }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
         fontSize: "1.5rem",
         opacity: 0.9,
         maxWidth: "600px",
         margin: "0 auto"
       }, children: "Scrolling down got you down? Try a healthier, happier social network." })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+    /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
       display: "grid",
       gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
       gap: "30px",
@@ -39602,107 +39847,107 @@ function LandingPage() {
       width: "100%",
       marginBottom: "60px"
     }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(255, 255, 255, 0.2)"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F4AC}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Free of Dark Patterns" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6"
         }, children: "Indra is designed to help, not hurt. We'll never use deceptive design or UX patterns that harm the user." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(255, 255, 255, 0.2)"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F31F}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Pay as you go" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6"
         }, children: "Indra is metered, which means you pay for only what you use, and you'll never see an advertisement. The average user spends about 5$ a month." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(255, 255, 255, 0.2)"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F512}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Privacy for everyone" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6"
         }, children: "Control your data and who sees your content with comprehensive privacy settings. We'll will never sell your data." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(255, 255, 255, 0.2)"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F9E0}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Self-Moderation" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6"
         }, children: "Indra is the first entirely self-moderated social network. Users validate one another and everyone one polices the content. We provide easy tools for reporting illegal content to the police." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
         backdropFilter: "blur(10px)",
         border: "1px solid rgba(255, 255, 255, 0.2)"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F310}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Indra is free (as in free speech)" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6"
         }, children: "Indra will never be an arbiter of truth or morality. Our user's can decide for themselves whats real and whats right, but we provide the means of rating content based on it's likability, age appropriateness, fact or fiction, truth or deceptive and even machine generated or human made." })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime129.jsxs)("div", { style: {
+      /* @__PURE__ */ (0, import_jsx_runtime139.jsxs)("div", { style: {
         background: "rgba(255, 255, 255, 0.1)",
         padding: "30px",
         borderRadius: "15px",
@@ -39712,24 +39957,24 @@ function LandingPage() {
         flexDirection: "column",
         justifyContent: "center"
       }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           fontSize: "3rem",
           marginBottom: "20px"
         }, children: "\u{1F680}" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("h3", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("h3", { style: {
           fontSize: "1.5rem",
           marginBottom: "15px"
         }, children: "Ready to Get Started?" }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
           opacity: 0.8,
           lineHeight: "1.6",
           marginBottom: "20px"
         }, children: "Join thousands of users already connecting on Indra." }),
-        /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+        /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
           display: "flex",
           flexDirection: "column",
           gap: "10px"
-        }, children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)(
+        }, children: /* @__PURE__ */ (0, import_jsx_runtime139.jsx)(
           "button",
           {
             style: {
@@ -39752,13 +39997,13 @@ function LandingPage() {
         ) })
       ] })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("div", { style: {
+    /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("div", { style: {
       marginTop: "60px",
       paddingTop: "30px",
       borderTop: "1px solid rgba(255, 255, 255, 0.2)",
       width: "100%",
       maxWidth: "1200px"
-    }, children: /* @__PURE__ */ (0, import_jsx_runtime129.jsx)("p", { style: {
+    }, children: /* @__PURE__ */ (0, import_jsx_runtime139.jsx)("p", { style: {
       opacity: 0.7,
       fontSize: "0.9rem"
     }, children: "\xA9 2024 Indra. All rights reserved." }) })
@@ -39769,11 +40014,11 @@ function LandingPage() {
 var import_react85 = __toESM(require_react(), 1);
 
 // src/frontend/components/Auth/AuthTabs.tsx
-var import_jsx_runtime130 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime140 = __toESM(require_jsx_runtime(), 1);
 console.log("HelloAuthTabs");
 var AuthTabs = ({ showLogin, onTabChange }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime130.jsxs)("div", { className: "auth-tabs", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime130.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime140.jsxs)("div", { className: "auth-tabs", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime140.jsx)(
       "button",
       {
         className: `tab ${showLogin ? "active" : ""}`,
@@ -39781,7 +40026,7 @@ var AuthTabs = ({ showLogin, onTabChange }) => {
         children: "Login"
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime130.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime140.jsx)(
       "button",
       {
         className: `tab ${!showLogin ? "active" : ""}`,
@@ -39793,11 +40038,11 @@ var AuthTabs = ({ showLogin, onTabChange }) => {
 };
 
 // src/frontend/components/Auth/AuthFooter.tsx
-var import_jsx_runtime131 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime141 = __toESM(require_jsx_runtime(), 1);
 var AuthFooter = ({ showLogin, onSwitchMode }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime131.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime131.jsxs)("p", { children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime141.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime141.jsxs)("p", { children: [
     showLogin ? "Don't have an account?" : "Already have an account?",
-    /* @__PURE__ */ (0, import_jsx_runtime131.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime141.jsx)(
       "button",
       {
         type: "button",
@@ -39810,16 +40055,16 @@ var AuthFooter = ({ showLogin, onSwitchMode }) => {
 };
 
 // src/frontend/components/Auth/ApiUrlInput.tsx
-var import_jsx_runtime132 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime142 = __toESM(require_jsx_runtime(), 1);
 var ApiUrlInput = ({
   apiUrl,
   onTestConnection,
   testingConnection
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)("div", { className: "form-group", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime132.jsx)("label", { children: "API Status:" }),
-    /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime132.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime142.jsxs)("div", { className: "form-group", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime142.jsx)("label", { children: "API Status:" }),
+    /* @__PURE__ */ (0, import_jsx_runtime142.jsxs)("div", { style: { display: "flex", alignItems: "center", gap: "10px" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime142.jsx)(
         "button",
         {
           type: "button",
@@ -39829,7 +40074,7 @@ var ApiUrlInput = ({
           children: testingConnection ? "Testing..." : "Test API Connection"
         }
       ),
-      apiUrl && /* @__PURE__ */ (0, import_jsx_runtime132.jsxs)("small", { style: { color: "#666", fontSize: "12px" }, children: [
+      apiUrl && /* @__PURE__ */ (0, import_jsx_runtime142.jsxs)("small", { style: { color: "#666", fontSize: "12px" }, children: [
         "API URL: ",
         apiUrl
       ] })
@@ -39838,7 +40083,7 @@ var ApiUrlInput = ({
 };
 
 // src/frontend/components/Auth/LoginForm.tsx
-var import_jsx_runtime133 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime143 = __toESM(require_jsx_runtime(), 1);
 var LoginForm = ({
   email,
   password,
@@ -39847,10 +40092,10 @@ var LoginForm = ({
   onSubmit,
   loading
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("form", { onSubmit, className: "auth-form", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("label", { children: "Email Address" }),
-      /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime143.jsxs)("form", { onSubmit, className: "auth-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime143.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime143.jsx)("label", { children: "Email Address" }),
+      /* @__PURE__ */ (0, import_jsx_runtime143.jsx)(
         "input",
         {
           type: "email",
@@ -39861,9 +40106,9 @@ var LoginForm = ({
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("label", { children: "Password" }),
-      /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime143.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime143.jsx)("label", { children: "Password" }),
+      /* @__PURE__ */ (0, import_jsx_runtime143.jsx)(
         "input",
         {
           type: "password",
@@ -39874,16 +40119,16 @@ var LoginForm = ({
           minLength: 6
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
+      /* @__PURE__ */ (0, import_jsx_runtime143.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime133.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime143.jsx)(
       "button",
       {
         type: "submit",
         disabled: loading,
         className: "auth-submit-btn",
-        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime133.jsxs)("span", { className: "loading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime133.jsx)("span", { className: "spinner" }),
+        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime143.jsxs)("span", { className: "loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime143.jsx)("span", { className: "spinner" }),
           "Signing in..."
         ] }) : "Sign In"
       }
@@ -39892,7 +40137,7 @@ var LoginForm = ({
 };
 
 // src/frontend/components/Auth/SignupForm.tsx
-var import_jsx_runtime134 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime144 = __toESM(require_jsx_runtime(), 1);
 var SignupForm = ({
   name,
   email,
@@ -39903,10 +40148,10 @@ var SignupForm = ({
   onSubmit,
   loading
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("form", { onSubmit, className: "auth-form", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("label", { children: "Full Name" }),
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime144.jsxs)("form", { onSubmit, className: "auth-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime144.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)("label", { children: "Full Name" }),
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)(
         "input",
         {
           type: "text",
@@ -39917,9 +40162,9 @@ var SignupForm = ({
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("label", { children: "Email Address" }),
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime144.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)("label", { children: "Email Address" }),
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)(
         "input",
         {
           type: "email",
@@ -39930,9 +40175,9 @@ var SignupForm = ({
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("div", { className: "form-group", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("label", { children: "Password" }),
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime144.jsxs)("div", { className: "form-group", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)("label", { children: "Password" }),
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)(
         "input",
         {
           type: "password",
@@ -39943,16 +40188,16 @@ var SignupForm = ({
           minLength: 6
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
+      /* @__PURE__ */ (0, import_jsx_runtime144.jsx)("small", { className: "password-hint", children: "Password must be at least 6 characters long" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime134.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime144.jsx)(
       "button",
       {
         type: "submit",
         disabled: loading,
         className: "auth-submit-btn",
-        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime134.jsxs)("span", { className: "loading", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime134.jsx)("span", { className: "spinner" }),
+        children: loading ? /* @__PURE__ */ (0, import_jsx_runtime144.jsxs)("span", { className: "loading", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime144.jsx)("span", { className: "spinner" }),
           "Creating account..."
         ] }) : "Create Account"
       }
@@ -39961,7 +40206,7 @@ var SignupForm = ({
 };
 
 // src/frontend/components/Auth/ConfirmationForm.tsx
-var import_jsx_runtime135 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime145 = __toESM(require_jsx_runtime(), 1);
 var ConfirmationForm = ({
   email,
   confirmationCode,
@@ -39971,15 +40216,15 @@ var ConfirmationForm = ({
   onBackToLogin,
   loading
 }) => {
-  return /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("div", { className: "auth-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("div", { className: "auth-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("h1", { children: "Confirm Your Account" }),
-      /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("p", { children: "Enter the confirmation code sent to your email" })
+  return /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("div", { className: "auth-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("h1", { children: "Confirm Your Account" }),
+      /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("p", { children: "Enter the confirmation code sent to your email" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("form", { onSubmit, className: "auth-form", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("div", { className: "form-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("label", { children: "Email" }),
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("form", { onSubmit, className: "auth-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("div", { className: "form-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("label", { children: "Email" }),
+        /* @__PURE__ */ (0, import_jsx_runtime145.jsx)(
           "input",
           {
             type: "email",
@@ -39989,9 +40234,9 @@ var ConfirmationForm = ({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("div", { className: "form-group", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("label", { children: "Confirmation Code" }),
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("div", { className: "form-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("label", { children: "Confirmation Code" }),
+        /* @__PURE__ */ (0, import_jsx_runtime145.jsx)(
           "input",
           {
             type: "text",
@@ -40002,7 +40247,7 @@ var ConfirmationForm = ({
             maxLength: 6
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime145.jsx)(
           "button",
           {
             type: "button",
@@ -40013,20 +40258,20 @@ var ConfirmationForm = ({
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime145.jsx)(
         "button",
         {
           type: "submit",
           disabled: loading,
           className: "auth-submit-btn",
-          children: loading ? /* @__PURE__ */ (0, import_jsx_runtime135.jsxs)("span", { className: "loading", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("span", { className: "spinner" }),
+          children: loading ? /* @__PURE__ */ (0, import_jsx_runtime145.jsxs)("span", { className: "loading", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("span", { className: "spinner" }),
             "Confirming..."
           ] }) : "Confirm Account"
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime135.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime135.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime145.jsx)("div", { className: "auth-footer", children: /* @__PURE__ */ (0, import_jsx_runtime145.jsx)(
       "button",
       {
         type: "button",
@@ -40238,7 +40483,7 @@ var useUsageOperations = () => {
 };
 
 // src/frontend/pages/AuthPage.tsx
-var import_jsx_runtime136 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime146 = __toESM(require_jsx_runtime(), 1);
 var AuthPage = () => {
   const { auth, login } = useAuth();
   const { apiUrl, testingConnection, testApiConnection } = useApi();
@@ -40358,7 +40603,7 @@ var AuthPage = () => {
         setLoading(false);
       }
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       ConfirmationForm,
       {
         email: pendingEmail,
@@ -40377,10 +40622,10 @@ var AuthPage = () => {
       }
     );
   }
-  return /* @__PURE__ */ (0, import_jsx_runtime136.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime136.jsxs)("div", { className: "auth-card", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime136.jsxs)("div", { className: "auth-header", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime136.jsx)("h1", { children: "Indra" }),
-      /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime146.jsx)("div", { className: "auth-container", children: /* @__PURE__ */ (0, import_jsx_runtime146.jsxs)("div", { className: "auth-card", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime146.jsxs)("div", { className: "auth-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime146.jsx)("h1", { children: "Indra" }),
+      /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
         "button",
         {
           onClick: () => navigate("/"),
@@ -40396,7 +40641,7 @@ var AuthPage = () => {
         }
       )
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       ApiUrlInput,
       {
         apiUrl,
@@ -40404,8 +40649,8 @@ var AuthPage = () => {
         testingConnection
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(AuthTabs, { showLogin, onTabChange: setShowLogin }),
-    showLogin ? /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(AuthTabs, { showLogin, onTabChange: setShowLogin }),
+    showLogin ? /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       LoginForm,
       {
         email: formData.email,
@@ -40415,7 +40660,7 @@ var AuthPage = () => {
         onSubmit: handleAuthSubmit,
         loading
       }
-    ) : /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    ) : /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       SignupForm,
       {
         name: formData.name,
@@ -40428,7 +40673,7 @@ var AuthPage = () => {
         loading
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       AuthFooter,
       {
         showLogin,
@@ -40438,7 +40683,7 @@ var AuthPage = () => {
         }
       }
     ),
-    (message || usageMessage) && /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+    (message || usageMessage) && /* @__PURE__ */ (0, import_jsx_runtime146.jsx)(
       "div",
       {
         className: `auth-message ${(message || usageMessage).includes("Error") ? "error" : "success"}`,
@@ -40449,46 +40694,46 @@ var AuthPage = () => {
 };
 
 // src/frontend/App.tsx
-var import_jsx_runtime137 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime147 = __toESM(require_jsx_runtime(), 1);
 var App = () => {
   const { auth } = useAuth();
   const baseRoute = useBaseRoute();
-  return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Provider_default, { store, children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(BackendContext.Provider, { value: backend, children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(DBProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime137.jsxs)(Routes, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+  return /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(Provider_default, { store, children: /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(BackendContext.Provider, { value: backend, children: /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(DBProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(BrowserRouter, { children: /* @__PURE__ */ (0, import_jsx_runtime147.jsxs)(Routes, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(
       Route,
       {
         path: `${baseRoute}/`,
-        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(LandingPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
+        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(LandingPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(
       Route,
       {
         path: `${baseRoute}/auth`,
-        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(AuthPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
+        element: !auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(AuthPage, {}) : /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(Navigate, { to: `${baseRoute}/dashboard`, replace: true })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(
       Route,
       {
         path: `${baseRoute}/dashboard`,
-        element: auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(IndraApp, {}) : /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Navigate, { to: `${baseRoute}/auth`, replace: true })
+        element: auth.isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(IndraApp, {}) : /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(Navigate, { to: `${baseRoute}/auth`, replace: true })
       }
     ),
-    /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+    /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(
       Route,
       {
         path: "*",
-        element: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Navigate, { to: `${baseRoute}/`, replace: true })
+        element: /* @__PURE__ */ (0, import_jsx_runtime147.jsx)(Navigate, { to: `${baseRoute}/`, replace: true })
       }
     )
   ] }) }) }) }) });
 };
 
 // src/frontend/index.dev.tsx
-var import_jsx_runtime138 = __toESM(require_jsx_runtime(), 1);
+var import_jsx_runtime148 = __toESM(require_jsx_runtime(), 1);
 import_client.default.createRoot(document.getElementById("root")).render(
-  /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(BaseRouteProvider, { baseRoute: "/src/frontend/index.dev.html", children: /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(App, {}) })
+  /* @__PURE__ */ (0, import_jsx_runtime148.jsx)(BaseRouteProvider, { baseRoute: "/src/frontend/index.dev.html", children: /* @__PURE__ */ (0, import_jsx_runtime148.jsx)(App, {}) })
 );
 /*! Bundled license information:
 

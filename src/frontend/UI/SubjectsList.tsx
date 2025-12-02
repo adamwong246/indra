@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useDB } from "../DBContext";
+import { useDB } from "../contexts/DBContext";
 import { Card, ListGroup } from "react-bootstrap";
 import { SubjectItem } from "../components/SubjectItem";
 import { SearchBar } from "../components/SearchBar";

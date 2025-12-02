@@ -1,5 +1,5 @@
 import React from "react";
-import { BaseColor } from "../../style.js";
+import { BaseColor } from "../../style/style.js";
 
 interface AboutModalAvatarProps {
   user: any;

@@ -3,14 +3,14 @@ import { Provider } from "react-redux";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { BackendContext, backend } from "./Backend";
 import { useBaseRoute } from "./contexts/BaseRouteContext";
-import { DBProvider } from "./DBContext";
+import { DBProvider } from "./contexts/DBContext";
 import { useAuth } from "./hooks/useAuth";
 import { IndraApp } from "./IndraApp";
 import { LandingPage } from "./UI/LandingPage";
 import { AuthPage } from "./pages/AuthPage";
 import { store } from "./data/store";
 
-import "./index.css";
+import "./style/index.css";
 
 export const App: React.FC = () => {
   const { auth } = useAuth();

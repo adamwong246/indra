@@ -2,7 +2,7 @@ import React from "react";
 import { Button, Modal } from "react-bootstrap";
 import { BackendContext } from "../../Backend.js";
 import { useUserRatings } from "../../hooks/useUserRatings.js";
-import { BaseColor } from "../../style.js";
+import { BaseColor } from "../../style/style.js";
 import { RatingQuestion } from "./RatingQuestion.jsx";
 import { getAllPercentages } from "./ratingCalculations.js";
 

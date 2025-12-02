@@ -1,5 +1,5 @@
 import React from "react";
-import { BaseColor } from "../style";
+import { BaseColor } from "../style/style";
 import { NavButton } from "../components/HorizontalNav/NavButton";
 import { createHoverHandlers } from "../components/HorizontalNav/navButtonUtils";
 

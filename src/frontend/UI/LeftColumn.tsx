@@ -1,7 +1,7 @@
 import React from "react";
 import { Col } from "react-bootstrap";
 import { LeftSidebar } from "./LeftSidebar";
-import { BaseColor } from "../style";
+import { BaseColor } from "../style/style";
 
 export const LeftColumn = ({
   activeTab,
